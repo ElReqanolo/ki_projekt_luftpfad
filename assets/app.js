@@ -32,6 +32,12 @@
   function paintStatus() {
     if (!Ablage.status.data) return;
     $$('[data-st]').forEach(el => { el.innerHTML = stBadge(Ablage.status.get(el.dataset.st)); });
+    $$('[data-due]').forEach(el => el.classList.toggle('overdue', overdue(PROJ[el.dataset.due])));
+    // Zähler am Menüpunkt: eigene Projekte, die auf Prüfung (von KI erledigt) oder Infos warten
+    const me = Ablage.auth.user(), pl = $('.nav a[data-nav="projekte"]');
+    const todo = me && me.person ? S.projekte.filter(p => p.person === me.person && ['ki_erledigt', 'infos'].includes(Ablage.status.get(p.id).status)).length : 0;
+    const old = pl.querySelector('.nav-count'); if (old) old.remove();
+    if (todo) pl.insertAdjacentHTML('beforeend', `<span class="nav-count">${todo}<span class="vh"> eigene Projekte warten auf Sie</span></span>`);
     const sum = $('#st-summary');
     if (sum) {
       const ids = S.projekte.map(p => p.id);
@@ -72,7 +78,7 @@
       `<a href="#/person/${p.nr}" data-nav="person-${p.nr}" class="${COLORS[p.nr]}">${personDot(p.nr)}<span>${esc(p.name)}<small>${esc(p.funktion.split(' (')[0])}</small></span></a>`).join(''));
     window.addEventListener('hashchange', route);
     route();
-    Ablage.status.load().then(() => { paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); });
+    Ablage.status.load().then(() => { if (/nach=status/.test(location.hash)) route(); paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); });
   }
   function indexCitations() {
     const add = (html, where) => (String(html).match(/data-file="([0-9a-f]+)"/g) || []).forEach(m => {
@@ -127,6 +133,7 @@
       <section class="block">
         <h2>Was ansteht</h2>
         <p class="next-date">${A.sitzung}</p>
+        ${(m => m && toDate(m[0]) < today())(A.sitzung.match(/\d{1,2}\.\d{1,2}\.\d{4}/)) ? `<p class="ruht-note"><b>Dieser Termin ist vorbei.</b> Die Angaben stammen aus den Unterlagen (Stand ${esc(S.stand)}) und werden erst mit neuen Unterlagen aktualisiert.</p>` : ''}
         <p>${A.pflicht}</p>
         <h3>Was erwartet ist</h3>
         <ul class="claims">${A.erwartet.map(li).join('')}</ul>
@@ -150,6 +157,8 @@
   }
   const dueText = p => p.ruht ? 'ruht bis auf Weiteres' : p.freiwillig ? 'freiwillig bis ' + esc(p.due.slice(0, 6)) : 'bis ' + esc(p.due);
   const toDate = d => { const [t, m, j] = d.split('.'); return new Date(+j, +m - 1, +t).getTime(); };
+  const today = () => new Date().setHours(0, 0, 0, 0);
+  const overdue = p => !p.ruht && !p.freiwillig && toDate(p.due) < today() && Ablage.status.get(p.id).status !== 'fertig';
   function qLink(fileId, loc) {
     const f = FILES[fileId]; if (!f) return '';
     const lab = (f.name.startsWith('Firmenbriefing') ? 'Firmenbriefing' : f.name.replace(/\.[^.]+$/, '').replace(/_/g, ' ')) + (loc ? ', ' + loc : '');
@@ -325,13 +334,13 @@
     if (!list.length) return '<p class="hint">Keine Projekte.</p>';
     return `<ul class="projlist">${list.map(p => `<li class="${COLORS[p.person]}">
       <a href="#/projekt/${p.id}"><b>${esc(p.id)}</b><span>${esc(p.titel)}</span></a>
-      <span class="meta"><span data-st="${p.id}"></span> ${dueText(p)} · ${esc(p.aufwand)} · ${esc(p.kette)}</span></li>`).join('')}</ul>`;
+      <span class="meta"><span data-st="${p.id}"></span> <span data-due="${p.id}">${dueText(p)}</span> · ${esc(p.aufwand)} · ${esc(p.kette)}</span></li>`).join('')}</ul>`;
   }
 
   // ------------------------------------------------------------------ Projekte
   function projekte() {
     const q = new URLSearchParams(location.hash.split('?')[1] || '');
-    const by = ['person', 'frist'].includes(q.get('nach')) ? q.get('nach') : 'kette';
+    const by = ['person', 'frist', 'status'].includes(q.get('nach')) ? q.get('nach') : 'kette';
     const me = Ablage.auth.user();
     // Filter: alle, eine Person (federführend) oder "meine"; Auswahl bleibt im Browser gespeichert
     let wer = q.has('wer') ? q.get('wer') : Ablage.LS.get('projektFilter', '');
@@ -341,19 +350,19 @@
     const list = S.projekte.filter(p => !nr || p.person === nr);
     const groups = new Map();
     list.forEach(p => {
-      const k = by === 'person' ? p.person : by === 'frist' ? (p.ruht ? 'ruht' : p.due) : p.kette;
+      const k = by === 'person' ? p.person : by === 'frist' ? (p.ruht ? 'ruht' : p.due) : by === 'status' ? Ablage.status.get(p.id).status : p.kette;
       if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p);
     });
     // Frist "TT.MM.JJJJ" → "JJJJMMTT" zum Sortieren; ruhende Projekte ans Ende
     const dkey = k => k === 'ruht' ? '99999999' : k.split('.').reverse().join('');
-    const order = by === 'person' ? [...groups.keys()].sort() : by === 'frist' ? [...groups.keys()].sort((a, b) => dkey(a).localeCompare(dkey(b))) : [...groups.keys()];
+    const order = by === 'status' ? Object.keys(ST) : by === 'person' ? [...groups.keys()].sort() : by === 'frist' ? [...groups.keys()].sort((a, b) => dkey(a).localeCompare(dkey(b))) : [...groups.keys()];
     const link = (nach, w) => '#/projekte/?' + new URLSearchParams({ nach, wer: w }).toString();
     main.innerHTML = `
       <header class="page-head"><h1>Projekte</h1>
         <p class="lead">Jede Aufgabe ist ein Projekt mit Zusammenfassung, Fristen und allen zugehörigen Dateien. Jede Aussage verweist auf die Stelle, aus der sie stammt.</p></header>
       <div class="proj-tools">
         <div class="seg" role="group" aria-label="Gruppieren nach">
-          <a href="${link('kette', wer)}" aria-pressed="${by === 'kette'}">nach Vorgang</a><a href="${link('person', wer)}" aria-pressed="${by === 'person'}">nach Person</a><a href="${link('frist', wer)}" aria-pressed="${by === 'frist'}">nach Frist</a></div>
+          <a href="${link('kette', wer)}" aria-pressed="${by === 'kette'}">nach Vorgang</a><a href="${link('person', wer)}" aria-pressed="${by === 'person'}">nach Person</a><a href="${link('frist', wer)}" aria-pressed="${by === 'frist'}">nach Frist</a><a href="${link('status', wer)}" aria-pressed="${by === 'status'}">nach Status</a></div>
         <div class="seg" role="group" aria-label="Projekte anzeigen">
           <a href="${link(by, '')}" aria-pressed="${!nr}">Alle</a>
           ${me && me.person ? `<a href="${link(by, 'meine')}" aria-pressed="${wer === 'meine'}">Nur meine</a>` : ''}
@@ -363,8 +372,8 @@
         <span class="count">${list.length} von ${S.projekte.length} Projekten</span>
       </div>
       ${!me && !nr && Ablage.auth.enabled() ? '<p class="hint">Angemeldet erscheint hier zusätzlich „Nur meine“.</p>' : ''}
-      ${order.map(k => `<section class="block"><h2>${by === 'person' ? personDot(k) + esc(PERS[k].name) : by === 'frist' ? (k === 'ruht' ? 'Ruht bis auf Weiteres' : 'Fällig bis ' + esc(k)) : esc(k)}
-        ${by === 'kette' && S.ketten[k] ? `<small>${esc(S.ketten[k])}</small>` : ''}</h2>${projList(groups.get(k))}</section>`).join('')}`;
+      ${by === 'status' ? '<div class="board">' : ''}${order.map(k => `<section class="block"><h2>${by === 'status' ? esc(ST[k].label({ runde: 1 })) + ` <small>${(groups.get(k) || []).length}</small>` : by === 'person' ? personDot(k) + esc(PERS[k].name) : by === 'frist' ? (k === 'ruht' ? 'Ruht bis auf Weiteres' : 'Fällig bis ' + esc(k)) : esc(k)}
+        ${by === 'kette' && S.ketten[k] ? `<small>${esc(S.ketten[k])}</small>` : ''}</h2>${projList(groups.get(k) || [])}</section>`).join('')}${by === 'status' ? '</div>' : ''}`;
     $('#pf').onchange = e => { location.hash = link(by, me && +e.target.value === me.person ? 'meine' : e.target.value); };
   }
 
@@ -379,10 +388,11 @@
         <dl class="contact">
           <div><dt>Federführend</dt><dd>${personLink(p.person)}</dd></div>
           <div><dt>Beteiligt</dt><dd>${(p.persons || []).filter(n => n !== p.person).map(personLink).join(' ') || '–'}</dd></div>
-          <div><dt>Fertig bis</dt><dd>${dueText(p)}</dd></div>
+          <div><dt>Fertig bis</dt><dd data-due="${p.id}">${dueText(p)}</dd></div>
           <div><dt>Aufwand</dt><dd>${esc(p.aufwand)}</dd></div>
           <div><dt>Status</dt><dd data-st="${p.id}"></dd></div>
         </dl>
+        <button class="btn" type="button" id="print-btn">Drucken</button>
       </header>
       ${p.ruht ? `<p class="ruht-note"><b>Ruht bis auf Weiteres.</b> ${S.firma.ansteht.ruht}</p>` : ''}
       <section class="block status-panel" id="st-panel" data-id="${p.id}"><p class="hint">Status wird geladen …</p></section>
@@ -402,6 +412,7 @@
       <section class="block" id="proj-ablage"><h2>In der Datenablage abgelegt</h2><p class="hint">Wird geladen …</p></section>
       ${p.aufgabenblatt ? `<section class="block"><details class="acc"><summary>Aufgabenblatt im Wortlaut</summary>
         <div class="prose">${p.aufgabenblatt.html}</div><p class="src-note">Quelle: ${qLink(p.aufgabenblatt.file, '')}</p></details></section>` : ''}`;
+    $('#print-btn').onclick = () => print();
     if (Ablage.status.data) statusPanel($('#st-panel'), p);
     const zb = $('#zip-proj'); if (zb) zb.onclick = () => zipFiles(fs, `${p.id}_${slug(p.titel)}.zip`);
     // Dateien aus der Ablage, die in einem Ordner mit der Projektnummer liegen
