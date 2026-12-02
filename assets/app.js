@@ -97,7 +97,7 @@
     document.body.classList.remove('nav-open'); $('.menu-btn').setAttribute('aria-expanded', 'false');
     const nav = view === 'person' ? 'person-' + a : view === 'projekt' ? 'projekte' : view === 'datei' ? 'dateien' : (view || 'home');
     $$('.nav a[data-nav]').forEach(x => x.toggleAttribute('aria-current', x.dataset.nav === nav));
-    const views = { '': home, firma, gebaeude, projekte, projekt: () => projekt(a), dateien, datei: () => datei(a, b), person: () => person(a, b), suche: () => suche(decodeURIComponent(a || '')), admin };
+    const views = { '': home, firma, gebaeude, projekte, projekt: () => projekt(a), dateien, datei: () => datei(a, b), person: () => person(a, b), suche: () => suche(decodeURIComponent(a || '')), admin, notizen: () => notizen(a, b) };
     (views[view || ''] || home)();
     paintStatus();
     window.scrollTo(0, 0);
@@ -413,6 +413,10 @@
       ${p.aufgabenblatt ? `<section class="block"><details class="acc"><summary>Aufgabenblatt im Wortlaut</summary>
         <div class="prose">${p.aufgabenblatt.html}</div><p class="src-note">Quelle: ${qLink(p.aufgabenblatt.file, '')}</p></details></section>` : ''}`;
     $('#print-btn').onclick = () => print();
+    notes().then(all => {
+      const ls = all.filter(n => linksTo(n, p.id));
+      if (ls.length && location.hash === '#/projekt/' + p.id) main.insertAdjacentHTML('beforeend', `<section class="block"><h2>Notizen dazu</h2><ul class="backlinks">${ls.map(noteItem).join('')}</ul></section>`);
+    }).catch(() => { /* Notizen sind hier nur Zusatz */ });
     if (Ablage.status.data) statusPanel($('#st-panel'), p);
     const zb = $('#zip-proj'); if (zb) zb.onclick = () => zipFiles(fs, `${p.id}_${slug(p.titel)}.zip`);
     // Dateien aus der Ablage, die in einem Ordner mit der Projektnummer liegen
@@ -845,9 +849,100 @@
       <div class="md">${mdLite(txt)}</div><div class="btnrow"><button class="btn primary" value="ok">Schließen</button></div></form>`;
     d.onclose = null; d.showModal();
   }
+  // ------------------------------------------------------------------ Notizen
+  // Markdown-Dateien in ablage/Person_N/Notizen/. Damit gelten die Rechte des Login-Dienstes:
+  // jede Person schreibt nur ihre eigenen Notizen, lesen dürfen alle.
+  let NOTES = null;
+  const notes = () => NOTES || (NOTES = loadNotes().catch(e => { NOTES = null; throw e; }));
+  async function loadNotes() {
+    const list = (await Ablage.github.listAll()).filter(e => /^Notizen\/[^/]+\.md$/.test(e.path));
+    return Promise.all(list.map(async e => {
+      const full = `${Ablage.config.ablagePfad}/${e.person}/${e.path}`;
+      // Erst die veröffentlichte Seite (kein API-Aufruf), bei ganz neuen Notizen direkt aus dem Repository
+      const r = await fetch(full.split('/').map(encodeURIComponent).join('/'), { cache: 'no-cache' }).catch(() => null);
+      const text = r && r.ok ? await r.text() : await (await Ablage.readRepo(full)).text();
+      return { person: e.person, name: e.path.slice(8), title: e.path.slice(8, -3), text };
+    }));
+  }
+  const noteHref = n => `#/notizen/${n.person}/${encodeURIComponent(n.name)}`;
+  const noteItem = n => `<li><a href="${noteHref(n)}">${personDot(+n.person.slice(7))}${esc(n.title)}</a></li>`;
+  const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const linksTo = (n, title) => new RegExp('\\[\\[\\s*' + reEsc(title) + '\\s*(\\||\\]\\])', 'i').test(n.text);
+  const wikiLinks = all => (t, lab) => {
+    if (PROJ[t]) return `<a class="wl" href="#/projekt/${esc(t)}">${esc(lab)}</a>`;
+    const n = all.find(x => x.title.toLowerCase() === t.toLowerCase());
+    return n ? `<a class="wl" href="${noteHref(n)}">${esc(lab)}</a>`
+      : `<a class="wl wl-missing" href="#/notizen/neu/${encodeURIComponent(t)}" title="Diese Notiz gibt es noch nicht. Klicken zum Anlegen.">${esc(lab)}</a>`;
+  };
+
+  async function notizen(a, b) {
+    main.innerHTML = `<header class="page-head"><h1>Notizen</h1>
+      <p class="lead">Gemeinsamer Notizraum der Gruppe. Verknüpfen Sie mit <code>[[Titel einer Notiz]]</code> oder <code>[[A161]]</code>; unter jeder Notiz steht, welche Notizen auf sie verweisen.</p></header>
+      <div class="notes" id="nz"><p class="hint">Notizen werden geladen …</p></div>`;
+    let all;
+    try { all = await notes(); } catch (e) { $('#nz').innerHTML = `<p class="error">${esc(e.message)}</p>`; return; }
+    if (!location.hash.startsWith('#/notizen')) return;
+    const me = Ablage.auth.user(), admin = me && me.role === 'admin';
+    const canNew = Ablage.github.canWrite() && me && (me.person || admin);
+    all.sort((x, y) => x.title.localeCompare(y.title, 'de'));
+    const cur = a === 'neu' ? null : all.find(n => n.person === a && n.name === decodeURIComponent(b || '')) || (!a && all[0]);
+    $('#nz').innerHTML = `<aside class="notes-list">
+        <input type="search" id="nz-q" placeholder="Notizen filtern" aria-label="Notizen filtern">
+        ${canNew ? '<a class="btn primary" href="#/notizen/neu">Neue Notiz</a>' : '<p class="hint small">Zum Schreiben bitte anmelden.</p>'}
+        <ul id="nz-ul">${all.map(n => `<li data-t="${esc((n.title + ' ' + n.text).toLowerCase())}"><a href="${noteHref(n)}" ${n === cur ? 'aria-current="page"' : ''}>${personDot(+n.person.slice(7))}${esc(n.title)}</a></li>`).join('') || '<li class="hint">Noch keine Notizen.</li>'}</ul>
+      </aside><article class="note" id="nz-view"></article>`;
+    $('#nz-q').oninput = e => { const q = e.target.value.toLowerCase(); $$('#nz-ul li[data-t]').forEach(li => { li.hidden = !li.dataset.t.includes(q); }); };
+    if (a === 'neu') return canNew ? noteEditor(all, null, decodeURIComponent(b || '')) : ($('#nz-view').innerHTML = '<p>Zum Anlegen einer Notiz bitte anmelden.</p>');
+    if (!cur) { $('#nz-view').innerHTML = `<p class="hint">${a ? 'Diese Notiz gibt es nicht (mehr).' : 'Legen Sie die erste Notiz an.'}</p>`; return; }
+    const back = all.filter(n => n !== cur && linksTo(n, cur.title));
+    $('#nz-view').innerHTML = `<div class="row-between"><h2>${esc(cur.title)}</h2>
+        <span>${personLink(+cur.person.slice(7))}${Ablage.github.canWritePerson(cur.person) ? '<button class="btn" id="nz-edit">Bearbeiten</button>' : ''}</span></div>
+      <div class="prose">${mdLite(cur.text, wikiLinks(all))}</div>
+      <h3>Verlinkt von</h3>${back.length ? `<ul class="backlinks">${back.map(noteItem).join('')}</ul>` : '<p class="hint">Noch keine Notiz verweist hierher.</p>'}`;
+    const ed = $('#nz-edit'); if (ed) ed.onclick = () => noteEditor(all, cur, cur.title);
+  }
+
+  function noteEditor(all, n, title) {
+    const me = Ablage.auth.user(), admin = me.role === 'admin';
+    const view = $('#nz-view');
+    view.innerHTML = `<form class="fb-form" id="nz-form">
+      <label for="nz-t">Titel</label><input id="nz-t" value="${esc(title)}" required maxlength="80">
+      ${admin ? `<label for="nz-p">Person</label><select id="nz-p">${S.personen.map(x => `<option value="Person_${x.nr}" ${(n ? n.person : 'Person_1') === 'Person_' + x.nr ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>` : ''}
+      <label for="nz-x">Text (Markdown; Verknüpfungen mit [[Titel]] oder [[A161]])</label>
+      <textarea id="nz-x" rows="18">${esc(n ? n.text : '')}</textarea>
+      <div class="btnrow"><button class="btn primary">Speichern</button><button type="button" class="btn" id="nz-cancel">Abbrechen</button>
+        ${n ? '<button type="button" class="btn danger" id="nz-del">Löschen</button>' : ''}</div></form>`;
+    $('#nz-t').focus();
+    const go = x => { const h = x ? noteHref(x) : '#/notizen'; if (location.hash === h) route(); else location.hash = h; };
+    $('#nz-cancel').onclick = () => go(n);
+    $('#nz-form').onsubmit = async e => {
+      e.preventDefault();
+      const t = $('#nz-t').value.replace(/[\\/:*?"<>|#^[\]]/g, '').trim().replace(/^\.+/, '');
+      if (!t) return toast('Bitte einen Titel angeben.');
+      const person = admin ? $('#nz-p').value : 'Person_' + me.person, name = t + '.md';
+      if (all.some(x => x !== n && x.person === person && x.title.toLowerCase() === t.toLowerCase())) return toast('Eine Notiz mit diesem Titel gibt es schon.');
+      view.classList.add('busy');
+      try {
+        await Ablage.github.upload(person, 'Notizen', new File([$('#nz-x').value], name));
+        if (n && (n.name !== name || n.person !== person)) await Ablage.github.remove(n.person, 'Notizen/' + n.name);
+        const x = { person, name, title: t, text: $('#nz-x').value };
+        if (n) all.splice(all.indexOf(n), 1);
+        all.push(x); toast('Notiz gespeichert.'); go(x);
+      } catch (err) { toast(err.message, 6000); } finally { view.classList.remove('busy'); }
+    };
+    const del = $('#nz-del');
+    if (del) del.onclick = async () => {
+      if (!confirm(`Notiz „${n.title}“ löschen?`)) return;
+      view.classList.add('busy');
+      try { await Ablage.github.remove(n.person, 'Notizen/' + n.name); all.splice(all.indexOf(n), 1); toast('Notiz gelöscht.'); go(null); }
+      catch (err) { toast(err.message, 6000); } finally { view.classList.remove('busy'); }
+    };
+  }
+
   // Sehr kleiner Markdown-Darsteller für die Ergebnisse des Agenten
-  function mdLite(md) {
-    const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  function mdLite(md, wl) {
+    // [[Ziel]] oder [[Ziel|Text]]: vor dem Maskieren herausnehmen, danach als Link einsetzen
+    const inline = t => { const w = []; if (wl) t = t.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, a, b) => '\u0000' + (w.push(wl(a.trim(), (b || a).trim())) - 1) + '\u0000'); return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\u0000(\d+)\u0000/g, (m, i) => w[i]); };
     const lines = md.replace(/\r/g, '').split('\n'); let out = '', i = 0;
     while (i < lines.length) {
       const l = lines[i];
