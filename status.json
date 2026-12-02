@@ -4,7 +4,7 @@
  "projekte": {
   "PL1": {
    "status": "offen",
-   "person": 5,
+   "person": null,
    "runde": 0,
    "ergebnis": [],
    "feedback": [],
@@ -19,7 +19,7 @@
   },
   "PL2": {
    "status": "offen",
-   "person": 4,
+   "person": null,
    "runde": 0,
    "ergebnis": [],
    "feedback": [],
@@ -34,7 +34,7 @@
   },
   "PL3": {
    "status": "offen",
-   "person": 3,
+   "person": null,
    "runde": 0,
    "ergebnis": [],
    "feedback": [],
@@ -49,7 +49,7 @@
   },
   "PL4": {
    "status": "offen",
-   "person": 2,
+   "person": null,
    "runde": 0,
    "ergebnis": [],
    "feedback": [],
@@ -64,7 +64,7 @@
   },
   "PL5": {
    "status": "offen",
-   "person": 1,
+   "person": null,
    "runde": 0,
    "ergebnis": [],
    "feedback": [],

@@ -15,7 +15,7 @@
     .normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 42).replace(/_$/, '');
   const projFolder = p => `${p.id}_${slug(p.titel.split(':')[0])}`;
   const personDot = n => `<span class="dot ${COLORS[n]}" aria-hidden="true"></span>`;
-  const personLink = n => { const p = PERS[n]; return `<a class="plink ${COLORS[n]}" href="#/person/${n}">${personDot(n)}${esc(p.name)}</a>`; };
+  const personLink = n => { const p = PERS[n]; if (!p) return '<span class="muted">noch nicht zugeteilt</span>'; return `<a class="plink ${COLORS[n]}" href="#/person/${n}">${personDot(n)}${esc(p.name)}</a>`; };
   const ext = f => `<span class="ext ext-${f.ext}">${esc(f.ext)}</span>`;
 
   // ------------------------------------------------------------------ Projektstatus
@@ -27,6 +27,16 @@
     fertig: { cls: 'st-done', label: () => 'Abgenommen' }
   };
   const AGENT_ZEIT = 'montags um 9:30 Uhr';
+  // Zuteilbare Projekte (Prüfungsteile): die Person steht in status.json, nicht im Inhalt
+  function syncAssign() {
+    if (!Ablage.status.data) return false;
+    let changed = false;
+    S.projekte.filter(p => p.zuteilbar).forEach(p => {
+      const v = +Ablage.status.get(p.id).person || null;
+      if (p.person !== v) { p.person = v; p.persons = v ? [v] : []; changed = true; }
+    });
+    return changed;
+  }
   const fmtDT = iso => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? esc(iso) : d.toLocaleDateString('de-DE') + ', ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr'; };
   const stBadge = o => { const d = ST[o.status] || ST.offen; return `<span class="badge ${d.cls}">${o.status === 'fertig' ? '<span aria-hidden="true">✓ </span>' : ''}${esc(d.label(o))}</span>`; };
   function paintStatus() {
@@ -78,7 +88,7 @@
       `<a href="#/person/${p.nr}" data-nav="person-${p.nr}" class="${COLORS[p.nr]}">${personDot(p.nr)}<span>${esc(p.name)}<small>${esc(p.funktion.split(' (')[0])}</small></span></a>`).join(''));
     window.addEventListener('hashchange', route);
     route();
-    Ablage.status.load().then(() => { if (/nach=status/.test(location.hash)) route(); paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); });
+    Ablage.status.load().then(() => { if (syncAssign() || /nach=status/.test(location.hash)) route(); paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); });
   }
   function indexCitations() {
     const add = (html, where) => (String(html).match(/data-file="([0-9a-f]+)"/g) || []).forEach(m => {
@@ -136,10 +146,10 @@
         ${(m => m && toDate(m[0]) < today())(A.sitzung.match(/\d{1,2}\.\d{1,2}\.\d{4}/)) ? `<p class="ruht-note"><b>Dieser Termin ist vorbei.</b> Die Angaben stammen aus den Unterlagen (Stand ${esc(S.stand)}) und werden erst mit neuen Unterlagen aktualisiert.</p>` : ''}
         <p>${A.pflicht}</p>
         ${A.pruefung ? `<h3>Die fünf Teile</h3>
-        <ol class="timeline">${A.pruefung.map(t => `<li class="${COLORS[t.person]}">
+        <ol class="timeline">${A.pruefung.map(t => ({ ...t, person: (PROJ[t.id] || {}).person })).map(t => `<li class="${COLORS[t.person] || ''}">
           <time>${esc((PROJ[t.id] || {}).due ? PROJ[t.id].due.slice(0, 6) : '')}</time>
           <a href="#/projekt/${t.id}"><b>${esc(t.t.split(',')[0])}</b> ${esc(t.t.split(', ').slice(1).join(', '))}</a>
-          <span class="who"><span data-st="${t.id}"></span>${personDot(t.person)}${esc(PERS[t.person].name)}</span></li>`).join('')}</ol>` : ''}
+          <span class="who"><span data-st="${t.id}"></span>${t.person ? personDot(t.person) + esc(PERS[t.person].name) : '<span class="muted">noch nicht zugeteilt</span>'}</span></li>`).join('')}</ol>` : ''}
         <h3>Was erwartet ist</h3>
         <ul class="claims">${A.erwartet.map(li).join('')}</ul>
         <h3>Freiwillige Übungen</h3>
@@ -337,7 +347,7 @@
   }
   function projList(list) {
     if (!list.length) return '<p class="hint">Keine Projekte.</p>';
-    return `<ul class="projlist">${list.map(p => `<li class="${COLORS[p.person]}">
+    return `<ul class="projlist">${list.map(p => `<li class="${COLORS[p.person] || ''}">
       <a href="#/projekt/${p.id}"><b>${esc(p.id)}</b><span>${esc(p.titel)}</span></a>
       <span class="meta"><span data-st="${p.id}"></span> <span data-due="${p.id}">${dueText(p)}</span> · ${esc(p.aufwand)} · ${esc(p.kette)}</span></li>`).join('')}</ul>`;
   }
@@ -360,7 +370,7 @@
     });
     // Frist "TT.MM.JJJJ" → "JJJJMMTT" zum Sortieren; ruhende Projekte ans Ende
     const dkey = k => k === 'ruht' ? '99999999' : k.split('.').reverse().join('');
-    const order = by === 'status' ? Object.keys(ST) : by === 'person' ? [...groups.keys()].sort() : by === 'frist' ? [...groups.keys()].sort((a, b) => dkey(a).localeCompare(dkey(b))) : [...groups.keys()];
+    const order = by === 'status' ? Object.keys(ST) : by === 'person' ? [...groups.keys()].sort((a, b) => (a || 99) - (b || 99)) : by === 'frist' ? [...groups.keys()].sort((a, b) => dkey(a).localeCompare(dkey(b))) : [...groups.keys()];
     const link = (nach, w) => '#/projekte/?' + new URLSearchParams({ nach, wer: w }).toString();
     main.innerHTML = `
       <header class="page-head"><h1>Projekte</h1>
@@ -377,7 +387,7 @@
         <span class="count">${list.length} von ${S.projekte.length} Projekten</span>
       </div>
       ${!me && !nr && Ablage.auth.enabled() ? '<p class="hint">Angemeldet erscheint hier zusätzlich „Nur meine“.</p>' : ''}
-      ${by === 'status' ? '<div class="board">' : ''}${order.map(k => `<section class="block"><h2>${by === 'status' ? esc(ST[k].label({ runde: 1 })) + ` <small>${(groups.get(k) || []).length}</small>` : by === 'person' ? personDot(k) + esc(PERS[k].name) : by === 'frist' ? (k === 'ruht' ? 'Ruht bis auf Weiteres' : 'Fällig bis ' + esc(k)) : esc(k)}
+      ${by === 'status' ? '<div class="board">' : ''}${order.map(k => `<section class="block"><h2>${by === 'status' ? esc(ST[k].label({ runde: 1 })) + ` <small>${(groups.get(k) || []).length}</small>` : by === 'person' ? (PERS[k] ? personDot(k) + esc(PERS[k].name) : 'Noch nicht zugeteilt') : by === 'frist' ? (k === 'ruht' ? 'Ruht bis auf Weiteres' : 'Fällig bis ' + esc(k)) : esc(k)}
         ${by === 'kette' && S.ketten[k] ? `<small>${esc(S.ketten[k])}</small>` : ''}</h2>${projList(groups.get(k) || [])}</section>`).join('')}${by === 'status' ? '</div>' : ''}`;
     $('#pf').onchange = e => { location.hash = link(by, me && +e.target.value === me.person ? 'meine' : e.target.value); };
   }
@@ -387,11 +397,11 @@
     const fs = S.dateien.filter(f => f.projects.includes(id));
     const folders = [...new Set(fs.map(f => f.path.split('/').slice(0, -1).join('/')))];
     main.innerHTML = `
-      <header class="page-head proj ${COLORS[p.person]}">
+      <header class="page-head proj ${COLORS[p.person] || ''}">
         <p class="folder"><a href="#/projekte">Projekte</a> / ${esc(p.kette)}</p>
         <h1><span class="pid">${esc(p.id)}</span> ${esc(p.titel)}</h1>
         <dl class="contact">
-          <div><dt>Federführend</dt><dd>${personLink(p.person)}</dd></div>
+          <div><dt>${p.zuteilbar ? 'Bearbeitet von' : 'Federführend'}</dt><dd>${personLink(p.person)}${p.zuteilbar ? ' <span id="assign"></span>' : ''}</dd></div>
           <div><dt>Beteiligt</dt><dd>${(p.persons || []).filter(n => n !== p.person).map(personLink).join(' ') || '–'}</dd></div>
           <div><dt>Fertig bis</dt><dd data-due="${p.id}">${dueText(p)}</dd></div>
           <div><dt>Aufwand</dt><dd>${esc(p.aufwand)}</dd></div>
@@ -423,6 +433,7 @@
       if (ls.length && location.hash === '#/projekt/' + p.id) main.insertAdjacentHTML('beforeend', `<section class="block"><h2>Notizen dazu</h2><ul class="backlinks">${ls.map(noteItem).join('')}</ul></section>`);
     }).catch(() => { /* Notizen sind hier nur Zusatz */ });
     if (Ablage.status.data) statusPanel($('#st-panel'), p);
+    assignUI(p);
     const zb = $('#zip-proj'); if (zb) zb.onclick = () => zipFiles(fs, `${p.id}_${slug(p.titel)}.zip`);
     // Dateien aus der Ablage, die in einem Ordner mit der Projektnummer liegen
     const box = $('#proj-ablage');
@@ -437,6 +448,35 @@
   }
 
   // ------------------------------------------------------------------ Statuspanel je Projekt
+  // Zuteilung eines Prüfungsteils: übernehmen (eigene Person), abgeben oder durch das Admin-Konto zuteilen
+  function assignUI(p) {
+    const el = $('#assign'); if (!el || !p.zuteilbar) return;
+    const me = Ablage.auth.user(), admin = me && me.role === 'admin';
+    if (admin) {
+      el.innerHTML = `<label class="assign"><span class="vh">Zuteilen an</span><select id="as-p"><option value="">nicht zugeteilt</option>${S.personen.map(x => `<option value="${x.nr}" ${x.nr === p.person ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>`;
+    } else if (me && me.person && !p.person) {
+      el.innerHTML = '<button class="btn small primary" type="button" id="as-take">Diesen Teil übernehmen</button>';
+    } else if (me && me.person && me.person === p.person) {
+      el.innerHTML = '<button class="btn small" type="button" id="as-give">Teil abgeben</button>';
+    } else if (!me && Ablage.auth.enabled() && !p.person) {
+      el.innerHTML = '<button type="button" class="link" data-login>Zum Übernehmen anmelden</button>';
+    } else el.innerHTML = '';
+    const set = async (n, text) => {
+      el.classList.add('busy');
+      try {
+        await Ablage.status.update(p.id, x => {
+          x.person = n;
+          x.verlauf = x.verlauf || [];
+          x.verlauf.push({ datum: new Date().toISOString(), von: me.name, art: 'zuteilung', text });
+        }, `Status ${p.id}: ${text}`);
+        syncAssign(); toast(text + '.'); route();
+      } catch (e) { toast(e.message, 6000); el.classList.remove('busy'); }
+    };
+    const sel = $('#as-p'), take = $('#as-take'), give = $('#as-give');
+    if (sel) sel.onchange = () => { const n = +sel.value || null; set(n, n ? `Zugeteilt an ${PERS[n].name}` : 'Zuteilung aufgehoben'); };
+    if (take) take.onclick = () => set(me.person, `Übernommen von ${me.name}`);
+    if (give) give.onclick = async () => { if (await ask('Teil abgeben', [], 'Abgeben', `Teil ${p.id} wirklich abgeben? Danach ist er wieder frei und kann neu übernommen werden.`)) set(null, `Abgegeben von ${me.name}`); };
+  }
   function statusPanel(el, p) {
     if (!el || !p) return;
     const o = Ablage.status.get(p.id);
@@ -470,11 +510,11 @@
           <label for="fb-text">${o.status === 'offen' ? 'Hinweis für die KI (optional)' : o.status === 'infos' ? 'Fehlende Infos eintragen' : 'Verbesserungen oder Fehler'}</label>
           <textarea id="fb-text" rows="5" placeholder="${o.status === 'infos' ? 'Zum Beispiel: Funktion laut meinem Personenbriefing: Technische Geschäftsführung (Henrike Baum) …' : o.status === 'offen' ? 'Zum Beispiel: Bitte die Zinsen bis zum 18.11. rechnen.' : 'Was ist falsch, was fehlt, was soll anders werden? Gern mit Datei und Stelle.'}" ${canWrite ? '' : 'disabled'}></textarea>
           <label class="fb-attach">Dateien anhängen (optional)<input type="file" id="fb-files" multiple ${canWrite ? '' : 'disabled'}>
-            <small>Zum Beispiel eine korrigierte Tabelle, ein Bildschirmfoto der richtigen Stelle oder eine Antwort aus dem Kursteam. Die Dateien landen in der Ablage von ${esc(PERS[p.person].name)} unter „${esc(projFolder(p))}/Verbesserungen“.</small></label>
+            <small>Zum Beispiel eine korrigierte Tabelle, ein Bildschirmfoto der richtigen Stelle oder eine Antwort aus dem Kursteam. Die Dateien landen in der Ablage von ${p.person ? esc(PERS[p.person].name) : 'der zugeteilten Person'} unter „${esc(projFolder(p))}/Verbesserungen“.</small></label>
           <ul class="fb-picked" id="fb-picked"></ul>
           <div class="fb-row">${me ? `<span class="muted small">Eingetragen als <b>${esc(me.name)}</b></span><input type="hidden" id="fb-von" value="${esc(me.name)}">` : `<label>Name <input id="fb-von" value="${esc(Ablage.LS.get('name', ''))}" placeholder="Ihr Name" ${canWrite ? '' : 'disabled'}></label>`}
             <button class="btn primary" ${canWrite ? '' : 'disabled'}>${o.status === 'infos' ? 'Infos an KI geben' : o.status === 'offen' ? 'Hinweis speichern' : 'Als überprüft markieren und an KI geben'}</button></div>
-          ${canWrite ? '' : Ablage.auth.enabled() ? (me ? `<p class="hint">Verbesserungen eintragen und abhaken kann nur ${esc(PERS[p.person].name)} als federführende Person (oder das Admin-Konto). Sehen können alle.</p>` : `<p class="hint">Verbesserungen eintragen und abhaken kann ${esc(PERS[p.person].name)} als federführende Person. Bitte <button type="button" class="link" data-login>anmelden</button>.</p>`) : `<p class="hint">Zum Eintragen ein GitHub-Token in den <button type="button" class="link" data-settings-global>Ablage-Einstellungen</button> hinterlegen.</p>`}
+          ${canWrite ? '' : Ablage.auth.enabled() ? (me ? `<p class="hint">Verbesserungen eintragen und abhaken kann nur ${p.person ? esc(PERS[p.person].name) : 'die zugeteilte Person'} als federführende Person (oder das Admin-Konto). Sehen können alle.</p>` : `<p class="hint">Verbesserungen eintragen und abhaken kann ${p.person ? esc(PERS[p.person].name) : 'die zugeteilte Person'} als federführende Person. Bitte <button type="button" class="link" data-login>anmelden</button>.</p>`) : `<p class="hint">Zum Eintragen ein GitHub-Token in den <button type="button" class="link" data-settings-global>Ablage-Einstellungen</button> hinterlegen.</p>`}
         </form>` : ''}
       ${o.status === 'ki_erledigt' ? `<label class="perfect"><input type="checkbox" id="fb-ok" ${canWrite ? '' : 'disabled'}> <span><b>Passt so, perfekt.</b> Haken setzen, um das Projekt abzunehmen.</span></label>` : ''}
       ${o.status === 'fertig' ? `<label class="perfect is-done"><input type="checkbox" id="fb-reopen" checked ${canWrite ? '' : 'disabled'}> <span><b>Abgenommen.</b> Haken entfernen, um die Abnahme zurückzunehmen.</span></label>` : ''}
@@ -499,6 +539,7 @@
       if (picked.length) {
         el.classList.add('busy');
         try {
+          if (!p.person) throw new Error('Bitte den Teil zuerst einer Person zuteilen; die Dateien liegen in ihrer Ablage.');
           const gh = Ablage.github, person = `Person_${p.person}`, dir = `${projFolder(p)}/Verbesserungen`;
           const d0 = new Date(), z = n => String(n).padStart(2, '0'), stamp = `${d0.getFullYear()}-${z(d0.getMonth() + 1)}-${z(d0.getDate())}_${z(d0.getHours())}${z(d0.getMinutes())}`;
           const meta = {};
@@ -986,7 +1027,7 @@
       toast('Einstellungen gespeichert.');
       Ablage.status.data = null;
       route();
-      Ablage.status.load(true).then(() => { paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); });
+      Ablage.status.load(true).then(() => { if (syncAssign()) route(); paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); });
     };
     $('#w-check', d).onclick = async () => {
       const out = $('#w-result', d), w = d.querySelector('[name=worker]').value.trim().replace(/\/+$/, '') || Ablage.config.workerUrl;
@@ -1063,7 +1104,7 @@
     renderAccount();
     Ablage.status.data = null;
     route();
-    Ablage.status.load(true).then(() => { paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); });
+    Ablage.status.load(true).then(() => { if (syncAssign()) route(); paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); });
   });
 
   // ------------------------------------------------------------------ Benutzerverwaltung (Admin)

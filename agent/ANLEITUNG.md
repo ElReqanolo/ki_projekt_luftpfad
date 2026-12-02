@@ -11,7 +11,7 @@ Laut `files/0_Allgemein/00_Bis_zum_2_12.pdf` (Stand 19.11.2026, nach der ersten 
 
 ## Prüfungsleistung (ab 02.12.2026, hat Vorrang)
 
-`files/0_Allgemein/00_Prüfungsleistung_Luftpfad.pdf`: Stundensatz Ingenieur zum 1. Januar 2027, Abgabe 17.12.2026, 18:00 Uhr, Vortrag 18.12.2026. Fünf Teile, je Person einer: `PL1` Kevin (5), `PL2` Elena (4), `PL3` Selim (3), `PL4` Kai (2), `PL5` Henrike (1). Diese Projekte bearbeitest du vor allen anderen.
+`files/0_Allgemein/00_Prüfungsleistung_Luftpfad.pdf`: Stundensatz Ingenieur zum 1. Januar 2027, Abgabe 17.12.2026, 18:00 Uhr, Vortrag 18.12.2026. Fünf Teile `PL1` bis `PL5`. **Sie sind nicht fest zugeteilt:** Die Gruppe trägt auf der Webseite ein, wer welchen Teil bearbeitet; die Person steht in `status.json` unter `person` (sonst `null`). Diese Projekte bearbeitest du vor allen anderen, aber nur, wenn `person` gesetzt ist; das Ergebnis kommt in `ablage/Person_<person>/<ID>_<Ordnername>/`. Ohne Person: nicht bearbeiten, im Protokoll „noch nicht zugeteilt“ vermerken. Ändere `person` nie selbst.
 
 - Nutze die Unterlagen, die das Blatt für den Teil nennt (S. 1 bis 3). Drei davon fehlen im Paket und liegen nur im Datenraum des Kursteams: 04.03.01.032 (Preisliste), 04.03.02.007 (Nachtrag 3), 04.03.02.021 (Nachtrag 4). Liegen sie nicht im Projektordner der Ablage, rechne alles, was ohne sie geht, und setze `infos` mit `{"was": "<Nummer und Titel>", "von": "<federführende Person>", "wo": "Datenraum im Kursteam, Pfad laut Prüfungsblatt; in den Projektordner legen"}`.
 - Der Vertrag 04.03.01.018 ist ein Scan ohne Textschicht. Lies ihn am Bild (Seite rendern), nicht nur an der OCR-Fassung, und schreib dazu, welche Seite du am Bild gelesen hast.

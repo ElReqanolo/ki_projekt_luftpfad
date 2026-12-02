@@ -232,10 +232,26 @@ async function checkStatusChange(user, content, apiUrl, ghHeaders, branch) {
   for (const id of new Set([...Object.keys(op), ...Object.keys(np)])) {
     if (same(op[id], np[id])) continue;
     const o = op[id], n = np[id];
+    if (isClaimOrRelease(user, o, n)) continue;
     if (!o || !n || o.person == null || o.person !== user.person || n.person !== o.person) {
       throw httpError(403, `Verbesserungen und Abhaken bei ${id} sind nur der federführenden Person und dem Admin-Konto erlaubt.`);
     }
   }
+}
+
+// Prüfungsteile ohne feste Person: einen freien Teil für sich übernehmen oder den eigenen abgeben.
+// Erlaubt ist dabei nur die Änderung von "person" und genau ein neuer Verlaufseintrag.
+function isClaimOrRelease(user, o, n) {
+  if (!o || !n || user.person == null) return false;
+  const me = Number(user.person);
+  const claim = o.person == null && Number(n.person) === me;
+  const release = o.person != null && Number(o.person) === me && n.person == null;
+  if (!claim && !release) return false;
+  // Standardfelder, die die Webseite beim Speichern ergänzt, zählen nicht als Änderung
+  const D = { status: 'offen', runde: 0, ergebnis: [], hinweis: '', feedback: [] };
+  const rest = x => { const { person, verlauf, ...r } = { ...D, ...x }; return JSON.stringify(Object.keys(r).sort().map(k => [k, r[k]])); };
+  const ov = o.verlauf || [], nv = n.verlauf || [];
+  return rest(o) === rest(n) && nv.length === ov.length + 1 && JSON.stringify(nv.slice(0, -1)) === JSON.stringify(ov);
 }
 
 function mayWrite(user, file) {

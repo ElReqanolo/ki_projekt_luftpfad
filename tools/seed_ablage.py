@@ -12,7 +12,7 @@ for p in site['personen']:
     base = os.path.join(root, 'ablage', p['ordner'])
     os.makedirs(base, exist_ok=True)
     for pr in site['projekte']:
-        if pr['person'] == p['nr'] or p['nr'] in pr.get('persons', []):
+        if pr.get('person') == p['nr'] or p['nr'] in pr.get('persons', []):
             d = os.path.join(base, f"{pr['id']}_{slug(pr['titel'].split(':')[0])}")
             os.makedirs(d, exist_ok=True)
             open(os.path.join(d, '.gitkeep'), 'a').close()

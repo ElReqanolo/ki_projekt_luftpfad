@@ -289,28 +289,23 @@
     "pruefung": [
       {
         "id": "PL1",
-        "t": "Teil 1, Ausgangssatz Ingenieur",
-        "person": 5
+        "t": "Teil 1, Ausgangssatz Ingenieur"
       },
       {
         "id": "PL2",
-        "t": "Teil 2, Verfahren nach § 4",
-        "person": 4
+        "t": "Teil 2, Verfahren nach § 4"
       },
       {
         "id": "PL3",
-        "t": "Teil 3, Näherung mit dem Index",
-        "person": 3
+        "t": "Teil 3, Näherung mit dem Index"
       },
       {
         "id": "PL4",
-        "t": "Teil 4, Laufzeit und Kündigung",
-        "person": 2
+        "t": "Teil 4, Laufzeit und Kündigung"
       },
       {
         "id": "PL5",
-        "t": "Teil 5, Empfehlung",
-        "person": 1
+        "t": "Teil 5, Empfehlung"
       }
     ]
   }
