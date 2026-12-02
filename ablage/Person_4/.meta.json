@@ -43,5 +43,10 @@
   "herkunft": "KI-Agent, Runde 2, Quellen in der Datei",
   "von": "KI-Agent",
   "am": "23.11.2026"
+ },
+ "A1_Firmenvorstellung/2026-11-19_Antrittsvorstellung_Luftpfad.pdf": {
+  "herkunft": "PDF-Fassung der Antrittsvorstellung aus dem Abgabeordner 91_Abgabe/Luftpfad_Anlagentechnik (Antrittsvorstellung_Luftpfad.pptx), umgewandelt mit LibreOffice; Dateiname nach dem Hinweis im Abgabeordner",
+  "von": "Claude",
+  "am": "02.12.2026"
  }
 }
