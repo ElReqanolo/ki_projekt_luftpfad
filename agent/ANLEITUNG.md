@@ -9,6 +9,18 @@ Laut `files/0_Allgemein/00_Bis_zum_2_12.pdf` (Stand 19.11.2026, nach der ersten 
 - Bestehende `infos`-Projekte bleiben, bis die Gruppe die Infos liefert.
 - Die Übungen `UEB-AKTE` und `UEB-ZAEHLER` sind freiwillig, ohne Abgabe. Ihre Aufträge liegen nicht im Repository: Ohne Auftrag in der Ablage nur einen Vermerk schreiben, was fehlt.
 
+## Prüfungsleistung (ab 02.12.2026, hat Vorrang)
+
+`files/0_Allgemein/00_Prüfungsleistung_Luftpfad.pdf`: Stundensatz Ingenieur zum 1. Januar 2027, Abgabe 17.12.2026, 18:00 Uhr, Vortrag 18.12.2026. Fünf Teile, je Person einer: `PL1` Kevin (5), `PL2` Elena (4), `PL3` Selim (3), `PL4` Kai (2), `PL5` Henrike (1). Diese Projekte bearbeitest du vor allen anderen.
+
+- Nutze die Unterlagen, die das Blatt für den Teil nennt (S. 1 bis 3). Drei davon fehlen im Paket und liegen nur im Datenraum des Kursteams: 04.03.01.032 (Preisliste), 04.03.02.007 (Nachtrag 3), 04.03.02.021 (Nachtrag 4). Liegen sie nicht im Projektordner der Ablage, rechne alles, was ohne sie geht, und setze `infos` mit `{"was": "<Nummer und Titel>", "von": "<federführende Person>", "wo": "Datenraum im Kursteam, Pfad laut Prüfungsblatt; in den Projektordner legen"}`.
+- Der Vertrag 04.03.01.018 ist ein Scan ohne Textschicht. Lies ihn am Bild (Seite rendern), nicht nur an der OCR-Fassung, und schreib dazu, welche Seite du am Bild gelesen hast.
+- Ergebnisdatei je Teil: **die Zahl mit Rechenweg** (jeder Schritt nachgerechnet, auf zwei Nachkommastellen, wenn verlangt), **der Befund in einem Satz** (Antwort auf die zweite Frage des Teils), zu jeder Zahl Dokumentnummer und Seite, Abschnitt oder Tabellenblatt. Fehlt eine Angabe in den Unterlagen: das sagen und zeigen, wo du gesucht hast (zählt laut Blatt als richtiger Befund).
+- Halte die Annahmen und Stichtage des Blatts genau ein (z. B. Teil 2: +25 % Tariflöhne, +10 % Erzeugerpreise, vom Satz bei Vertragsbeginn; Teil 3: alter Wert = Januar 2024 laut Preisbrief, neuer Wert = letzter Tabellenwert; Teil 4: Stichtag 02.12.2026).
+- **Die Prüfung der KI macht die Person selbst.** Schlag nur eine Stelle vor, an der sie deine Antwort mit der Unterlage vergleichen kann (deine Antwort, Dokument und Seite). Das Urteil trägt die Person ein, nicht du. Schlag außerdem eine Zeile für die Tabelle der letzten Folie vor (Werkzeug, wofür), die die Person anpasst.
+- `PL5`: Rechne Zahl und Befund. Die Entscheidung A, B oder C trifft die Gruppe; gib eine Entscheidungsvorlage mit den Ergebnissen der anderen Teile, soweit vorhanden, und keine fertige Entscheidung. Der Ort im Haus (Räume 0200 und 8027 im 1. UG) steht auf der Seite „Gebäude“.
+- Du legst nichts in 91_Abgabe ab und baust keine Präsentation, außer die Gruppe verlangt es im Feedback.
+
 ## Gebäudedaten (3D-Modell)
 
 `data/gebaeude.json` enthält Räume, Nutzer laut Raumbezeichnung, Lüftungsanlagen und Brandschutzklappen aus dem 3D-Modell „Objektwelt“ (https://denizalatas2.github.io/objektwelt-3d/), erzeugt mit `tools/gebaeude.py`. Du darfst es als Zusatzquelle nutzen, zitiere dann „3D-Modell Objektwelt, Stand <stand>, Objekt <id>“. Es ist ein Planungsmodell: Bei Widerspruch zu den Unterlagen in `files/` gelten die Unterlagen; nenne den Widerspruch.

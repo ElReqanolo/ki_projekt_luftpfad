@@ -135,6 +135,11 @@
         <p class="next-date">${A.sitzung}</p>
         ${(m => m && toDate(m[0]) < today())(A.sitzung.match(/\d{1,2}\.\d{1,2}\.\d{4}/)) ? `<p class="ruht-note"><b>Dieser Termin ist vorbei.</b> Die Angaben stammen aus den Unterlagen (Stand ${esc(S.stand)}) und werden erst mit neuen Unterlagen aktualisiert.</p>` : ''}
         <p>${A.pflicht}</p>
+        ${A.pruefung ? `<h3>Die fünf Teile</h3>
+        <ol class="timeline">${A.pruefung.map(t => `<li class="${COLORS[t.person]}">
+          <time>${esc((PROJ[t.id] || {}).due ? PROJ[t.id].due.slice(0, 6) : '')}</time>
+          <a href="#/projekt/${t.id}"><b>${esc(t.t.split(',')[0])}</b> ${esc(t.t.split(', ').slice(1).join(', '))}</a>
+          <span class="who"><span data-st="${t.id}"></span>${personDot(t.person)}${esc(PERS[t.person].name)}</span></li>`).join('')}</ol>` : ''}
         <h3>Was erwartet ist</h3>
         <ul class="claims">${A.erwartet.map(li).join('')}</ul>
         <h3>Freiwillige Übungen</h3>
@@ -155,7 +160,7 @@
         <p class="src-note">Quelle: ${qLink(S.firmenbriefing.file, 'Abschnitt 19, S. ' + lage.page)}</p>
       </section>` : ''}`;
   }
-  const dueText = p => p.ruht ? 'ruht bis auf Weiteres' : p.freiwillig ? 'freiwillig bis ' + esc(p.due.slice(0, 6)) : 'bis ' + esc(p.due);
+  const dueText = p => p.pruefung ? 'Abgabe bis ' + esc(p.due) + ', 18:00 Uhr' : p.ruht ? 'ruht bis auf Weiteres' : p.freiwillig ? 'freiwillig bis ' + esc(p.due.slice(0, 6)) : 'bis ' + esc(p.due);
   const toDate = d => { const [t, m, j] = d.split('.'); return new Date(+j, +m - 1, +t).getTime(); };
   const today = () => new Date().setHours(0, 0, 0, 0);
   const overdue = p => !p.ruht && !p.freiwillig && toDate(p.due) < today() && Ablage.status.get(p.id).status !== 'fertig';

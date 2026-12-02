@@ -1,6 +1,173 @@
 {
   "projekte": [
     {
+      "id": "PL1",
+      "titel": "Prüfung Teil 1: Ausgangssatz Ingenieur",
+      "person": 5,
+      "persons": [
+        5
+      ],
+      "kette": "Prüfungsleistung",
+      "due": "17.12.2026",
+      "aufwand": "Pflicht, rund 4 Minuten Vortrag, 5 von 30 Punkten",
+      "pruefung": true,
+      "blatt": "Prüfungsleistung_Luftpfad",
+      "worum": "Um wie viel Prozent liegt der Satz Ingenieur, mit dem Luftpfad im November 2026 rechnet, über dem Satz bei Vertragsbeginn, und über dem Satz davor? Welcher Stand ist belegt, was fehlt dazu, und ist der Brief von 2023 laut Preisliste eine Fortschreibung oder eine neue Vereinbarung? Auf zwei Nachkommastellen runden. Bearbeitet von Kevin Schuster. [[Prüfungsleistung_Luftpfad|S. 1, Teil 1, Ausgangssatz Ingenieur]]",
+      "fakten": [
+        "Unterlage 04.03.01.032 Anlage 3 Preisliste vom 06.03.2018, Seite 1: fehlt im Firmenpaket und liegt nur im Datenraum des Kursteams; bitte herunterladen und in den Projektordner legen. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 1]]",
+        "Unterlage 07.24.03.011 Preisbrief vom 04.12.2023 liegt im Paket. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 1]] [[07.24.03.011|S. 1]]",
+        "Unterlage Postfach Nr. 15, Mail von Jasmin Ebert an Kai Landmann vom 18.11.2026, liegt im Paket. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 1]] [[15_2026-11-18|Mail]]",
+        "Fehlt eine Angabe in den genannten Unterlagen, dann das sagen und zeigen, wo gesucht wurde; das zählt als richtiger Befund. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]"
+      ],
+      "abgabe": [
+        "Die Zahl mit Rechenweg und der Befund in einem Satz. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Zu jeder Zahl und jeder Aussage aus einer Unterlage die Dokumentnummer und die Seite, den Abschnitt oder das Tabellenblatt, direkt auf der Folie. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Eine Stelle, an der die Antwort der KI mit der Unterlage verglichen wurde: Antwort der KI, Stelle in der Unterlage, Urteil (stimmt, widerspricht oder nicht belegt). [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Rund vier Minuten Vortrag am 18.12.; die Zahl der Folien wählt die Person selbst. Der Name der Person steht am Teil. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]] [[Prüfungsleistung_Luftpfad|S. 4, Abgabe]]",
+        "Eine Zeile in der Tabelle der letzten Folie: Werkzeug, wofür, wie geprüft. [[Prüfungsleistung_Luftpfad|S. 3, So gehen Sie vor, 7.]]"
+      ],
+      "beteiligte": [
+        "Kevin Schuster bearbeitet den Teil und trägt ihn am 18.12. vor; das ist Pflicht. [[Prüfungsleistung_Luftpfad|S. 1, Die Frage]]"
+      ],
+      "dateien": [
+        "07.24.03.011",
+        "15_2026-11-18"
+      ]
+    },
+    {
+      "id": "PL2",
+      "titel": "Prüfung Teil 2: Verfahren nach § 4",
+      "person": 4,
+      "persons": [
+        4
+      ],
+      "kette": "Prüfungsleistung",
+      "due": "17.12.2026",
+      "aufwand": "Pflicht, rund 4 Minuten Vortrag, 5 von 30 Punkten",
+      "pruefung": true,
+      "blatt": "Prüfungsleistung_Luftpfad",
+      "worum": "Welchen Satz Ingenieur ergibt die Klausel in § 4 des Vertrags, wenn die Tariflöhne seit Vertragsbeginn um 25 Prozent und die Erzeugerpreise um 10 Prozent gestiegen sind? Wo weicht der Preisbrief von 2023 vom Verfahren des Vertrags ab? Vom Satz bei Vertragsbeginn rechnen und § 4 auch auf Stundensätze anwenden. Bearbeitet von Elena Voss. [[Prüfungsleistung_Luftpfad|S. 1, Teil 2, Verfahren nach § 4]]",
+      "fakten": [
+        "Unterlage 04.03.01.018 Wartungsvertrag VTR-1005 vom 06.03.2018: liegt im Paket, ist aber ein Scan ohne Textschicht. Liest die KI ihn nicht, die Seite als Bild hochladen. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 2]] [[Prüfungsleistung_Luftpfad|S. 3, So gehen Sie vor, 4.]] [[04.03.01.018|S. 1]]",
+        "Unterlage 04.03.01.032 Preisliste: fehlt im Firmenpaket und liegt nur im Datenraum des Kursteams; bitte herunterladen und in den Projektordner legen. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 2]]",
+        "Unterlage 07.24.03.011 Preisbrief vom 04.12.2023 liegt im Paket. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 2]]",
+        "Fehlt eine Angabe in den genannten Unterlagen, dann das sagen und zeigen, wo gesucht wurde; das zählt als richtiger Befund. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]"
+      ],
+      "abgabe": [
+        "Die Zahl mit Rechenweg und der Befund in einem Satz. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Zu jeder Zahl und jeder Aussage aus einer Unterlage die Dokumentnummer und die Seite, den Abschnitt oder das Tabellenblatt, direkt auf der Folie. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Eine Stelle, an der die Antwort der KI mit der Unterlage verglichen wurde: Antwort der KI, Stelle in der Unterlage, Urteil (stimmt, widerspricht oder nicht belegt). [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Rund vier Minuten Vortrag am 18.12.; die Zahl der Folien wählt die Person selbst. Der Name der Person steht am Teil. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]] [[Prüfungsleistung_Luftpfad|S. 4, Abgabe]]",
+        "Eine Zeile in der Tabelle der letzten Folie: Werkzeug, wofür, wie geprüft. [[Prüfungsleistung_Luftpfad|S. 3, So gehen Sie vor, 7.]]"
+      ],
+      "beteiligte": [
+        "Elena Voss bearbeitet den Teil und trägt ihn am 18.12. vor; das ist Pflicht. [[Prüfungsleistung_Luftpfad|S. 1, Die Frage]]"
+      ],
+      "dateien": [
+        "04.03.01.018",
+        "07.24.03.011"
+      ]
+    },
+    {
+      "id": "PL3",
+      "titel": "Prüfung Teil 3: Näherung mit dem Index",
+      "person": 3,
+      "persons": [
+        3
+      ],
+      "kette": "Prüfungsleistung",
+      "due": "17.12.2026",
+      "aufwand": "Pflicht, rund 4 Minuten Vortrag, 5 von 30 Punkten",
+      "pruefung": true,
+      "blatt": "Prüfungsleistung_Luftpfad",
+      "worum": "Welchen Satz Ingenieur ergibt der Verbraucherpreisindex zum 01.01.2027, und welcher Stand der Indextabelle passt nicht zu diesem Datum? Gerechnet wird wie im Preisbrief von 2023: Satz mal neuer Wert durch alter Wert; alter Wert ist der Indexwert Januar 2024 aus dem letzten Preisbrief, neuer Wert der letzte Wert der Tabelle. Bearbeitet von Selim Ahrens. [[Prüfungsleistung_Luftpfad|S. 2, Teil 3, Näherung mit dem Index]]",
+      "fakten": [
+        "Alle drei Unterlagen liegen im Paket: Preisbrief 07.24.03.011, Indexreihen_VPI_Basiszins.xlsx (Blatt VPI) und Postfach Nr. 15. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 3]] [[07.24.03.011|S. 1]] [[Indexreihen_VPI_Basiszins|Blatt VPI]] [[15_2026-11-18|Mail]]",
+        "Fehlt eine Angabe in den genannten Unterlagen, dann das sagen und zeigen, wo gesucht wurde; das zählt als richtiger Befund. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]"
+      ],
+      "abgabe": [
+        "Die Zahl mit Rechenweg und der Befund in einem Satz. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Zu jeder Zahl und jeder Aussage aus einer Unterlage die Dokumentnummer und die Seite, den Abschnitt oder das Tabellenblatt, direkt auf der Folie. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Eine Stelle, an der die Antwort der KI mit der Unterlage verglichen wurde: Antwort der KI, Stelle in der Unterlage, Urteil (stimmt, widerspricht oder nicht belegt). [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Rund vier Minuten Vortrag am 18.12.; die Zahl der Folien wählt die Person selbst. Der Name der Person steht am Teil. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]] [[Prüfungsleistung_Luftpfad|S. 4, Abgabe]]",
+        "Eine Zeile in der Tabelle der letzten Folie: Werkzeug, wofür, wie geprüft. [[Prüfungsleistung_Luftpfad|S. 3, So gehen Sie vor, 7.]]"
+      ],
+      "beteiligte": [
+        "Selim Ahrens bearbeitet den Teil und trägt ihn am 18.12. vor; das ist Pflicht. [[Prüfungsleistung_Luftpfad|S. 1, Die Frage]]"
+      ],
+      "dateien": [
+        "07.24.03.011",
+        "Indexreihen_VPI_Basiszins",
+        "15_2026-11-18"
+      ]
+    },
+    {
+      "id": "PL4",
+      "titel": "Prüfung Teil 4: Laufzeit und Kündigung",
+      "person": 2,
+      "persons": [
+        2
+      ],
+      "kette": "Prüfungsleistung",
+      "due": "17.12.2026",
+      "aufwand": "Pflicht, rund 4 Minuten Vortrag, 5 von 30 Punkten",
+      "pruefung": true,
+      "blatt": "Prüfungsleistung_Luftpfad",
+      "worum": "Bis zu welchem Tag muss eine Kündigung zugehen, damit der Vertrag am Ende der laufenden Periode endet, und nennt der Vertrag eine Frist, bis wann eine Preisanpassung angekündigt sein muss? Stichtag 02.12.2026; die Periode endet am Tag vor dem Jahrestag des Beginns, der Zugangstag liegt drei Kalendermonate davor und gilt auch an Wochenenden und Feiertagen. Bearbeitet von Kai Landmann. [[Prüfungsleistung_Luftpfad|S. 2, Teil 4, Laufzeit und Kündigung]]",
+      "fakten": [
+        "Unterlage 04.03.01.018 Wartungsvertrag (2 Seiten, Scan ohne Textschicht) liegt im Paket. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 4]] [[04.03.01.018|S. 1–2]]",
+        "Unterlagen 04.03.02.007 Nachtrag 3 vom 04.10.2021 (Seite 1) und 04.03.02.021 Nachtrag 4 vom 08.07.2024: fehlt im Firmenpaket und liegt nur im Datenraum des Kursteams; bitte herunterladen und in den Projektordner legen. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 4]]",
+        "Fehlt eine Angabe in den genannten Unterlagen, dann das sagen und zeigen, wo gesucht wurde; das zählt als richtiger Befund. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]"
+      ],
+      "abgabe": [
+        "Die Zahl mit Rechenweg und der Befund in einem Satz. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Zu jeder Zahl und jeder Aussage aus einer Unterlage die Dokumentnummer und die Seite, den Abschnitt oder das Tabellenblatt, direkt auf der Folie. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Eine Stelle, an der die Antwort der KI mit der Unterlage verglichen wurde: Antwort der KI, Stelle in der Unterlage, Urteil (stimmt, widerspricht oder nicht belegt). [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Rund vier Minuten Vortrag am 18.12.; die Zahl der Folien wählt die Person selbst. Der Name der Person steht am Teil. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]] [[Prüfungsleistung_Luftpfad|S. 4, Abgabe]]",
+        "Eine Zeile in der Tabelle der letzten Folie: Werkzeug, wofür, wie geprüft. [[Prüfungsleistung_Luftpfad|S. 3, So gehen Sie vor, 7.]]"
+      ],
+      "beteiligte": [
+        "Kai Landmann bearbeitet den Teil und trägt ihn am 18.12. vor; das ist Pflicht. [[Prüfungsleistung_Luftpfad|S. 1, Die Frage]]"
+      ],
+      "dateien": [
+        "04.03.01.018"
+      ]
+    },
+    {
+      "id": "PL5",
+      "titel": "Prüfung Teil 5: Empfehlung",
+      "person": 1,
+      "persons": [
+        1
+      ],
+      "kette": "Prüfungsleistung",
+      "due": "17.12.2026",
+      "aufwand": "Pflicht, rund 4 Minuten Vortrag, 5 von 30 Punkten",
+      "pruefung": true,
+      "blatt": "Prüfungsleistung_Luftpfad",
+      "worum": "Was kostet Kantbogen netto 6 Ingenieurstunden Softwarepflege an einem Samstag ohne Anfahrt zum Satz des letzten Preisbriefs, und was müssen Torwinkel und Kantbogen dafür liefern? Dazu die Entscheidung der Firma zwischen A (Indexsatz als Anpassung nach Vertrag ankündigen), B (nichts ändern, kein Preisbrief) und C (Indexsatz nur als Vorschlag mit Hinweis auf § 4), begründet in einem Satz mit den Ergebnissen aller fünf Teile. Bearbeitet von Henrike Baum. [[Prüfungsleistung_Luftpfad|S. 2, Teil 5, Empfehlung]]",
+      "fakten": [
+        "Die Entscheidung stützt sich auf alle fünf Ergebnisse; sie wird in der Gruppe besprochen. [[Prüfungsleistung_Luftpfad|S. 1, Die fünf Teile]]",
+        "Auf der Folie wird der Ort gezeigt: Untergeschoss, RLT-Technikräume 0200 „RLT-Technikraum Süd“ und 8027 „RLT Technikraum Bürobereiche“ (im 3D-Modell oder Geschossplan; siehe Seite „Gebäude“). [[Prüfungsleistung_Luftpfad|S. 3, Teil 5]]",
+        "Unterlage 07.24.03.011 Preisbrief liegt im Paket; 04.03.01.032 Preisliste und 04.03.02.021 Nachtrag 4: fehlt im Firmenpaket und liegt nur im Datenraum des Kursteams; bitte herunterladen und in den Projektordner legen. [[Prüfungsleistung_Luftpfad|S. 3, Unterlagen für Teil 5]] [[07.24.03.011|S. 1]]",
+        "Fehlt eine Angabe in den genannten Unterlagen, dann das sagen und zeigen, wo gesucht wurde; das zählt als richtiger Befund. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]"
+      ],
+      "abgabe": [
+        "Die Zahl mit Rechenweg und der Befund in einem Satz. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Zu jeder Zahl und jeder Aussage aus einer Unterlage die Dokumentnummer und die Seite, den Abschnitt oder das Tabellenblatt, direkt auf der Folie. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Eine Stelle, an der die Antwort der KI mit der Unterlage verglichen wurde: Antwort der KI, Stelle in der Unterlage, Urteil (stimmt, widerspricht oder nicht belegt). [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Rund vier Minuten Vortrag am 18.12.; die Zahl der Folien wählt die Person selbst. Der Name der Person steht am Teil. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]] [[Prüfungsleistung_Luftpfad|S. 4, Abgabe]]",
+        "Eine Zeile in der Tabelle der letzten Folie: Werkzeug, wofür, wie geprüft. [[Prüfungsleistung_Luftpfad|S. 3, So gehen Sie vor, 7.]]",
+        "Dazu die Entscheidung A, B oder C und der Ort im Haus. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]"
+      ],
+      "beteiligte": [
+        "Henrike Baum bearbeitet den Teil und trägt ihn am 18.12. vor; das ist Pflicht. [[Prüfungsleistung_Luftpfad|S. 1, Die Frage]]"
+      ],
+      "dateien": [
+        "07.24.03.011"
+      ]
+    },
+    {
       "id": "START",
       "titel": "Startfrage: Was ist am Mittwoch wirklich fällig?",
       "person": 2,

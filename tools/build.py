@@ -11,7 +11,7 @@ Die handgeschriebenen Inhalte (Zusammenfassungen) liegen in content/*.json.
 Quellenmarken dort: [[Dateischlüssel|Stelle]] – der Schlüssel muss genau eine
 Datei treffen (Teil des Pfads), sonst bricht der Build ab.
 """
-import json, os, re, shutil, subprocess, sys, hashlib, html
+import html, json, os, re, shutil, subprocess, sys, hashlib
 
 SRC, ROOT = sys.argv[1], sys.argv[2]
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -278,6 +278,11 @@ def main():
         p['startblatt'] = start['id']
     for pr in projekte['projekte']:
         pr['aufgabenblatt'] = task_sheet(files, pr['id']) if pr['id'].startswith('A') else None
+        if 'blatt' in pr:  # Blatt ohne DOCX (z. B. Prüfungsleistung): Text der PDF als Wortlaut
+            bf = src.resolve(pr.pop('blatt'))
+            txt = open(os.path.join(TEXT_DIR, bf['id'] + '.txt'), encoding='utf-8').read()
+            paras = [re.sub(r'\s+', ' ', x).strip() for x in re.split(r'\n\s*\n|--- Seite \d+ ---', txt)]
+            pr['aufgabenblatt'] = {'file': bf['id'], 'html': ''.join(f'<p>{html.escape(x)}</p>' for x in paras if x)}
         manual = pr.pop('dateien', [])
         for key in manual:  # zusätzlich genannte Dateien (z. B. aus der Startfrage)
             f = src.resolve(key)
@@ -295,7 +300,7 @@ def main():
                  ('00_Start_Gruppe', '00_Ablauf', '00_Bis_zum_2_12', '00_Inhaltsverzeichnis', '00_Startfrage')}
 
     site = {
-        'stand': '19.11.2026, nach der ersten Sitzung (Paket vom 23.11.2026)',
+        'stand': '02.12.2026 (Paket mit Prüfungsleistung)',
         'firma': render_tree(firma, src),
         'firmenbriefing': fb,
         'allgemein': allgemein,

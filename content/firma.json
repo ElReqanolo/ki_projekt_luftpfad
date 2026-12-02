@@ -254,11 +254,15 @@
     }
   ],
   "ansteht": {
-    "sitzung": "Nächste Sitzung: Mittwoch, 2.12.2026. Was Sie dafür mitbringen, steht vorher im Kurschat Objektwelt; dorthin gehen auch Fragen. [[00_Bis_zum_2_12|Die nächste Sitzung und Fragen]]",
-    "pflicht": "Bis dahin gibt es keine Pflichtaufgabe und keine Abgabetage. [[00_Bis_zum_2_12|Stand 19.11.2026]]",
+    "sitzung": "Prüfungsleistung: Abgabe bis Donnerstag, 17.12.2026, 18:00 Uhr. Vortrag am Freitag, 18.12.2026. [[Prüfungsleistung_Luftpfad|S. 1]]",
+    "pflicht": "Die Frage: Darf Luftpfad den Stundensatz Ingenieur im Wartungsvertrag VTR-1005 zum 1. Januar 2027 anheben, mit welchem Satz und auf welcher Grundlage, und bis wann muss Kantbogen kündigen? Jede Person bearbeitet ihren Teil und trägt ihn am 18.12. vor; das ist Pflicht. [[Prüfungsleistung_Luftpfad|S. 1, Die Frage]]",
     "erwartet": [
-      "Arbeitsplatz der Firma weiterentwickeln: gemeinsamer Ordner mit START, eine Projektanweisung für Luftpfad und ein Gedächtnis der Gruppe mit Stand und Entscheidungen. Es zählt, dass Sie damit arbeiten. [[00_Bis_zum_2_12|Was erwartet ist, 1.]]",
-      "Das Skript „Arbeitsplatz mit KI“ durcharbeiten (kommt vom Dozenten im Kurschat Objektwelt). [[00_Bis_zum_2_12|Was erwartet ist, 2.]]",
+      "Eine Präsentation mit höchstens zwölf Folien als PL_02_Luftpfad.pdf, dazu die Vortragsdatei (z. B. PL_02_Luftpfad.pptx), in 91_Abgabe/Luftpfad_Anlagentechnik/. Keine anderen Dateien in den Ordner; nach der Frist nichts mehr ändern. [[Prüfungsleistung_Luftpfad|S. 3–4, Abgabe bis 17.12.2026]]",
+      "Die letzte Folie zeigt den KI-Einsatz als Tabelle: Wer, Werkzeug, Wofür, Wie geprüft, je Person eine Zeile. Die Tabelle von heute an mitführen. [[Prüfungsleistung_Luftpfad|S. 4, Abgabe bis 17.12.2026]]",
+      "Am 18.12. hat jede Firma 45 Minuten: 20 Minuten Vortrag, 10 Minuten Fragen. Jede Person beantwortet allein eine Frage zu ihrem Teil; Laptop mit den Unterlagen mitbringen. Die Uhrzeit wird am 02.12. gelost. [[Prüfungsleistung_Luftpfad|S. 4, Der Termin am 18.12.2026]]",
+      "Bewertung mit 30 Punkten: 15 für Ergebnis und Belege, 7 für Einsatz und Prüfung der KI, 5 für die Fragen, 3 für den Vortrag. [[Prüfungsleistung_Luftpfad|S. 4–5, Bewertung]]",
+      "Fragen zum Auftrag im Kurschat Objektwelt oder in der Fragestunde am Montag, 14.12.2026, 13:00 bis 16:15 Uhr, online. [[Prüfungsleistung_Luftpfad|S. 5, Regeln]]",
+      "Jede KI ist erlaubt, auch Agenten. Was man von einer anderen Firma erfährt, wird mit Firma und Datum als Quelle genannt. [[Prüfungsleistung_Luftpfad|S. 5, Regeln]]",
       "Folien der Antrittsvorstellung in 91_Abgabe/Luftpfad_Anlagentechnik nachlegen, falls sie dort noch fehlen. [[00_Bis_zum_2_12|Was bleibt]]"
     ],
     "freiwillig": [
@@ -281,6 +285,33 @@
         "q": "[[00_Bis_zum_2_12|Was freiwillig ist]]"
       }
     ],
-    "ruht": "Die Aufgabenblätter der Figuren ruhen bis auf Weiteres: Abgabetage, Stundenangaben, Lieferungen an andere Firmen und der Vortrag mit acht Folien gelten nicht. In 90_Uebergaben wird nichts abgelegt, und niemand wartet auf Post anderer Gruppen. Wann die Blätter wieder gelten, sagt der Dozent. [[00_Bis_zum_2_12|Was bis auf Weiteres nicht gilt]]"
+    "ruht": "Die Aufgabenblätter der Figuren ruhen bis auf Weiteres: Abgabetage, Stundenangaben, Lieferungen an andere Firmen und der Vortrag mit acht Folien gelten nicht. In 90_Uebergaben wird nichts abgelegt, und niemand wartet auf Post anderer Gruppen. Wann die Blätter wieder gelten, sagt der Dozent. [[00_Bis_zum_2_12|Was bis auf Weiteres nicht gilt]]",
+    "pruefung": [
+      {
+        "id": "PL1",
+        "t": "Teil 1, Ausgangssatz Ingenieur",
+        "person": 5
+      },
+      {
+        "id": "PL2",
+        "t": "Teil 2, Verfahren nach § 4",
+        "person": 4
+      },
+      {
+        "id": "PL3",
+        "t": "Teil 3, Näherung mit dem Index",
+        "person": 3
+      },
+      {
+        "id": "PL4",
+        "t": "Teil 4, Laufzeit und Kündigung",
+        "person": 2
+      },
+      {
+        "id": "PL5",
+        "t": "Teil 5, Empfehlung",
+        "person": 1
+      }
+    ]
   }
 }

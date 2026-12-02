@@ -2,6 +2,81 @@
  "version": 1,
  "letzterLauf": "2026-11-30T00:41:42+01:00",
  "projekte": {
+  "PL1": {
+   "status": "offen",
+   "person": 5,
+   "runde": 0,
+   "ergebnis": [],
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "2026-12-02T11:54:41+01:00",
+     "von": "Claude",
+     "art": "neu",
+     "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
+    }
+   ]
+  },
+  "PL2": {
+   "status": "offen",
+   "person": 4,
+   "runde": 0,
+   "ergebnis": [],
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "2026-12-02T11:54:41+01:00",
+     "von": "Claude",
+     "art": "neu",
+     "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
+    }
+   ]
+  },
+  "PL3": {
+   "status": "offen",
+   "person": 3,
+   "runde": 0,
+   "ergebnis": [],
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "2026-12-02T11:54:41+01:00",
+     "von": "Claude",
+     "art": "neu",
+     "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
+    }
+   ]
+  },
+  "PL4": {
+   "status": "offen",
+   "person": 2,
+   "runde": 0,
+   "ergebnis": [],
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "2026-12-02T11:54:41+01:00",
+     "von": "Claude",
+     "art": "neu",
+     "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
+    }
+   ]
+  },
+  "PL5": {
+   "status": "offen",
+   "person": 1,
+   "runde": 0,
+   "ergebnis": [],
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "2026-12-02T11:54:41+01:00",
+     "von": "Claude",
+     "art": "neu",
+     "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
+    }
+   ]
+  },
   "START": {
    "status": "fertig",
    "runde": 2,

@@ -1,0 +1,249 @@
+--- Seite 1 ---
+Prüfungsleistung Luftpfad: Stundensatz Ingenieur zum 1.
+Januar 2027
+Ausgabe am 02.12.2026. Abgabe bis 17.12.2026, 18:00 Uhr. Vortrag am 18.12.2026.
+
+Anlass
+Ihre Buchhaltung braucht im Dezember einen Satz für die Januarrechnung, und der Preisbrief an Kantbogen soll
+bald hinausgehen. Der Wartungsvertrag stammt von 2018, der letzte Preisbrief für den Ingenieur von Ende
+2023. Luftpfad muss jetzt wissen, ob und wie die Firma den Satz anheben darf.
+
+Die Frage
+Darf Luftpfad den Stundensatz Ingenieur im Wartungsvertrag VTR-1005 zum 1. Januar 2027 anheben, mit
+welchem Satz und auf welcher Vertragsgrundlage, und bis wann muss Kantbogen kündigen, wenn Luftpfad die
+Anpassung ankündigt?
+Sie beantworten die Frage als Firma. Der Auftrag hat fünf Teile. Jeder Teil ist einer Person Ihrer Gruppe
+zugeordnet und passt zu ihrer Stelle im Startblatt der Gruppe. Jede Person bearbeitet ihren Teil und trägt ihn
+am 18.12. vor. Das ist Pflicht.
+
+Die fünf Teile sind gleich groß. Jeder Teil verlangt eine Zahl mit Rechenweg und einen Befund. Der Befund ist
+die Antwort auf die zweite Frage des Teils in einem Satz. Jeder Teil nennt die zwei oder drei Unterlagen, aus
+denen er sich lösen lässt. Kein Teil braucht für seine Zahl und seinen Befund das Ergebnis eines anderen Teils.
+Nur die Entscheidung in Teil 5 stützt sich auf alle fünf Ergebnisse. Besprechen Sie sie in der Gruppe.
+
+Die fünf Teile
+Teil 1, Ausgangssatz Ingenieur. Für Kevin Schuster (Person_5, Servicetechniker Lüftung und Kälte). Sie
+arbeiten nach dem Satz, der im Haus gerade abgerechnet wird.
+Um wie viel Prozent liegt der Satz Ingenieur, mit dem Luftpfad im November 2026 rechnet, über dem Satz bei
+Vertragsbeginn? Welcher Stand dieses Satzes ist belegt, und was fehlt dazu? Nennen Sie auch, um wie viel
+Prozent er über dem Satz davor liegt und dieser über dem Satz bei Vertragsbeginn lag. Ist der Brief von 2023
+laut Preisliste eine Fortschreibung oder eine neue Vereinbarung? Runden Sie auf zwei Nachkommastellen.
+Unterlagen für Teil 1:
+   04.03.01.032 Anlage 3 Preisliste vom 06.03.2018, zu lesen Seite 1. Im Datenraum:
+   04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-
+   03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.pdf
+
+   07.24.03.011 Brief Preisanpassung Indexklausel vom 04.12.2023, 1 Seite. Im Datenraum:
+   07_Dienstleister_und_Firmen/07.24_Preisgleitklausel_und_FM_Abrechnung/07.24.03_2022_bis_2026/07.24.0
+   3.011_2023-12-04_Indexberechnung_Luftpfad_Anlagentechnik.pdf
+
+   Postfach 15 Mail Jasmin Ebert an Kai Landmann vom 18.11.2026, Offene Posten Kantbogen, 1 Seite. Im
+   Firmenordner: 0_Allgemein/03_Material/Postfach/15_2026-11-18_Offene_Posten_Kantbogen.eml
+
+Teil 2, Verfahren nach § 4. Für Elena Voss (Person_4, Automationsfachkraft). Sie prüfen genau, welcher Wert
+mit welcher Einheit in eine Formel geht.
+Welchen Satz Ingenieur ergibt die Klausel in § 4 des Vertrags, wenn die Tariflöhne seit Vertragsbeginn um 25
+Prozent und die Erzeugerpreise um 10 Prozent gestiegen sind? Wo weicht der Preisbrief von 2023 vom
+Verfahren des Vertrags ab? Rechnen Sie vom Satz bei Vertragsbeginn und wenden Sie § 4 auch auf
+Stundensätze an.
+Unterlagen für Teil 2:
+
+   04.03.01.018 Wartungsvertrag VTR-1005 vom 06.03.2018, 1 Seite, Scan ohne Textschicht. Im Datenraum:
+   04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.018_2018-
+   03-06_Wartungsvertrag_Torwinkel.pdf
+
+--- Seite 2 ---
+   04.03.01.032 Anlage 3 Preisliste vom 06.03.2018, zu lesen Seite 1. Im Datenraum:
+   04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-
+   03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.pdf
+
+   07.24.03.011 Brief Preisanpassung Indexklausel vom 04.12.2023, 1 Seite. Im Datenraum:
+   07_Dienstleister_und_Firmen/07.24_Preisgleitklausel_und_FM_Abrechnung/07.24.03_2022_bis_2026/07.24.0
+   3.011_2023-12-04_Indexberechnung_Luftpfad_Anlagentechnik.pdf
+
+Teil 3, Näherung mit dem Index. Für Selim Ahrens (Person_3, Disposition Fachfirma). Sie planen Einsätze und
+brauchen dafür belastbare Stundensätze.
+Welchen Satz Ingenieur ergibt der Verbraucherpreisindex zum 01.01.2027? Welcher Stand der Indextabelle
+passt nicht zu diesem Datum? Rechnen Sie wie im Preisbrief von 2023: Satz mal neuer Wert durch alter Wert.
+Alter Wert ist der Indexwert vom Januar 2024, den der letzte Preisbrief als neuen Wert nennt. Neuer Wert ist der
+letzte Wert der Tabelle.
+Unterlagen für Teil 3:
+
+   07.24.03.011 Brief Preisanpassung Indexklausel vom 04.12.2023, 1 Seite. Im Datenraum:
+   07_Dienstleister_und_Firmen/07.24_Preisgleitklausel_und_FM_Abrechnung/07.24.03_2022_bis_2026/07.24.0
+   3.011_2023-12-04_Indexberechnung_Luftpfad_Anlagentechnik.pdf
+
+   Indexreihen_VPI_Basiszins.xlsx, zu lesen Blatt VPI (zählt als 2 Seiten). Im Firmenordner:
+   Person_2/03_Material/Laufwerk/Indexreihen_VPI_Basiszins.xlsx
+
+   Postfach 15 Mail Jasmin Ebert an Kai Landmann vom 18.11.2026, Offene Posten Kantbogen, 1 Seite. Im
+   Firmenordner: 0_Allgemein/03_Material/Postfach/15_2026-11-18_Offene_Posten_Kantbogen.eml
+
+Teil 4, Laufzeit und Kündigung. Für Kai Landmann (Person_2, Kaufmännischer Geschäftsführer). Sie
+verantworten Verträge, Laufzeiten und Kündigungen.
+Bis zu welchem Tag muss eine Kündigung zugehen, damit der Vertrag am Ende der laufenden Periode endet?
+Nennt der Vertrag eine Frist, bis wann eine Preisanpassung angekündigt sein muss? Stichtag ist der
+02.12.2026. Die Periode endet am Tag vor dem Jahrestag des Beginns, der Zugangstag liegt drei
+Kalendermonate davor. Der Tag gilt auch, wenn er auf ein Wochenende oder einen Feiertag fällt.
+Unterlagen für Teil 4:
+
+   04.03.01.018 Wartungsvertrag VTR-1005 vom 06.03.2018, 2 Seiten, Scan ohne Textschicht. Im Datenraum:
+   04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.018_2018-
+   03-06_Wartungsvertrag_Torwinkel.pdf
+
+   04.03.02.007 Nachtrag 3 vom 04.10.2021, zu lesen Seite 1. Im Datenraum:
+   04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.007_2021-
+   10-04_Nachtrag_Torwinkel.pdf
+
+   04.03.02.021 Nachtrag 4 vom 08.07.2024, 1 Seite. Im Datenraum:
+   04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.021_2024-
+   07-08_Nachtrag_Torwinkel.pdf
+
+Teil 5, Empfehlung. Für Henrike Baum (Person_1, Technische Geschäftsführung). Sie entscheiden, welcher
+Zusatzauftrag in die Woche passt.
+
+Was kostet Kantbogen netto 6 Ingenieurstunden Softwarepflege an einem Samstag ohne Anfahrt zum Satz des
+letzten Preisbriefs? Was müssen Torwinkel und Kantbogen dafür liefern? Ihre Firma will ab 01.01.2027 einen
+höheren Satz, aber im Brief nichts als Anpassung nach Vertrag bezeichnen, was der Vertrag anders regelt.
+Wählen Sie als Firma eine dieser Möglichkeiten und begründen Sie sie in einem Satz mit den Ergebnissen Ihrer
+Firma:
+   A: Den Indexsatz als Anpassung nach Vertrag ankündigen.
+   B: Nichts ändern und keinen Preisbrief schicken.
+   C: Den Indexsatz nur als Vorschlag mit Hinweis auf § 4 anbieten.
+
+--- Seite 3 ---
+Zeigen Sie den Ort auf Ihrer Folie im 3D-Modell oder im Geschossplan: Untergeschoss, RLT-Technikräume,
+Raum 0200 (RLT-Technikraum Süd) und Raum 8027 (RLT Technikraum Bürobereiche).
+
+Unterlagen für Teil 5:
+   04.03.01.032 Anlage 3 Preisliste vom 06.03.2018, zu lesen Seite 1. Im Datenraum:
+   04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-
+   03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.pdf
+
+   07.24.03.011 Brief Preisanpassung Indexklausel vom 04.12.2023, 1 Seite. Im Datenraum:
+   07_Dienstleister_und_Firmen/07.24_Preisgleitklausel_und_FM_Abrechnung/07.24.03_2022_bis_2026/07.24.0
+   3.011_2023-12-04_Indexberechnung_Luftpfad_Anlagentechnik.pdf
+
+   04.03.02.021 Nachtrag 4 vom 08.07.2024, 1 Seite. Im Datenraum:
+   04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.021_2024-
+   07-08_Nachtrag_Torwinkel.pdf
+
+Die Nummern stehen im Index: Datenraumindex.xlsx im Datenraum und
+04_Datenraum/00_Auszug_Datenraumindex.xlsx in Ihrem Firmenordner.
+
+
+So gehen Sie vor
+1. Sehen Sie nach, welcher Teil Ihnen zugeordnet ist. Legen Sie die Tabelle für die letzte Folie an (Vorlage
+   unten) und tragen Sie die fünf Namen ein.
+2. Legen Sie in Ihrer KI ein Projekt an. Laden Sie diesen Auftrag und die Unterlagen Ihres Teils hoch. Mehr
+   braucht das Projekt nicht.
+3. Lassen Sie die KI die Zahl mit Rechenweg und den Befund ermitteln. Verlangen Sie zu jeder Angabe die
+   Unterlage und die Seite.
+4. Öffnen Sie jede Unterlage selbst und prüfen Sie jede Zahl an der genannten Stelle. Liest die KI eine
+   Unterlage ohne Textschicht nicht, laden Sie die Seite als Bild hoch.
+5. Halten Sie eine Stelle fest, an der Sie die Antwort der KI mit der Unterlage verglichen haben: die Antwort der
+   KI, die Stelle in der Unterlage und Ihr Urteil.
+6. Stellen Sie Ihren Teil in der Präsentation dar. Wie, entscheiden Sie selbst. Was dazugehören muss, steht im
+   nächsten Abschnitt.
+7. Tragen Sie in die Tabelle für die letzte Folie ein, welches Werkzeug Sie wofür genutzt und wie Sie geprüft
+   haben.
+
+Was zu jedem Teil gehört
+Für jeden der fünf Teile gilt dasselbe.
+   Die Zahl mit Rechenweg und der Befund in einem Satz. Bei Teil 5 kommen die Entscheidung aus der
+   Auswahl und der Ort im Haus dazu.
+   Zu jeder Zahl und jeder Aussage aus einer Unterlage die Dokumentnummer und die Seite, den Abschnitt
+   oder das Tabellenblatt. Die Angabe steht direkt auf der Folie.
+   Eine Stelle, an der Sie eine Antwort der KI mit der Unterlage verglichen haben. Dazu gehören drei Angaben:
+   die Antwort der KI, die Stelle in der Unterlage und Ihr Urteil (stimmt, widerspricht der Unterlage oder ist nicht
+   belegt).
+   Rund vier Minuten Vortrag. Wie viele Folien Ihr Teil bekommt, entscheiden Sie selbst.
+Nennt der Aufgabentext einen Stichtag oder eine Annahme, dann rechnen Sie damit. Fehlt eine Angabe in den
+genannten Unterlagen, dann sagen Sie das und zeigen, wo Sie gesucht haben. Das zählt als richtiger Befund.
+
+Abgabe bis 17.12.2026, 18:00 Uhr
+Sie geben Ihre Präsentation mit höchstens zwölf Folien ab. Das Dateiformat ist frei, zum Beispiel PowerPoint,
+Keynote oder PDF. Tragen Sie nicht aus einem PDF vor, dann legen Sie dieselbe Fassung zusätzlich als PDF ab.
+
+--- Seite 4 ---
+Weichen die beiden Dateien voneinander ab, gilt das PDF. Die Dateien liegen im Ordner
+91_Abgabe/Luftpfad_Anlagentechnik/.
+
+Benennen Sie die Dateien genau so, nur die Endung richtet sich nach dem Format:
+     PL_02_Luftpfad.pdf
+
+     PL_02_Luftpfad.pptx, PL_02_Luftpfad.key oder eine andere Endung für die Datei, aus der Sie vortragen
+
+Keine Leerzeichen, keine Umlaute, kein Datum und keine Fassungsnummer im Namen. Legen Sie eine neue
+Fassung ab, dann ersetzen Sie die alte Datei unter demselben Namen. Andere Dateien gehören nicht in den
+Ordner. Nach der Frist ändern Sie im Ordner nichts mehr. Am 18.12. tragen Sie aus dieser Fassung vor.
+Aufbau und Gestaltung der Präsentation wählen Sie selbst. Vorgegeben sind nur zwei Dinge: An jedem Teil steht
+der Name der Person, die ihn bearbeitet hat. Die letzte Folie zeigt, wie Sie KI eingesetzt haben, nach dieser
+Vorlage:
+
+Wer                                  Werkzeug                          Wofür                Wie geprüft
+Name, Teil 1
+
+Name, Teil 2
+
+Name, Teil 3
+
+Name, Teil 4
+
+Name, Teil 5
+
+Ein Beispiel für eine Zeile: „ChatGPT, Projekt mit unseren Unterlagen. Rechenweg aufgestellt. Jede Zahl in der
+Unterlage nachgeschlagen“. Führen Sie die Tabelle von heute an mit.
+
+Der Termin am 18.12.2026
+Jede Firma hat 45 Minuten für sich. Die Uhrzeit wird am 02.12. gelost.
+
+Minuten Was geschieht
+
+5         Aufbau
+
+20        Vortrag. Jede Person trägt ihren Teil in rund vier Minuten vor. Nach 25 Minuten endet der Vortrag, damit die Zeit für
+          die Fragen bleibt.
+
+10        Fragen. Jede Person beantwortet eine Frage zu ihrem Teil. Die anderen vier helfen dabei nicht. Bei einer der fünf
+          Fragen zeigt die Person eine Zahl von ihren Folien in der Unterlage. Bringen Sie dafür einen Laptop mit Ihren
+          Unterlagen mit.
+
+5         Abbau
+
+5         Bewertung ohne die Firma
+
+
+Bewertung, 30 Punkte
+Die Firma erhält eine Punktzahl. Aus ihr ergibt sich eine Gruppennote.
+
+Punkte Kriterium         So wird gezählt
+15       Ergebnis und    Je Teil 3 Punkte. 2 Punkte, wenn Zahl und Befund mit den Unterlagen übereinstimmen und der Weg
+         Belege          gezeigt ist. 1 Punkt, wenn der Weg stimmt und die Zahl abweicht oder der Befund fehlt. 1 weiterer
+                         Punkt, wenn auf den Folien des Teils jede Zahl aus einer Unterlage ihre Dokumentnummer und
+                         Seite trägt.
+
+7        Einsatz und    Je Teil 1 Punkt, wenn auf den Folien des Teils eine Stelle mit den drei Angaben Antwort der KI,
+         Prüfung der KI Stelle in der Unterlage und Urteil steht. 2 Punkte für die letzte Folie, wenn dort für alle fünf Personen
+                        Werkzeug, Zweck und Art der Prüfung stehen. 1 Punkt, wenn das für drei oder vier Personen gilt.
+
+5        Fragen          Je Person 1 Punkt für die richtige Antwort auf eine Frage zum eigenen Teil.
+
+--- Seite 5 ---
+Punkte Kriterium       So wird gezählt
+
+3       Vortrag        1 Punkt, wenn der Vortrag 18 bis 22 Minuten dauert. 1 Punkt, wenn jede Person 3 bis 5 Minuten
+                       spricht. 1 Punkt, wenn die Präsentation höchstens zwölf Folien hat und mit dem PDF vor der Frist
+                       im Ordner lag.
+
+An jedem der fünf Teile hängen damit 5 der 30 Punkte. Bei Teil 5 gehören zum Ergebnis die Zahl, der Befund
+und die Entscheidung aus der Auswahl.
+
+Regeln
+    Jede KI ist erlaubt, auch Agenten und Automationen. Ein Abo für 20 Dollar reicht, weil jeder Teil mit zwei
+    oder drei Unterlagen auskommt. Welches Werkzeug Sie nutzen, wird nicht bewertet.
+    Sie dürfen weitere Unterlagen aus dem Datenraum heranziehen. Nötig ist das nicht.
+    Was Sie von einer anderen Firma erfahren, nennen Sie mit Firma und Datum als Quelle.
+    Fragen zum Auftrag stellen Sie im Kurschat Objektwelt oder in der Fragestunde am 14.12.2026, 13:00 bis
+    16:15 Uhr, online.
+
