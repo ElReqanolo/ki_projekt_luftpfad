@@ -331,7 +331,7 @@
   // ------------------------------------------------------------------ Projekte
   function projekte() {
     const q = new URLSearchParams(location.hash.split('?')[1] || '');
-    const by = q.get('nach') === 'person' ? 'person' : 'kette';
+    const by = ['person', 'frist'].includes(q.get('nach')) ? q.get('nach') : 'kette';
     const me = Ablage.auth.user();
     // Filter: alle, eine Person (federführend) oder "meine"; Auswahl bleibt im Browser gespeichert
     let wer = q.has('wer') ? q.get('wer') : Ablage.LS.get('projektFilter', '');
@@ -341,17 +341,19 @@
     const list = S.projekte.filter(p => !nr || p.person === nr);
     const groups = new Map();
     list.forEach(p => {
-      const k = by === 'person' ? p.person : p.kette;
+      const k = by === 'person' ? p.person : by === 'frist' ? (p.ruht ? 'ruht' : p.due) : p.kette;
       if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p);
     });
-    const order = by === 'person' ? [...groups.keys()].sort() : [...groups.keys()];
+    // Frist "TT.MM.JJJJ" → "JJJJMMTT" zum Sortieren; ruhende Projekte ans Ende
+    const dkey = k => k === 'ruht' ? '99999999' : k.split('.').reverse().join('');
+    const order = by === 'person' ? [...groups.keys()].sort() : by === 'frist' ? [...groups.keys()].sort((a, b) => dkey(a).localeCompare(dkey(b))) : [...groups.keys()];
     const link = (nach, w) => '#/projekte/?' + new URLSearchParams({ nach, wer: w }).toString();
     main.innerHTML = `
       <header class="page-head"><h1>Projekte</h1>
         <p class="lead">Jede Aufgabe ist ein Projekt mit Zusammenfassung, Fristen und allen zugehörigen Dateien. Jede Aussage verweist auf die Stelle, aus der sie stammt.</p></header>
       <div class="proj-tools">
         <div class="seg" role="group" aria-label="Gruppieren nach">
-          <a href="${link('kette', wer)}" aria-pressed="${by === 'kette'}">nach Vorgang</a><a href="${link('person', wer)}" aria-pressed="${by === 'person'}">nach Person</a></div>
+          <a href="${link('kette', wer)}" aria-pressed="${by === 'kette'}">nach Vorgang</a><a href="${link('person', wer)}" aria-pressed="${by === 'person'}">nach Person</a><a href="${link('frist', wer)}" aria-pressed="${by === 'frist'}">nach Frist</a></div>
         <div class="seg" role="group" aria-label="Projekte anzeigen">
           <a href="${link(by, '')}" aria-pressed="${!nr}">Alle</a>
           ${me && me.person ? `<a href="${link(by, 'meine')}" aria-pressed="${wer === 'meine'}">Nur meine</a>` : ''}
@@ -361,7 +363,7 @@
         <span class="count">${list.length} von ${S.projekte.length} Projekten</span>
       </div>
       ${!me && !nr && Ablage.auth.enabled() ? '<p class="hint">Angemeldet erscheint hier zusätzlich „Nur meine“.</p>' : ''}
-      ${order.map(k => `<section class="block"><h2>${by === 'person' ? personDot(k) + esc(PERS[k].name) : esc(k)}
+      ${order.map(k => `<section class="block"><h2>${by === 'person' ? personDot(k) + esc(PERS[k].name) : by === 'frist' ? (k === 'ruht' ? 'Ruht bis auf Weiteres' : 'Fällig bis ' + esc(k)) : esc(k)}
         ${by === 'kette' && S.ketten[k] ? `<small>${esc(S.ketten[k])}</small>` : ''}</h2>${projList(groups.get(k))}</section>`).join('')}`;
     $('#pf').onchange = e => { location.hash = link(by, me && +e.target.value === me.person ? 'meine' : e.target.value); };
   }
