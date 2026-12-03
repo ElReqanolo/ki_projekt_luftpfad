@@ -20,9 +20,15 @@
      "von": "Kai Landmann",
      "art": "zuteilung",
      "text": "Übernommen von Kai Landmann"
+    },
+    {
+     "datum": "2026-12-03T08:45:15.458Z",
+     "von": "Kai Landmann",
+     "art": "zuteilung",
+     "text": "Abgegeben von Kai Landmann"
     }
    ],
-   "person": 2
+   "person": null
   },
   "PL2": {
    "status": "offen",
