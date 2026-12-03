@@ -4,9 +4,9 @@
  "projekte": {
   "PL1": {
    "status": "offen",
-   "person": null,
    "runde": 0,
    "ergebnis": [],
+   "hinweis": "",
    "feedback": [],
    "verlauf": [
     {
@@ -14,8 +14,15 @@
      "von": "Claude",
      "art": "neu",
      "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
+    },
+    {
+     "datum": "2026-12-03T08:45:10.013Z",
+     "von": "Kai Landmann",
+     "art": "zuteilung",
+     "text": "Übernommen von Kai Landmann"
     }
-   ]
+   ],
+   "person": 2
   },
   "PL2": {
    "status": "offen",
