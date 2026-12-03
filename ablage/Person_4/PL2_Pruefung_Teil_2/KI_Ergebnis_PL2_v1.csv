@@ -1,0 +1,8 @@
+Schritt;Wert;Quelle
+Satz Ingenieur bei Vertragsbeginn;89,00 EUR;04.03.01.018 S. 2 § 5
+Anteil Tariflöhne;0,60;04.03.01.018 S. 1 § 4
+Anteil Erzeugerpreise;0,40;04.03.01.018 S. 1 § 4
+Steigerung Tariflöhne;+25 % (Faktor 1,25);Annahme Prüfungsblatt Teil 2
+Steigerung Erzeugerpreise;+10 % (Faktor 1,10);Annahme Prüfungsblatt Teil 2
+Faktor 0,60*1,25 + 0,40*1,10;1,19;Rechnung
+Satz 89,00 * 1,19;105,91 EUR;Rechnung

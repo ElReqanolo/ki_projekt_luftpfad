@@ -1,0 +1,7 @@
+Schritt;Wert;Quelle
+Satz Ingenieur ab 01.01.2024;101,74 EUR;07.24.03.011 S. 1
+Alter Wert VPI 2024-01;117,4;07.24.03.011 S. 1; Indexreihen_VPI_Basiszins.xlsx Blatt VPI Zeile 2024-01
+Neuer Wert VPI letzter Tabellenwert 2026-09;124,1;Indexreihen_VPI_Basiszins.xlsx Blatt VPI Zeile 2026-09
+Faktor 124,1 / 117,4;1,057070;Rechnung
+Veränderung;5,71 %;Rechnung
+Satz 101,74 * 124,1 / 117,4;107,55 EUR;Rechnung

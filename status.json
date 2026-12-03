@@ -1,12 +1,15 @@
 {
  "version": 1,
- "letzterLauf": "2026-12-03T09:44:05+01:00",
+ "letzterLauf": "2026-12-03T09:49:06+01:00",
  "projekte": {
   "PL1": {
-   "status": "offen",
-   "runde": 0,
-   "ergebnis": [],
-   "hinweis": "",
+   "status": "infos",
+   "runde": 1,
+   "ergebnis": [
+    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v1.md",
+    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v1.csv"
+   ],
+   "hinweis": "Runde 1 (Teilergebnis): Satz Nov. 2026 = 101,74 EUR, +14,31 % ggü. 89,00 EUR (davor +7,79 %, dann +6,06 %). Offen: Fortschreibung oder neue Vereinbarung, dafür fehlt die Preisliste.",
    "feedback": [],
    "verlauf": [
     {
@@ -26,15 +29,31 @@
      "von": "Kai Landmann",
      "art": "zuteilung",
      "text": "Abgegeben von Kai Landmann"
+    },
+    {
+     "datum": "2026-12-03T09:49:06+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen) – Teilergebnis, Infos benötigt"
     }
    ],
-   "person": null
+   "person": null,
+   "benoetigt": [
+    {
+     "was": "04.03.01.032 Anlage 3 Preisliste vom 06.03.2018 (S. 1)",
+     "von": "Kevin Schuster (laut Prüfungsblatt) bzw. wer den Teil übernimmt",
+     "wo": "Datenraum im Kursteam, Pfad laut Prüfungsblatt; in den Projektordner ablage/Person_5/PL1_Pruefung_Teil_1/ legen"
+    }
+   ]
   },
   "PL2": {
-   "status": "offen",
+   "status": "infos",
    "person": null,
-   "runde": 0,
-   "ergebnis": [],
+   "runde": 1,
+   "ergebnis": [
+    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v1.md",
+    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v1.csv"
+   ],
    "feedback": [],
    "verlauf": [
     {
@@ -42,14 +61,31 @@
      "von": "Claude",
      "art": "neu",
      "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
+    },
+    {
+     "datum": "2026-12-03T09:49:06+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen) – Teilergebnis, Infos benötigt"
+    }
+   ],
+   "hinweis": "Runde 1 (Teilergebnis): § 4 ergibt 89,00 × (0,6×1,25 + 0,4×1,10) = 105,91 EUR; Brief 2023 weicht ab (VPI statt Tariflohn/Erzeugerpreis, Basis 2020, Ausgang 2023). Offen: Abgleich mit der Preisliste.",
+   "benoetigt": [
+    {
+     "was": "04.03.01.032 Anlage 3 Preisliste vom 06.03.2018 (S. 1)",
+     "von": "Elena Voss (laut Prüfungsblatt) bzw. wer den Teil übernimmt",
+     "wo": "Datenraum im Kursteam, Pfad laut Prüfungsblatt; in den Projektordner ablage/Person_4/PL2_Pruefung_Teil_2/ legen"
     }
    ]
   },
   "PL3": {
-   "status": "offen",
+   "status": "ki_erledigt",
    "person": null,
-   "runde": 0,
-   "ergebnis": [],
+   "runde": 1,
+   "ergebnis": [
+    "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v1.md",
+    "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v1.csv"
+   ],
    "feedback": [],
    "verlauf": [
     {
@@ -57,14 +93,24 @@
      "von": "Claude",
      "art": "neu",
      "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
+    },
+    {
+     "datum": "2026-12-03T09:49:06+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen)"
     }
-   ]
+   ],
+   "hinweis": "Runde 1: VPI-Näherung 101,74 × 124,1/117,4 = 107,55 EUR; Befund: letzter Tabellenwert ist September 2026, nicht Januar 2027. Offen: Prüfung durch die Person."
   },
   "PL4": {
-   "status": "offen",
+   "status": "infos",
    "person": null,
-   "runde": 0,
-   "ergebnis": [],
+   "runde": 1,
+   "ergebnis": [
+    "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v1.md",
+    "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v1.csv"
+   ],
    "feedback": [],
    "verlauf": [
     {
@@ -72,14 +118,36 @@
      "von": "Claude",
      "art": "neu",
      "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
+    },
+    {
+     "datum": "2026-12-03T09:49:06+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen) – Teilergebnis, Infos benötigt"
+    }
+   ],
+   "hinweis": "Runde 1 (Teilergebnis): Periode endet 02.04.2027, Kündigung muss bis 02.01.2027 zugehen; der Vertrag nennt keine Ankündigungsfrist für Preisanpassungen. Offen: Nachträge 3 und 4.",
+   "benoetigt": [
+    {
+     "was": "04.03.02.007 Nachtrag 3 vom 04.10.2021 (S. 1)",
+     "von": "Kai Landmann (laut Prüfungsblatt) bzw. wer den Teil übernimmt",
+     "wo": "Datenraum im Kursteam, Pfad laut Prüfungsblatt; in den Projektordner ablage/Person_2/PL4_Pruefung_Teil_4/ legen"
+    },
+    {
+     "was": "04.03.02.021 Nachtrag 4 vom 08.07.2024",
+     "von": "Kai Landmann (laut Prüfungsblatt) bzw. wer den Teil übernimmt",
+     "wo": "Datenraum im Kursteam, Pfad laut Prüfungsblatt; in den Projektordner ablage/Person_2/PL4_Pruefung_Teil_4/ legen"
     }
    ]
   },
   "PL5": {
-   "status": "offen",
+   "status": "infos",
    "person": null,
-   "runde": 0,
-   "ergebnis": [],
+   "runde": 1,
+   "ergebnis": [
+    "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v1.md",
+    "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v1.csv"
+   ],
    "feedback": [],
    "verlauf": [
     {
@@ -87,6 +155,25 @@
      "von": "Claude",
      "art": "neu",
      "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
+    },
+    {
+     "datum": "2026-12-03T09:49:06+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen) – Teilergebnis, Infos benötigt"
+    }
+   ],
+   "hinweis": "Runde 1 (Teilergebnis): 6 × 101,74 = 610,44 EUR netto ohne Samstagszuschlag; Entscheidungsvorlage A/B/C, Räume 0200/8027 (1. UG). Offen: Zuschlag und Lieferpflichten (Preisliste, Nachtrag 4), Entscheidung der Gruppe.",
+   "benoetigt": [
+    {
+     "was": "04.03.01.032 Anlage 3 Preisliste vom 06.03.2018 (S. 1)",
+     "von": "Henrike Baum (laut Prüfungsblatt) bzw. wer den Teil übernimmt",
+     "wo": "Datenraum im Kursteam, Pfad laut Prüfungsblatt; in den Projektordner ablage/Person_1/PL5_Pruefung_Teil_5/ legen"
+    },
+    {
+     "was": "04.03.02.021 Nachtrag 4 vom 08.07.2024",
+     "von": "Henrike Baum (laut Prüfungsblatt) bzw. wer den Teil übernimmt",
+     "wo": "Datenraum im Kursteam, Pfad laut Prüfungsblatt; in den Projektordner ablage/Person_1/PL5_Pruefung_Teil_5/ legen"
     }
    ]
   },

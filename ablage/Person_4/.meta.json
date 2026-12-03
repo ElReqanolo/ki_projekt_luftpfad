@@ -48,5 +48,15 @@
   "herkunft": "PDF-Fassung der Antrittsvorstellung aus dem Abgabeordner 91_Abgabe/Luftpfad_Anlagentechnik (Antrittsvorstellung_Luftpfad.pptx), umgewandelt mit LibreOffice; Dateiname nach dem Hinweis im Abgabeordner",
   "von": "Claude",
   "am": "02.12.2026"
+ },
+ "PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v1.md": {
+  "herkunft": "KI-Agent, Runde 1, Quellen in der Datei",
+  "von": "KI-Agent",
+  "am": "03.12.2026"
+ },
+ "PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v1.csv": {
+  "herkunft": "KI-Agent, Runde 1, Quellen in der Datei",
+  "von": "KI-Agent",
+  "am": "03.12.2026"
  }
 }
