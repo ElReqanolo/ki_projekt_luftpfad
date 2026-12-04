@@ -1,0 +1,10 @@
+Schritt;Wert;Quelle
+Satz Ingenieur des letzten Preisbriefs (ab 01.01.2024);101,74 EUR;07.24.03.011 S. 1
+Softwarepflege nach Zeitaufwand Ingenieur;Satz Ingenieur;04.03.01.032 S. 1 Abschnitt 5
+Stunden;6;Prüfungsblatt Teil 5
+6 * 101,74;610,44 EUR;Rechnung
+Zuschlag Samstag;25 %;04.03.01.032 S. 1 Abschnitt 2
+610,44 * 0,25;152,61 EUR;Rechnung
+Anfahrt;0,00 EUR (laut Aufgabe ohne);Prüfungsblatt Teil 5
+Summe netto;763,05 EUR;Rechnung
+Andere Lesart (Satz mit Zuschlag erst auf Cent gerundet: 127,18 * 6);763,08 EUR;Rechnung

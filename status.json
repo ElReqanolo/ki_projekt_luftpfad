@@ -1,23 +1,24 @@
 {
  "version": 1,
- "letzterLauf": "2026-12-03T09:49:06+01:00",
+ "letzterLauf": "2026-12-04T10:15:00+01:00",
  "projekte": {
   "PL1": {
-   "status": "ueberprueft",
-   "runde": 1,
+   "status": "ki_erledigt",
+   "runde": 2,
    "ergebnis": [
-    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v1.md",
-    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v1.csv"
+    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v2.md",
+    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v2.csv"
    ],
-   "hinweis": "Runde 1 (Teilergebnis): Satz Nov. 2026 = 101,74 EUR, +14,31 % ggü. 89,00 EUR (davor +7,79 %, dann +6,06 %). Offen: Fortschreibung oder neue Vereinbarung, dafür fehlt die Preisliste.",
+   "hinweis": "Runde 2: 101,74 EUR liegt 14,31 % über 89,00 EUR (davor +7,79 %, dann +6,06 %); laut Preisliste ist der Brief 2023 eine Fortschreibung nach der Klausel. Offen: Prüfung durch die Person; Beleg für 95,93 EUR fehlt in den Unterlagen.",
    "feedback": [
     {
      "datum": "2026-12-04T09:19:17+01:00",
      "von": "Claude (Datenaktualisierung)",
      "text": "Die fehlenden Unterlagen liegen jetzt auf der Webseite (aus dem Kursordner vom 03.12.2026): 04.03.01.032 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.pdf (und .xlsx). Bitte das Ergebnis damit vervollständigen.",
      "runde": 1,
-     "erledigt": false,
-     "art": "infos"
+     "erledigt": true,
+     "art": "infos",
+     "antwort": "Preisliste eingearbeitet: 89,00 EUR bestätigt, Brief 2023 laut Preisliste eine Fortschreibung (v2)."
     }
    ],
    "verlauf": [
@@ -50,17 +51,23 @@
      "von": "Claude",
      "art": "infos",
      "text": "Fehlende Unterlagen aus dem Datenraum geliefert (files/92_Datenraum)"
+    },
+    {
+     "datum": "2026-12-04T10:15:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: gelieferte Unterlagen eingearbeitet (Feedback)"
     }
    ],
    "person": null
   },
   "PL2": {
-   "status": "ueberprueft",
+   "status": "ki_erledigt",
    "person": null,
-   "runde": 1,
+   "runde": 2,
    "ergebnis": [
-    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v1.md",
-    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v1.csv"
+    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v2.md",
+    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v2.csv"
    ],
    "feedback": [
     {
@@ -68,8 +75,9 @@
      "von": "Claude (Datenaktualisierung)",
      "text": "Die fehlenden Unterlagen liegen jetzt auf der Webseite (aus dem Kursordner vom 03.12.2026): 04.03.01.032 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.pdf (und .xlsx). Bitte das Ergebnis damit vervollständigen.",
      "runde": 1,
-     "erledigt": false,
-     "art": "infos"
+     "erledigt": true,
+     "art": "infos",
+     "antwort": "Preisliste eingearbeitet: Ausgangssatz 89,00 EUR und Verweis auf die Klausel bestätigt, Zahl unverändert (v2)."
     }
    ],
    "verlauf": [
@@ -90,9 +98,15 @@
      "von": "Claude",
      "art": "infos",
      "text": "Fehlende Unterlagen aus dem Datenraum geliefert (files/92_Datenraum)"
+    },
+    {
+     "datum": "2026-12-04T10:15:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: gelieferte Unterlagen eingearbeitet (Feedback)"
     }
    ],
-   "hinweis": "Runde 1 (Teilergebnis): § 4 ergibt 89,00 × (0,6×1,25 + 0,4×1,10) = 105,91 EUR; Brief 2023 weicht ab (VPI statt Tariflohn/Erzeugerpreis, Basis 2020, Ausgang 2023). Offen: Abgleich mit der Preisliste."
+   "hinweis": "Runde 2: § 4 ergibt 89,00 × 1,19 = 105,91 EUR; Brief 2023 weicht ab (VPI statt 60/40, Basis 2020 statt 2010, Ausgang 2023 statt Vertragsbeginn). Offen: Prüfung durch die Person."
   },
   "PL3": {
    "status": "ki_erledigt",
@@ -120,12 +134,12 @@
    "hinweis": "Runde 1: VPI-Näherung 101,74 × 124,1/117,4 = 107,55 EUR; Befund: letzter Tabellenwert ist September 2026, nicht Januar 2027. Offen: Prüfung durch die Person."
   },
   "PL4": {
-   "status": "ueberprueft",
+   "status": "ki_erledigt",
    "person": null,
-   "runde": 1,
+   "runde": 2,
    "ergebnis": [
-    "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v1.md",
-    "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v1.csv"
+    "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v2.md",
+    "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v2.csv"
    ],
    "feedback": [
     {
@@ -133,8 +147,9 @@
      "von": "Claude (Datenaktualisierung)",
      "text": "Die fehlenden Unterlagen liegen jetzt auf der Webseite (aus dem Kursordner vom 03.12.2026): 04.03.02.007 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.007_2021-10-04_Nachtrag_Torwinkel.pdf; 04.03.02.021 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.021_2024-07-08_Nachtrag_Torwinkel.pdf (und .docx). Bitte das Ergebnis damit vervollständigen.",
      "runde": 1,
-     "erledigt": false,
-     "art": "infos"
+     "erledigt": true,
+     "art": "infos",
+     "antwort": "Nachträge 3 und 4 eingearbeitet: Laufzeit und Frist bestätigt, keine Ankündigungsfrist (v2)."
     }
    ],
    "verlauf": [
@@ -155,17 +170,23 @@
      "von": "Claude",
      "art": "infos",
      "text": "Fehlende Unterlagen aus dem Datenraum geliefert (files/92_Datenraum)"
+    },
+    {
+     "datum": "2026-12-04T10:15:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: gelieferte Unterlagen eingearbeitet (Feedback)"
     }
    ],
-   "hinweis": "Runde 1 (Teilergebnis): Periode endet 02.04.2027, Kündigung muss bis 02.01.2027 zugehen; der Vertrag nennt keine Ankündigungsfrist für Preisanpassungen. Offen: Nachträge 3 und 4."
+   "hinweis": "Runde 2: Periode endet 02.04.2027, Kündigung muss bis 02.01.2027 zugehen; weder Vertrag noch Nachträge 3 und 4 nennen eine Ankündigungsfrist. Offen: Prüfung durch die Person."
   },
   "PL5": {
-   "status": "ueberprueft",
+   "status": "ki_erledigt",
    "person": null,
-   "runde": 1,
+   "runde": 2,
    "ergebnis": [
-    "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v1.md",
-    "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v1.csv"
+    "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v2.md",
+    "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v2.csv"
    ],
    "feedback": [
     {
@@ -173,8 +194,9 @@
      "von": "Claude (Datenaktualisierung)",
      "text": "Die fehlenden Unterlagen liegen jetzt auf der Webseite (aus dem Kursordner vom 03.12.2026): 04.03.01.032 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.pdf (und .xlsx); 04.03.02.021 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.021_2024-07-08_Nachtrag_Torwinkel.pdf (und .docx). Bitte das Ergebnis damit vervollständigen.",
      "runde": 1,
-     "erledigt": false,
-     "art": "infos"
+     "erledigt": true,
+     "art": "infos",
+     "antwort": "Preisliste und Nachtrag 4 eingearbeitet: Samstag +25 % ergibt 763,05 EUR netto, Lieferpflichten aus Vertrag § 9 und Preisliste (v2)."
     }
    ],
    "verlauf": [
@@ -195,9 +217,15 @@
      "von": "Claude",
      "art": "infos",
      "text": "Fehlende Unterlagen aus dem Datenraum geliefert (files/92_Datenraum)"
+    },
+    {
+     "datum": "2026-12-04T10:15:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: gelieferte Unterlagen eingearbeitet (Feedback)"
     }
    ],
-   "hinweis": "Runde 1 (Teilergebnis): 6 × 101,74 = 610,44 EUR netto ohne Samstagszuschlag; Entscheidungsvorlage A/B/C, Räume 0200/8027 (1. UG). Offen: Zuschlag und Lieferpflichten (Preisliste, Nachtrag 4), Entscheidung der Gruppe."
+   "hinweis": "Runde 2: 6 × 101,74 EUR + 25 % Samstag = 763,05 EUR netto; Lieferpflichten: Zutritt, Strom/Wasser/Hilfsmittel, Arbeitsschein oder Ticket; Entscheidungsvorlage A/B/C. Offen: Entscheidung der Gruppe, Prüfung durch die Person."
   },
   "START": {
    "status": "fertig",
