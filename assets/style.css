@@ -506,3 +506,15 @@ main:focus-visible { outline: none; } /* Fokus nach Seitenwechsel nur für Scree
 #assign { display: inline-flex; margin-left: .5rem; vertical-align: middle; }
 #assign.busy { opacity: .5; pointer-events: none; }
 #assign select { font: inherit; padding: .15rem .3rem; }
+
+/* KI-Ergebnis mit Quelle daneben */
+dialog:has(.ki-split.has-src) { max-width: min(1400px, 97vw); }
+.ki-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.ki-split.has-src { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.ki-src { max-height: 65vh; overflow: auto; border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 8px; padding: .8rem 1rem; }
+.ki-src h2 { font-size: 1.1rem; overflow-wrap: anywhere; }
+.ki-src .close { float: right; background: none; border: 1px solid var(--btn-border); border-radius: 8px; padding: .25em .7em; cursor: pointer; color: var(--ink); }
+.ki-src pre.text { max-height: none; }
+.md a.q, .ki-src a.q { white-space: normal; }
+pre.text mark { background: #ffe27a; color: #0d2b48; box-shadow: 0 0 0 2px #ffe27a; border-radius: 2px; }
+@media (max-width: 860px) { .ki-split.has-src { grid-template-columns: minmax(0, 1fr); } }

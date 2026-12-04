@@ -681,10 +681,10 @@
   $('#q').addEventListener('input', e => { clearTimeout(searchT); const v = e.target.value; searchT = setTimeout(() => { if (v.trim().length > 1) location.hash = '#/suche/' + encodeURIComponent(v); }, 350); });
 
   // ------------------------------------------------------------------ Quellen-Leiste
-  async function openDrawer(fileId, loc) {
+  async function openDrawer(fileId, loc, box) {
     const f = FILES[fileId]; if (!f) return;
     const page = (loc.match(/S\.\s*(\d+)/) || [])[1];
-    const d = $('#drawer'), inner = $('.drawer-inner', d);
+    const d = $('#drawer'), inner = box || $('.drawer-inner', d);
     inner.innerHTML = `
       <button class="close" aria-label="Schließen">Schließen</button>
       <p class="folder">Quelle</p>
@@ -697,18 +697,95 @@
         ${f.ext === 'pdf' ? `<a class="btn" href="${fileUrl(f)}#page=${page || 1}" target="_blank" rel="noopener">PDF${page ? ' an Seite ' + page : ''} öffnen</a>` : ''}
       </div>
       <div class="excerpt"><p class="hint">Auszug wird geladen …</p></div>`;
-    d.classList.add('on'); d.setAttribute('aria-hidden', 'false');
-    $('.close', d).onclick = closeDrawer; $('.close', d).focus();
+    if (box) { box.hidden = false; box.closest('.ki-split').classList.add('has-src'); $('.close', box).onclick = () => { box.hidden = true; box.closest('.ki-split').classList.remove('has-src'); }; }
+    else { d.classList.add('on'); d.setAttribute('aria-hidden', 'false'); $('.close', d).onclick = closeDrawer; }
+    $('.close', inner).focus();
     const txt = await (await fetch(`data/text/${f.id}.txt`)).text();
     let part = txt;
     if (page) { const m = txt.split(/^--- Seite \d+ ---$/m); part = m[+page] || txt; }
-    $('.excerpt', inner).innerHTML = `<h3>${page ? 'Text von Seite ' + page : 'Text der Datei'}</h3><pre class="text">${esc(part.trim().slice(0, 6000))}${part.length > 6000 ? '\n…' : ''}</pre>`;
+    const mk = markText(part, loc, f);
+    $('.excerpt', inner).innerHTML = `<h3>${page ? 'Text von Seite ' + page : 'Text der Datei'}</h3>
+      ${mk.n ? '' : loc ? '<p class="hint small">Die Stelle ließ sich im Text nicht automatisch finden.</p>' : ''}
+      <pre class="text">${mk.n ? mk.html : esc(part.trim().slice(0, 6000)) + (part.length > 6000 ? '\n…' : '')}</pre>`;
+    const first = $('.excerpt mark', inner); if (first) first.scrollIntoView({ block: 'center' });
+  }
+  // Markiert die Stelle aus der Quellenangabe im Text: „Zitat“, § N / Abschnitt N, Postfach Nr. N, Zeile N
+  function markText(txt, loc, f) {
+    const R = [], lines = [], add = (a, b) => { if (a >= 0 && b > a) R.push([a, b]); };
+    let off = 0; txt.split('\n').forEach(l => { lines.push([off, off + l.length, l]); off += l.length + 1; });
+    const low = txt.toLowerCase();
+    for (const m of loc.matchAll(/[„“"]([^„“”"]{3,120})[“”"]/g)) { const i = low.indexOf(m[1].toLowerCase()); add(i, i + m[1].length); }
+    // OCR liest § oft als $, S, 5 oder 8; Überschriften stehen als „N Titel“ am Zeilenanfang
+    for (const m of loc.matchAll(/(?:§|Abschn(?:itt|\.)?)\s*(\d+)/g)) {
+      const re = new RegExp(`^\\s*(?:[§$S58]\\s*)?${m[1]}\\s+[A-ZÄÖÜ]|§\\s*${m[1]}(?!\\d)`), l = lines.find(x => re.test(x[2]));
+      if (l) add(l[0], l[1]);
+    }
+    const nums = s => [...s.matchAll(/(\d+)\s*[–-]\s*(\d+)|(\d+)/g)].flatMap(x => x[3] ? [+x[3]] : Array.from({ length: Math.min(+x[2] - +x[1], 50) + 1 }, (_, i) => +x[1] + i));
+    const nr = loc.match(/Nr\.\s*([\d\s,–-]+(?:und\s*\d+)?)/);
+    if (nr && /Postfach/.test(f.name)) nums(nr[1]).forEach(n => {
+      const i = lines.findIndex(x => x[2].trim() === 'Nr. ' + n); if (i < 0) return;
+      const j = lines.findIndex((x, k) => k > i && /^Nr\. \d+$/.test(x[2].trim()));
+      add(lines[i][0], lines[j < 0 ? lines.length - 1 : j - 1][1]);
+    });
+    const zl = loc.match(/Zeilen?\s*([\d\s,–-]+(?:und\s*\d+)?)/);
+    if (zl && ['md', 'txt', 'csv'].includes(f.ext)) nums(zl[1]).forEach(n => { const l = lines[n - 1]; if (l) add(l[0], l[1]); });
+    if (!R.length) {
+      // Ersatz: Teile der Angabe wörtlich, dann Daten und Belegnummern, bei „Kopf“ die ersten Zeilen
+      loc.split(/[,;]/).map(x => x.trim()).filter(x => x.length >= 6 && !/^(S\.|Seite)\s*[\d–-]+$/.test(x)).forEach(x => { const i = low.indexOf(x.toLowerCase()); add(i, i + x.length); });
+      if (!R.length) for (const m of loc.matchAll(/\b\d{2}\.\d{2}\.\d{4}\b|\b\d{4}\/\d{3,5}\b|\b\d{5,}\b/g)) lines.filter(l => l[2].includes(m[0])).slice(0, 10).forEach(l => add(l[0], l[1]));
+      if (!R.length && /\bKopf\b/.test(loc)) lines.filter(l => l[2].trim() && !/^--- /.test(l[2])).slice(0, 4).forEach(l => add(l[0], l[1]));
+    }
+    if (!R.length) return { n: 0 };
+    R.sort((a, b) => a[0] - b[0]);
+    let html = '', pos = 0;
+    R.forEach(([a, b]) => { if (b <= pos) return; a = Math.max(a, pos); html += esc(txt.slice(pos, a)) + '<mark>' + esc(txt.slice(a, b)) + '</mark>'; pos = b; });
+    return { n: R.length, html: html + esc(txt.slice(pos)) };
+  }
+
+  // ------------------------------------------------------------------ Quellen in KI-Ergebnissen
+  // Der Agent schreibt [Quelle, Stelle; Quelle, Stelle] und erklärt Kurzformen im Ergebnis, z. B. **VTR** = 04.03.01.018 …
+  const pickFile = hits => {
+    if (hits.length > 1 && new Set(hits.map(h => h.path.replace(/\.[^.]+$/, ''))).size === 1) hits = hits.filter(h => h.ext === 'pdf').concat(hits.filter(h => h.ext === 'md'), hits).slice(0, 1);
+    return hits.length === 1 ? hits[0] : null;
+  };
+  function fileFor(src, person) {
+    src = src.replace(/[`*]/g, '').replace(/^files\//, '').trim();
+    if (/^(Postfach|PF)\b|^Nr\.\s*\d/.test(src)) return pickFile(S.dateien.filter(f => f.name === '00_Postfach_als_Text.txt'));
+    if (/^(Personenbriefing|PB)\b/.test(src)) {
+      const n = (src.match(/Personenbriefing[ _]([A-ZÄÖÜ]\w+[ _][A-ZÄÖÜ]\w+)/) || [])[1], who = n || (PERS[person] && PERS[person].name);
+      return who ? pickFile(S.dateien.filter(f => f.name.startsWith('Personenbriefing_' + who.replace(' ', '_')))) : null;
+    }
+    if (/^(Firmenbriefing|FB)\b/.test(src)) return pickFile(S.dateien.filter(f => f.name.startsWith('Firmenbriefing')));
+    const pre = src.match(/^([^\s…]+?)_?…/);
+    if (pre) return pickFile(S.dateien.filter(f => f.name.startsWith(pre[1])));
+    const key = (src.match(/\b\d{2}\.\d{2}(?:\.\d{2})?\.\d{3}\b/) || src.match(/[\wäöüÄÖÜß./-]+\.(?:pdf|md|txt|xlsx|csv|docx|eml|png|jpg)\b/i) || [])[0];
+    return key ? pickFile(S.dateien.filter(f => f.path.includes(key))) : null;
+  }
+  function citer(md, path) {
+    const L = {};
+    for (const m of md.matchAll(/\*\*([^*\n]{1,24})\*\*\s*[=:]\s*([^;\n]+)/g)) {
+      const ks = m[1].split(/\s*\/\s*/), vs = m[2].split(/\s*(?:\/|\bbzw\.)\s*/);
+      ks.forEach((k, i) => { L[k.trim()] = (ks.length > 1 && vs[i]) || m[2]; });
+    }
+    const abbrs = Object.keys(L).sort((a, b) => b.length - a.length), person = +((path.match(/Person_(\d)/) || [])[1]);
+    return inner => {
+      let hit = false;
+      const out = inner.split(/\s*;\s*/).map(seg => {
+        const a = abbrs.find(k => seg === k || seg.startsWith(k + ',') || seg.startsWith(k + ' '));
+        const f = fileFor(a ? L[a] : seg.split(',')[0], person) || (!a && fileFor(seg, person));
+        if (!f) return esc(seg);
+        hit = true;
+        const loc = /Postfach/.test(f.name) ? seg : (a ? seg.slice(a.length) : seg.slice(seg.split(',')[0].length)).replace(/^[,\s]+/, '');
+        return `<a class="q" href="#/datei/${f.id}" data-file="${f.id}" data-loc="${esc(loc)}" title="Quelle: ${esc(f.path)}">${esc(seg)}</a>`;
+      });
+      return hit ? '[' + out.join('; ') + ']' : null;
+    };
   }
   function closeDrawer() { const d = $('#drawer'); d.classList.remove('on'); d.setAttribute('aria-hidden', 'true'); }
 
   document.addEventListener('click', e => {
     const q = e.target.closest('a.q[data-file]');
-    if (q && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openDrawer(q.dataset.file, q.dataset.loc || ''); return; }
+    if (q && !e.metaKey && !e.ctrlKey) { e.preventDefault(); const box = q.closest('.ki-split'); openDrawer(q.dataset.file, q.dataset.loc || '', box && $('.ki-src', box)); return; }
     const cn = e.target.closest('[data-cancel]');
     if (cn) { const dl = cn.closest('dialog'); if (dl) dl.close('cancel'); return; }
     const rv = e.target.closest('[data-reveal]');
@@ -890,9 +967,11 @@
     });
   }
   function showText(path, txt) {
-    const d = $('#dlg');
+    const d = $('#dlg'), cite = citer(txt, path), html = mdLite(txt, null, cite);
     d.innerHTML = `<form method="dialog" class="dlg wide"><h2>${esc(path.split('/').pop())}</h2><p class="muted small">${esc(path)}</p>
-      <div class="md">${mdLite(txt)}</div><div class="btnrow"><button class="btn primary" value="ok">Schließen</button></div></form>`;
+      ${html.includes('class="q"') ? '<p class="hint small">Quellenangaben anklicken: Die Quelle erscheint rechts, die Stelle ist markiert.</p>' : ''}
+      <div class="ki-split"><div class="md">${html}</div><aside class="ki-src" hidden></aside></div>
+      <div class="btnrow"><button class="btn primary" value="ok">Schließen</button></div></form>`;
     d.onclose = null; d.showModal();
   }
   // ------------------------------------------------------------------ Notizen
@@ -986,9 +1065,12 @@
   }
 
   // Sehr kleiner Markdown-Darsteller für die Ergebnisse des Agenten
-  function mdLite(md, wl) {
-    // [[Ziel]] oder [[Ziel|Text]]: vor dem Maskieren herausnehmen, danach als Link einsetzen
-    const inline = t => { const w = []; if (wl) t = t.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, a, b) => '\u0000' + (w.push(wl(a.trim(), (b || a).trim())) - 1) + '\u0000'); return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\u0000(\d+)\u0000/g, (m, i) => w[i]); };
+  function mdLite(md, wl, cite) {
+    // [[Ziel]] oder [[Ziel|Text]] und Quellenangaben [Quelle, Stelle]: vor dem Maskieren herausnehmen, danach als Link einsetzen
+    const inline = t => {
+      const w = [], keep = h => '\u0000' + (w.push(h) - 1) + '\u0000';
+      if (wl) t = t.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, a, b) => keep(wl(a.trim(), (b || a).trim())));
+      if (cite) t = t.replace(/\[([^[\]\u0000]{2,300})\](?!\()/g, (m, a) => { const h = cite(a); return h ? keep(h) : m; }); return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\u0000(\d+)\u0000/g, (m, i) => w[i]); };
     const lines = md.replace(/\r/g, '').split('\n'); let out = '', i = 0;
     while (i < lines.length) {
       const l = lines[i];
