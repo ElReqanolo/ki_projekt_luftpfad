@@ -8,7 +8,7 @@
   let S, FILES = {}, PROJ = {}, PERS = {}, CITES = {}, SEARCH = null;
 
   const COLORS = { 1: 'p1', 2: 'p2', 3: 'p3', 4: 'p4', 5: 'p5' };
-  const AREA_LABEL = { Allgemein: 'Allgemein', Person_1: 'Person 1', Person_2: 'Person 2', Person_3: 'Person 3', Person_4: 'Person 4', Person_5: 'Person 5' };
+  const AREA_LABEL = { Allgemein: 'Allgemein', Datenraum: 'Datenraum (Kursteam)', Person_1: 'Person 1', Person_2: 'Person 2', Person_3: 'Person 3', Person_4: 'Person 4', Person_5: 'Person 5' };
   const fmtSize = b => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : (b / 1048576).toFixed(1).replace('.', ',') + ' MB';
   const fileUrl = f => 'files/' + f.path.split('/').map(encodeURIComponent).join('/');
   const slug = s => s.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/ß/g, 'ss')

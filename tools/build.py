@@ -14,6 +14,9 @@ Datei treffen (Teil des Pfads), sonst bricht der Build ab.
 import html, json, os, re, shutil, subprocess, sys, hashlib
 
 SRC, ROOT = sys.argv[1], sys.argv[2]
+# Optional: Ordner, der 92_Datenraum enthält (vollständiger Kursordner). Übernommen werden nur die
+# Dateien aus content/datenraum.txt. Ohne Angabe bleiben die bisher übernommenen Dateien erhalten.
+DR_SRC = sys.argv[3] if len(sys.argv) > 3 else None
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import extract  # noqa: E402
 
@@ -54,11 +57,13 @@ def fid(rel):
 
 def area_of(rel):
     top = rel.split('/')[0]
-    return top if top.startswith('Person_') else 'Allgemein'
+    return top if top.startswith('Person_') else 'Datenraum' if top == '92_Datenraum' else 'Allgemein'
 
 
 def category_of(rel):
     parts = rel.split('/')
+    if parts[0] == '92_Datenraum':
+        return 'Datenraum (Kursteam)'
     sub = parts[1] if len(parts) > 2 else ''
     return {
         '01_Briefings': 'Briefings', '02_Aufgaben': 'Aufgaben', '03_Material': 'Material',
@@ -93,7 +98,21 @@ def split_pages(text):
 
 
 # ---------------------------------------------------------------- Dateien
+def datenraum_list():
+    p = os.path.join(ROOT, 'content', 'datenraum.txt')
+    if not os.path.exists(p):
+        return []
+    return [l.strip() for l in open(p, encoding='utf-8') if l.strip() and not l.startswith('#')]
+
+
 def collect_files():
+    import tempfile
+    keep = None
+    dr_root = DR_SRC
+    if not dr_root and os.path.isdir(os.path.join(FILES_DIR, '92_Datenraum')):
+        keep = tempfile.mkdtemp()
+        shutil.copytree(os.path.join(FILES_DIR, '92_Datenraum'), os.path.join(keep, '92_Datenraum'))
+        dr_root = keep
     if os.path.exists(FILES_DIR):
         shutil.rmtree(FILES_DIR)
     os.makedirs(TEXT_DIR, exist_ok=True)
@@ -119,6 +138,29 @@ def collect_files():
                 'ocr': '[OCR]' in text, 'projects': [], 'hint': '',
             })
             print('  ', rel)
+    for rel_dr in datenraum_list():
+        p = os.path.join(dr_root or '', '92_Datenraum', rel_dr)
+        if not dr_root or not os.path.exists(p):
+            raise SystemExit(f'Datenraum-Datei fehlt: {rel_dr} (Kursordner als 3. Argument angeben)')
+        rel = '92_Datenraum/' + rel_dr
+        fn = os.path.basename(p)
+        dst = os.path.join(FILES_DIR, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy2(p, dst)
+        ext = fn.rsplit('.', 1)[-1].lower()
+        text = extract.extract(p)
+        i = fid(rel)
+        with open(os.path.join(TEXT_DIR, i + '.txt'), 'w') as f:
+            f.write(text)
+        files.append({
+            'id': i, 'path': rel, 'name': fn, 'ext': ext, 'kind': KIND.get(ext, ext.upper()),
+            'size': os.path.getsize(p), 'area': area_of(rel), 'category': category_of(rel),
+            'pages': len(split_pages(text)) if ext == 'pdf' else None,
+            'ocr': '[OCR]' in text, 'projects': [], 'hint': 'aus dem Datenraum des Kursteams',
+        })
+        print('  ', rel)
+    if keep:
+        shutil.rmtree(keep)
     files.sort(key=lambda f: f['path'])
     return files
 

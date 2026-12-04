@@ -3,14 +3,23 @@
  "letzterLauf": "2026-12-03T09:49:06+01:00",
  "projekte": {
   "PL1": {
-   "status": "infos",
+   "status": "ueberprueft",
    "runde": 1,
    "ergebnis": [
     "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v1.md",
     "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v1.csv"
    ],
    "hinweis": "Runde 1 (Teilergebnis): Satz Nov. 2026 = 101,74 EUR, +14,31 % ggü. 89,00 EUR (davor +7,79 %, dann +6,06 %). Offen: Fortschreibung oder neue Vereinbarung, dafür fehlt die Preisliste.",
-   "feedback": [],
+   "feedback": [
+    {
+     "datum": "2026-12-04T09:19:17+01:00",
+     "von": "Claude (Datenaktualisierung)",
+     "text": "Die fehlenden Unterlagen liegen jetzt auf der Webseite (aus dem Kursordner vom 03.12.2026): 04.03.01.032 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.pdf (und .xlsx). Bitte das Ergebnis damit vervollständigen.",
+     "runde": 1,
+     "erledigt": false,
+     "art": "infos"
+    }
+   ],
    "verlauf": [
     {
      "datum": "2026-12-02T11:54:41+01:00",
@@ -35,26 +44,34 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen) – Teilergebnis, Infos benötigt"
+    },
+    {
+     "datum": "2026-12-04T09:19:17+01:00",
+     "von": "Claude",
+     "art": "infos",
+     "text": "Fehlende Unterlagen aus dem Datenraum geliefert (files/92_Datenraum)"
     }
    ],
-   "person": null,
-   "benoetigt": [
-    {
-     "was": "04.03.01.032 Anlage 3 Preisliste vom 06.03.2018 (S. 1)",
-     "von": "Kevin Schuster (laut Prüfungsblatt) bzw. wer den Teil übernimmt",
-     "wo": "Datenraum im Kursteam, Pfad laut Prüfungsblatt; in den Projektordner ablage/Person_5/PL1_Pruefung_Teil_1/ legen"
-    }
-   ]
+   "person": null
   },
   "PL2": {
-   "status": "infos",
+   "status": "ueberprueft",
    "person": null,
    "runde": 1,
    "ergebnis": [
     "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v1.md",
     "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v1.csv"
    ],
-   "feedback": [],
+   "feedback": [
+    {
+     "datum": "2026-12-04T09:19:17+01:00",
+     "von": "Claude (Datenaktualisierung)",
+     "text": "Die fehlenden Unterlagen liegen jetzt auf der Webseite (aus dem Kursordner vom 03.12.2026): 04.03.01.032 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.pdf (und .xlsx). Bitte das Ergebnis damit vervollständigen.",
+     "runde": 1,
+     "erledigt": false,
+     "art": "infos"
+    }
+   ],
    "verlauf": [
     {
      "datum": "2026-12-02T11:54:41+01:00",
@@ -67,16 +84,15 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen) – Teilergebnis, Infos benötigt"
+    },
+    {
+     "datum": "2026-12-04T09:19:17+01:00",
+     "von": "Claude",
+     "art": "infos",
+     "text": "Fehlende Unterlagen aus dem Datenraum geliefert (files/92_Datenraum)"
     }
    ],
-   "hinweis": "Runde 1 (Teilergebnis): § 4 ergibt 89,00 × (0,6×1,25 + 0,4×1,10) = 105,91 EUR; Brief 2023 weicht ab (VPI statt Tariflohn/Erzeugerpreis, Basis 2020, Ausgang 2023). Offen: Abgleich mit der Preisliste.",
-   "benoetigt": [
-    {
-     "was": "04.03.01.032 Anlage 3 Preisliste vom 06.03.2018 (S. 1)",
-     "von": "Elena Voss (laut Prüfungsblatt) bzw. wer den Teil übernimmt",
-     "wo": "Datenraum im Kursteam, Pfad laut Prüfungsblatt; in den Projektordner ablage/Person_4/PL2_Pruefung_Teil_2/ legen"
-    }
-   ]
+   "hinweis": "Runde 1 (Teilergebnis): § 4 ergibt 89,00 × (0,6×1,25 + 0,4×1,10) = 105,91 EUR; Brief 2023 weicht ab (VPI statt Tariflohn/Erzeugerpreis, Basis 2020, Ausgang 2023). Offen: Abgleich mit der Preisliste."
   },
   "PL3": {
    "status": "ki_erledigt",
@@ -104,14 +120,23 @@
    "hinweis": "Runde 1: VPI-Näherung 101,74 × 124,1/117,4 = 107,55 EUR; Befund: letzter Tabellenwert ist September 2026, nicht Januar 2027. Offen: Prüfung durch die Person."
   },
   "PL4": {
-   "status": "infos",
+   "status": "ueberprueft",
    "person": null,
    "runde": 1,
    "ergebnis": [
     "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v1.md",
     "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v1.csv"
    ],
-   "feedback": [],
+   "feedback": [
+    {
+     "datum": "2026-12-04T09:19:17+01:00",
+     "von": "Claude (Datenaktualisierung)",
+     "text": "Die fehlenden Unterlagen liegen jetzt auf der Webseite (aus dem Kursordner vom 03.12.2026): 04.03.02.007 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.007_2021-10-04_Nachtrag_Torwinkel.pdf; 04.03.02.021 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.021_2024-07-08_Nachtrag_Torwinkel.pdf (und .docx). Bitte das Ergebnis damit vervollständigen.",
+     "runde": 1,
+     "erledigt": false,
+     "art": "infos"
+    }
+   ],
    "verlauf": [
     {
      "datum": "2026-12-02T11:54:41+01:00",
@@ -124,31 +149,34 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen) – Teilergebnis, Infos benötigt"
-    }
-   ],
-   "hinweis": "Runde 1 (Teilergebnis): Periode endet 02.04.2027, Kündigung muss bis 02.01.2027 zugehen; der Vertrag nennt keine Ankündigungsfrist für Preisanpassungen. Offen: Nachträge 3 und 4.",
-   "benoetigt": [
-    {
-     "was": "04.03.02.007 Nachtrag 3 vom 04.10.2021 (S. 1)",
-     "von": "Kai Landmann (laut Prüfungsblatt) bzw. wer den Teil übernimmt",
-     "wo": "Datenraum im Kursteam, Pfad laut Prüfungsblatt; in den Projektordner ablage/Person_2/PL4_Pruefung_Teil_4/ legen"
     },
     {
-     "was": "04.03.02.021 Nachtrag 4 vom 08.07.2024",
-     "von": "Kai Landmann (laut Prüfungsblatt) bzw. wer den Teil übernimmt",
-     "wo": "Datenraum im Kursteam, Pfad laut Prüfungsblatt; in den Projektordner ablage/Person_2/PL4_Pruefung_Teil_4/ legen"
+     "datum": "2026-12-04T09:19:17+01:00",
+     "von": "Claude",
+     "art": "infos",
+     "text": "Fehlende Unterlagen aus dem Datenraum geliefert (files/92_Datenraum)"
     }
-   ]
+   ],
+   "hinweis": "Runde 1 (Teilergebnis): Periode endet 02.04.2027, Kündigung muss bis 02.01.2027 zugehen; der Vertrag nennt keine Ankündigungsfrist für Preisanpassungen. Offen: Nachträge 3 und 4."
   },
   "PL5": {
-   "status": "infos",
+   "status": "ueberprueft",
    "person": null,
    "runde": 1,
    "ergebnis": [
     "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v1.md",
     "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v1.csv"
    ],
-   "feedback": [],
+   "feedback": [
+    {
+     "datum": "2026-12-04T09:19:17+01:00",
+     "von": "Claude (Datenaktualisierung)",
+     "text": "Die fehlenden Unterlagen liegen jetzt auf der Webseite (aus dem Kursordner vom 03.12.2026): 04.03.01.032 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.pdf (und .xlsx); 04.03.02.021 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.021_2024-07-08_Nachtrag_Torwinkel.pdf (und .docx). Bitte das Ergebnis damit vervollständigen.",
+     "runde": 1,
+     "erledigt": false,
+     "art": "infos"
+    }
+   ],
    "verlauf": [
     {
      "datum": "2026-12-02T11:54:41+01:00",
@@ -161,21 +189,15 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen) – Teilergebnis, Infos benötigt"
-    }
-   ],
-   "hinweis": "Runde 1 (Teilergebnis): 6 × 101,74 = 610,44 EUR netto ohne Samstagszuschlag; Entscheidungsvorlage A/B/C, Räume 0200/8027 (1. UG). Offen: Zuschlag und Lieferpflichten (Preisliste, Nachtrag 4), Entscheidung der Gruppe.",
-   "benoetigt": [
-    {
-     "was": "04.03.01.032 Anlage 3 Preisliste vom 06.03.2018 (S. 1)",
-     "von": "Henrike Baum (laut Prüfungsblatt) bzw. wer den Teil übernimmt",
-     "wo": "Datenraum im Kursteam, Pfad laut Prüfungsblatt; in den Projektordner ablage/Person_1/PL5_Pruefung_Teil_5/ legen"
     },
     {
-     "was": "04.03.02.021 Nachtrag 4 vom 08.07.2024",
-     "von": "Henrike Baum (laut Prüfungsblatt) bzw. wer den Teil übernimmt",
-     "wo": "Datenraum im Kursteam, Pfad laut Prüfungsblatt; in den Projektordner ablage/Person_1/PL5_Pruefung_Teil_5/ legen"
+     "datum": "2026-12-04T09:19:17+01:00",
+     "von": "Claude",
+     "art": "infos",
+     "text": "Fehlende Unterlagen aus dem Datenraum geliefert (files/92_Datenraum)"
     }
-   ]
+   ],
+   "hinweis": "Runde 1 (Teilergebnis): 6 × 101,74 = 610,44 EUR netto ohne Samstagszuschlag; Entscheidungsvorlage A/B/C, Räume 0200/8027 (1. UG). Offen: Zuschlag und Lieferpflichten (Preisliste, Nachtrag 4), Entscheidung der Gruppe."
   },
   "START": {
    "status": "fertig",

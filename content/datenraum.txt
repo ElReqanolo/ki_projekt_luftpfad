@@ -1,0 +1,8 @@
+# Dateien aus 92_Datenraum (Kursteam), die zusätzlich auf der Webseite liegen.
+# Pfade relativ zu 92_Datenraum/. Neu bauen mit: python3 -I tools/build.py <Paket> . <Kursordner mit 92_Datenraum>
+# Für die Prüfungsleistung (00_Prüfungsleistung_Luftpfad.pdf, Teile 1, 2, 4, 5):
+04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.pdf
+04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.xlsx
+04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.007_2021-10-04_Nachtrag_Torwinkel.pdf
+04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.021_2024-07-08_Nachtrag_Torwinkel.pdf
+04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.021_2024-07-08_Nachtrag_Torwinkel.docx

@@ -12,7 +12,7 @@
       "blatt": "Prüfungsleistung_Luftpfad",
       "worum": "Um wie viel Prozent liegt der Satz Ingenieur, mit dem Luftpfad im November 2026 rechnet, über dem Satz bei Vertragsbeginn, und über dem Satz davor? Welcher Stand ist belegt, was fehlt dazu, und ist der Brief von 2023 laut Preisliste eine Fortschreibung oder eine neue Vereinbarung? Auf zwei Nachkommastellen runden. [[Prüfungsleistung_Luftpfad|S. 1, Teil 1, Ausgangssatz Ingenieur]]",
       "fakten": [
-        "Unterlage 04.03.01.032 Anlage 3 Preisliste vom 06.03.2018, Seite 1: fehlt im Firmenpaket und liegt nur im Datenraum des Kursteams; bitte herunterladen und in den Projektordner legen. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 1]]",
+        "Unterlage 04.03.01.032 Anlage 3 Preisliste vom 06.03.2018, Seite 1: liegt auf der Webseite unter Dateien, Bereich „Datenraum (Kursteam)“. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 1]] [[04.03.01.032|S. 1]]",
         "Unterlage 07.24.03.011 Preisbrief vom 04.12.2023 liegt im Paket. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 1]] [[07.24.03.011|S. 1]]",
         "Unterlage Postfach Nr. 15, Mail von Jasmin Ebert an Kai Landmann vom 18.11.2026, liegt im Paket. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 1]] [[15_2026-11-18|Mail]]",
         "Fehlt eine Angabe in den genannten Unterlagen, dann das sagen und zeigen, wo gesucht wurde; das zählt als richtiger Befund. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]"
@@ -29,7 +29,8 @@
       ],
       "dateien": [
         "07.24.03.011",
-        "15_2026-11-18"
+        "15_2026-11-18",
+        "04.03.01.032"
       ],
       "zuteilbar": true
     },
@@ -46,7 +47,7 @@
       "worum": "Welchen Satz Ingenieur ergibt die Klausel in § 4 des Vertrags, wenn die Tariflöhne seit Vertragsbeginn um 25 Prozent und die Erzeugerpreise um 10 Prozent gestiegen sind? Wo weicht der Preisbrief von 2023 vom Verfahren des Vertrags ab? Vom Satz bei Vertragsbeginn rechnen und § 4 auch auf Stundensätze anwenden. [[Prüfungsleistung_Luftpfad|S. 1, Teil 2, Verfahren nach § 4]]",
       "fakten": [
         "Unterlage 04.03.01.018 Wartungsvertrag VTR-1005 vom 06.03.2018: liegt im Paket, ist aber ein Scan ohne Textschicht. Liest die KI ihn nicht, die Seite als Bild hochladen. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 2]] [[Prüfungsleistung_Luftpfad|S. 3, So gehen Sie vor, 4.]] [[04.03.01.018|S. 1]]",
-        "Unterlage 04.03.01.032 Preisliste: fehlt im Firmenpaket und liegt nur im Datenraum des Kursteams; bitte herunterladen und in den Projektordner legen. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 2]]",
+        "Unterlage 04.03.01.032 Preisliste: liegt auf der Webseite unter Dateien, Bereich „Datenraum (Kursteam)“. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 2]] [[04.03.01.032|S. 1]]",
         "Unterlage 07.24.03.011 Preisbrief vom 04.12.2023 liegt im Paket. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 2]]",
         "Fehlt eine Angabe in den genannten Unterlagen, dann das sagen und zeigen, wo gesucht wurde; das zählt als richtiger Befund. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]"
       ],
@@ -62,7 +63,8 @@
       ],
       "dateien": [
         "04.03.01.018",
-        "07.24.03.011"
+        "07.24.03.011",
+        "04.03.01.032"
       ],
       "zuteilbar": true
     },
@@ -111,7 +113,7 @@
       "worum": "Bis zu welchem Tag muss eine Kündigung zugehen, damit der Vertrag am Ende der laufenden Periode endet, und nennt der Vertrag eine Frist, bis wann eine Preisanpassung angekündigt sein muss? Stichtag 02.12.2026; die Periode endet am Tag vor dem Jahrestag des Beginns, der Zugangstag liegt drei Kalendermonate davor und gilt auch an Wochenenden und Feiertagen. [[Prüfungsleistung_Luftpfad|S. 2, Teil 4, Laufzeit und Kündigung]]",
       "fakten": [
         "Unterlage 04.03.01.018 Wartungsvertrag (2 Seiten, Scan ohne Textschicht) liegt im Paket. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 4]] [[04.03.01.018|S. 1–2]]",
-        "Unterlagen 04.03.02.007 Nachtrag 3 vom 04.10.2021 (Seite 1) und 04.03.02.021 Nachtrag 4 vom 08.07.2024: fehlt im Firmenpaket und liegt nur im Datenraum des Kursteams; bitte herunterladen und in den Projektordner legen. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 4]]",
+        "Unterlagen 04.03.02.007 Nachtrag 3 vom 04.10.2021 (Seite 1) und 04.03.02.021 Nachtrag 4 vom 08.07.2024: liegt auf der Webseite unter Dateien, Bereich „Datenraum (Kursteam)“. [[Prüfungsleistung_Luftpfad|S. 2, Unterlagen für Teil 4]] [[04.03.02.007|S. 1]] [[04.03.02.021|S. 1]]",
         "Fehlt eine Angabe in den genannten Unterlagen, dann das sagen und zeigen, wo gesucht wurde; das zählt als richtiger Befund. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]"
       ],
       "abgabe": [
@@ -125,7 +127,9 @@
         "Wer den Teil bearbeitet, teilt die Gruppe auf der Projektseite selbst zu. Laut Blatt passt der Teil zur Stelle Kaufmännischer Geschäftsführer (Kai Landmann). Die Person trägt ihn am 18.12. vor; das ist Pflicht. [[Prüfungsleistung_Luftpfad|S. 2, Teil 4]] [[Prüfungsleistung_Luftpfad|S. 1, Die Frage]]"
       ],
       "dateien": [
-        "04.03.01.018"
+        "04.03.01.018",
+        "04.03.02.007",
+        "04.03.02.021"
       ],
       "zuteilbar": true
     },
@@ -143,7 +147,7 @@
       "fakten": [
         "Die Entscheidung stützt sich auf alle fünf Ergebnisse; sie wird in der Gruppe besprochen. [[Prüfungsleistung_Luftpfad|S. 1, Die fünf Teile]]",
         "Auf der Folie wird der Ort gezeigt: Untergeschoss, RLT-Technikräume 0200 „RLT-Technikraum Süd“ und 8027 „RLT Technikraum Bürobereiche“ (im 3D-Modell oder Geschossplan; siehe Seite „Gebäude“). [[Prüfungsleistung_Luftpfad|S. 3, Teil 5]]",
-        "Unterlage 07.24.03.011 Preisbrief liegt im Paket; 04.03.01.032 Preisliste und 04.03.02.021 Nachtrag 4: fehlt im Firmenpaket und liegt nur im Datenraum des Kursteams; bitte herunterladen und in den Projektordner legen. [[Prüfungsleistung_Luftpfad|S. 3, Unterlagen für Teil 5]] [[07.24.03.011|S. 1]]",
+        "Unterlage 07.24.03.011 Preisbrief liegt im Paket; 04.03.01.032 Preisliste und 04.03.02.021 Nachtrag 4: liegt auf der Webseite unter Dateien, Bereich „Datenraum (Kursteam)“. [[Prüfungsleistung_Luftpfad|S. 3, Unterlagen für Teil 5]] [[07.24.03.011|S. 1]] [[04.03.01.032|S. 1]] [[04.03.02.021|S. 1]]",
         "Fehlt eine Angabe in den genannten Unterlagen, dann das sagen und zeigen, wo gesucht wurde; das zählt als richtiger Befund. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]"
       ],
       "abgabe": [
@@ -158,7 +162,9 @@
         "Wer den Teil bearbeitet, teilt die Gruppe auf der Projektseite selbst zu. Laut Blatt passt der Teil zur Stelle Technische Geschäftsführung (Henrike Baum). Die Person trägt ihn am 18.12. vor; das ist Pflicht. [[Prüfungsleistung_Luftpfad|S. 2, Teil 5]] [[Prüfungsleistung_Luftpfad|S. 1, Die Frage]]"
       ],
       "dateien": [
-        "07.24.03.011"
+        "07.24.03.011",
+        "04.03.01.032",
+        "04.03.02.021"
       ],
       "zuteilbar": true
     },
