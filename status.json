@@ -63,9 +63,15 @@
      "von": "Admin",
      "art": "zuteilung",
      "text": "Zugeteilt an Elena Voss"
+    },
+    {
+     "datum": "2026-12-07T18:25:14.125Z",
+     "von": "Admin",
+     "art": "zuteilung",
+     "text": "Zugeteilt an Kevin Schuster"
     }
    ],
-   "person": 4
+   "person": 5
   },
   "PL2": {
    "status": "ki_erledigt",
