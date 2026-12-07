@@ -128,12 +128,12 @@
   },
   "PL3": {
    "status": "ki_erledigt",
-   "person": null,
    "runde": 1,
    "ergebnis": [
     "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v1.md",
     "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v1.csv"
    ],
+   "hinweis": "Runde 1: VPI-Näherung 101,74 × 124,1/117,4 = 107,55 EUR; Befund: letzter Tabellenwert ist September 2026, nicht Januar 2027. Offen: Prüfung durch die Person.",
    "feedback": [],
    "verlauf": [
     {
@@ -147,9 +147,15 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen)"
+    },
+    {
+     "datum": "2026-12-07T18:25:24.864Z",
+     "von": "Admin",
+     "art": "zuteilung",
+     "text": "Zugeteilt an Selim Ahrens"
     }
    ],
-   "hinweis": "Runde 1: VPI-Näherung 101,74 × 124,1/117,4 = 107,55 EUR; Befund: letzter Tabellenwert ist September 2026, nicht Januar 2027. Offen: Prüfung durch die Person."
+   "person": 3
   },
   "PL4": {
    "status": "ki_erledigt",
