@@ -69,12 +69,12 @@
   },
   "PL2": {
    "status": "ki_erledigt",
-   "person": null,
    "runde": 2,
    "ergebnis": [
     "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v2.md",
     "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v2.csv"
    ],
+   "hinweis": "Runde 2: § 4 ergibt 89,00 × 1,19 = 105,91 EUR; Brief 2023 weicht ab (VPI statt 60/40, Basis 2020 statt 2010, Ausgang 2023 statt Vertragsbeginn). Offen: Prüfung durch die Person.",
    "feedback": [
     {
      "datum": "2026-12-04T09:19:17+01:00",
@@ -110,9 +110,15 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 2: gelieferte Unterlagen eingearbeitet (Feedback)"
+    },
+    {
+     "datum": "2026-12-07T18:25:07.292Z",
+     "von": "Admin",
+     "art": "zuteilung",
+     "text": "Zugeteilt an Elena Voss"
     }
    ],
-   "hinweis": "Runde 2: § 4 ergibt 89,00 × 1,19 = 105,91 EUR; Brief 2023 weicht ab (VPI statt 60/40, Basis 2020 statt 2010, Ausgang 2023 statt Vertragsbeginn). Offen: Prüfung durch die Person."
+   "person": 4
   },
   "PL3": {
    "status": "ki_erledigt",
