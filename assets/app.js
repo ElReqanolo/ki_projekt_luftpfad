@@ -763,9 +763,11 @@
   }
   function citer(md, path) {
     const L = {};
-    for (const m of md.matchAll(/\*\*([^*\n]{1,24})\*\*\s*[=:]\s*([^;\n]+)/g)) {
+    // Kurzformen fett (**VTR** = …) oder als Listenpunkt (- VTR = …)
+    const legend = [...md.matchAll(/\*\*([^*\n]{1,24})\*\*\s*[=:]\s*([^;\n]+)/g), ...md.matchAll(/^\s*[-*]\s+([^\s=*`][^=\n]{0,23}?)\s+=\s+(.+)$/gm)];
+    for (const m of legend) {
       const ks = m[1].split(/\s*\/\s*/), vs = m[2].split(/\s*(?:\/|\bbzw\.)\s*/);
-      ks.forEach((k, i) => { L[k.trim()] = (ks.length > 1 && vs[i]) || m[2]; });
+      ks.forEach((k, i) => { if (!(k.trim() in L)) L[k.trim()] = (ks.length > 1 && vs[i]) || m[2]; });
     }
     const abbrs = Object.keys(L).sort((a, b) => b.length - a.length), person = +((path.match(/Person_(\d)/) || [])[1]);
     return inner => {
