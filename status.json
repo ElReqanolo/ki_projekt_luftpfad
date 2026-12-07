@@ -212,12 +212,12 @@
   },
   "PL5": {
    "status": "ki_erledigt",
-   "person": null,
    "runde": 2,
    "ergebnis": [
     "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v2.md",
     "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v2.csv"
    ],
+   "hinweis": "Runde 2: 6 × 101,74 EUR + 25 % Samstag = 763,05 EUR netto; Lieferpflichten: Zutritt, Strom/Wasser/Hilfsmittel, Arbeitsschein oder Ticket; Entscheidungsvorlage A/B/C. Offen: Entscheidung der Gruppe, Prüfung durch die Person.",
    "feedback": [
     {
      "datum": "2026-12-04T09:19:17+01:00",
@@ -253,9 +253,15 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 2: gelieferte Unterlagen eingearbeitet (Feedback)"
+    },
+    {
+     "datum": "2026-12-07T18:25:39.878Z",
+     "von": "Admin",
+     "art": "zuteilung",
+     "text": "Zugeteilt an Henrike Baum"
     }
    ],
-   "hinweis": "Runde 2: 6 × 101,74 EUR + 25 % Samstag = 763,05 EUR netto; Lieferpflichten: Zutritt, Strom/Wasser/Hilfsmittel, Arbeitsschein oder Ticket; Entscheidungsvorlage A/B/C. Offen: Entscheidung der Gruppe, Prüfung durch die Person."
+   "person": 1
   },
   "START": {
    "status": "fertig",
