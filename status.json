@@ -159,12 +159,12 @@
   },
   "PL4": {
    "status": "ki_erledigt",
-   "person": null,
    "runde": 2,
    "ergebnis": [
     "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v2.md",
     "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v2.csv"
    ],
+   "hinweis": "Runde 2: Periode endet 02.04.2027, Kündigung muss bis 02.01.2027 zugehen; weder Vertrag noch Nachträge 3 und 4 nennen eine Ankündigungsfrist. Offen: Prüfung durch die Person.",
    "feedback": [
     {
      "datum": "2026-12-04T09:19:17+01:00",
@@ -200,9 +200,15 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 2: gelieferte Unterlagen eingearbeitet (Feedback)"
+    },
+    {
+     "datum": "2026-12-07T18:25:32.702Z",
+     "von": "Admin",
+     "art": "zuteilung",
+     "text": "Zugeteilt an Kai Landmann"
     }
    ],
-   "hinweis": "Runde 2: Periode endet 02.04.2027, Kündigung muss bis 02.01.2027 zugehen; weder Vertrag noch Nachträge 3 und 4 nennen eine Ankündigungsfrist. Offen: Prüfung durch die Person."
+   "person": 2
   },
   "PL5": {
    "status": "ki_erledigt",
