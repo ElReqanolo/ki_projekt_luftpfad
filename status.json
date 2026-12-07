@@ -57,9 +57,15 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 2: gelieferte Unterlagen eingearbeitet (Feedback)"
+    },
+    {
+     "datum": "2026-12-07T18:24:50.749Z",
+     "von": "Admin",
+     "art": "zuteilung",
+     "text": "Zugeteilt an Elena Voss"
     }
    ],
-   "person": null
+   "person": 4
   },
   "PL2": {
    "status": "ki_erledigt",
