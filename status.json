@@ -932,14 +932,22 @@
    "person": 3
   },
   "A166": {
-   "status": "ki_erledigt",
+   "status": "ueberprueft",
    "runde": 2,
    "ergebnis": [
     "ablage/Person_2/A166_Regierechnung_Forum_Messung_und_Nachweise/KI_Ergebnis_A166_v2.md",
     "ablage/Person_2/A166_Regierechnung_Forum_Messung_und_Nachweise/KI_Ergebnis_A166_v2.csv"
    ],
    "hinweis": "Runde 2: Prüfung der Regierechnung 2026-1182 bestätigt; Messangebot ruht. Offen: Bestellung klären, Entscheidung zur Rechnung.",
-   "feedback": [],
+   "feedback": [
+    {
+     "datum": "2026-12-08T16:28:05.534Z",
+     "von": "Kai Landmann",
+     "text": "Formoliere es anders",
+     "runde": 2,
+     "erledigt": false
+    }
+   ],
    "verlauf": [
     {
      "datum": "20.11.2026",
@@ -952,6 +960,12 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    },
+    {
+     "datum": "2026-12-08T16:28:05.535Z",
+     "von": "Kai Landmann",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
     }
    ],
    "person": 2
