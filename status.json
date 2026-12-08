@@ -1,6 +1,6 @@
 {
  "version": 1,
- "letzterLauf": "2026-12-08T17:30:00+01:00",
+ "letzterLauf": "2026-12-09T00:45:00+01:00",
  "projekte": {
   "PL1": {
    "status": "ki_erledigt",
@@ -80,13 +80,13 @@
    "person": 5
   },
   "PL2": {
-   "status": "ueberprueft",
-   "runde": 3,
+   "status": "ki_erledigt",
+   "runde": 4,
    "ergebnis": [
-    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v3.md",
-    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v3.csv"
+    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v4.md",
+    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v4.csv"
    ],
-   "hinweis": "Runde 3: § 4 ergibt 89,00 × 1,19 = 105,91 EUR; Brief 2023 weicht ab (Index statt 60/40, Basis 2020 statt 2010, Ausgang 2023 statt Vertragsbeginn). Jetzt jede Angabe mit wörtlichem Zitat. Offen: Prüfung durch Elena Voss.",
+   "hinweis": "Runde 4: Klausel § 4 jetzt im Wortlaut des Vertrags, Aussage 2 nach Feedback; 89,00 × 1,19 = 105,91 EUR unverändert. Offen: Prüfung und Urteil durch Elena Voss.",
    "feedback": [
     {
      "datum": "2026-12-04T09:19:17+01:00",
@@ -102,10 +102,11 @@
      "von": "Elena Voss",
      "text": "Zu korrigierende Aussage 1: Die Pauschale wird zum 1. Januar angepasst [04.03.01.018, S. 1, „Die Pauschale wird zum 1. Januar eines Jahres angepasst“]. Maßgeblich sind zu 60 Prozent die Tariflöhne im Gewerbe [04.03.01.018, S. 1, „Maßgeblich sind zu 60 Prozent die“] und zu 40 Prozent die Erzeugerpreise der verwendeten Materialien [04.03.01.018, S. 1, „zu 40 Prozent die Entwicklung der Erzeugerpreise“], jeweils ab den Werten bei Vertragsbeginn [04.03.01.018, S. 1, „jeweils ausgehend von den Werten bei Vertragsbeginn“].\n\nDer Text, der Aussage 1 korrigieren soll: §4 in der Datei aus dem Anhang, von \"Die Pauschale wird... bis ... jeweils ausgehend von den Werten bis Vertragsbeginn.\" Der Text aus der PDF, den ich gerade beschrieben habe, soll 1 zu 1 zu übernommen werden. es gab nämlich im Antwortsatz der \nKI einige Formulierungsfehler. \n\nZu korrigierende Aussage 2: Der Verbraucherpreisindex gilt nur, wenn diese Werte entfallen, und dann auf Basis 2010\n\nDer Text, der Aussage 2 korrigieren soll: Es gelten die\nveröffentlichten Tariflöhne und Erzeugerpreise. Der Verbraucherpreisindex gilt nur, wenn diese Werte entfallen, und dann auf Basis 2010\n\nIch habe jetzt dein Ergebnis zu Ende gelesen. Ich möchte, dass du die Änderungen, die ich dir gegeben habe, anpasst. Der neue Stundensatz von 105,91 €/ h ist richtig. Du hast das auch richtig begründet. Der Befund klingt auch sehr gut.",
      "runde": 3,
-     "erledigt": false,
+     "erledigt": true,
      "dateien": [
       "ablage/Person_4/PL2_Pruefung_Teil_2/Verbesserungen/2026-12-08_2010_04.03.01.018_2018-03-06_Wartungsvertrag_Torwinkel.pdf"
-     ]
+     ],
+     "antwort": "v4: § 4 Satz 1 und 2 wörtlich aus dem Vertrag übernommen („bei Vertragsbeginn“ wie im Original), Aussage 2 in deiner Fassung mit Vertragswortlaut zum Vergleich; Zahl 105,91 EUR und Befund unverändert."
     }
    ],
    "verlauf": [
@@ -150,6 +151,12 @@
      "von": "Elena Voss",
      "art": "feedback",
      "text": "Verbesserungen eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-12-09T00:45:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 4: Feedback eingearbeitet"
     }
    ],
    "person": 4
@@ -948,20 +955,21 @@
    "person": 3
   },
   "A166": {
-   "status": "ueberprueft",
-   "runde": 2,
+   "status": "ki_erledigt",
+   "runde": 3,
    "ergebnis": [
-    "ablage/Person_2/A166_Regierechnung_Forum_Messung_und_Nachweise/KI_Ergebnis_A166_v2.md",
-    "ablage/Person_2/A166_Regierechnung_Forum_Messung_und_Nachweise/KI_Ergebnis_A166_v2.csv"
+    "ablage/Person_2/A166_Regierechnung_Forum_Messung_und_Nachweise/KI_Ergebnis_A166_v3.md",
+    "ablage/Person_2/A166_Regierechnung_Forum_Messung_und_Nachweise/KI_Ergebnis_A166_v3.csv"
    ],
-   "hinweis": "Runde 2: Prüfung der Regierechnung 2026-1182 bestätigt; Messangebot ruht. Offen: Bestellung klären, Entscheidung zur Rechnung.",
+   "hinweis": "Runde 3: neu formuliert, mit wörtlichen Zitaten; Rechnung 2026-1182 passt zu keinem Forum-Einsatz, Vorschlag zurückziehen. Offen: Entscheidungen von Kai, Angebot Signalsteg kommt derzeit nicht.",
    "feedback": [
     {
      "datum": "2026-12-08T16:28:05.534Z",
      "von": "Kai Landmann",
      "text": "Formoliere es anders",
      "runde": 2,
-     "erledigt": false
+     "erledigt": true,
+     "antwort": "v3: ganze Datei neu formuliert (kürzer, Zusammenfassung oben, Gliederung nach Pflichtangaben), jede Angabe mit wörtlichem Zitat; Inhalt und Zahlen gleich. Bitte nennen, falls eine bestimmte Stelle gemeint war."
     }
    ],
    "verlauf": [
@@ -982,6 +990,12 @@
      "von": "Kai Landmann",
      "art": "feedback",
      "text": "Verbesserungen eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-12-09T00:45:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Feedback eingearbeitet"
     }
    ],
    "person": 2
