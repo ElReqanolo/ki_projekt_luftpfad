@@ -714,13 +714,36 @@
     const R = [], lines = [], add = (a, b) => { if (a >= 0 && b > a) R.push([a, b]); };
     let off = 0; txt.split('\n').forEach(l => { lines.push([off, off + l.length, l]); off += l.length + 1; });
     const low = txt.toLowerCase();
-    for (const m of loc.matchAll(/[„“"]([^„“”"]{3,120})[“”"]/g)) { const i = low.indexOf(m[1].toLowerCase()); add(i, i + m[1].length); }
-    // OCR liest § oft als $, S, 5 oder 8; Überschriften stehen als „N Titel“ am Zeilenanfang
-    for (const m of loc.matchAll(/(?:§|Abschn(?:itt|\.)?)\s*(\d+)/g)) {
-      const re = new RegExp(`^\\s*(?:[§$S58]\\s*)?${m[1]}\\s+[A-ZÄÖÜ]|§\\s*${m[1]}(?!\\d)`), l = lines.find(x => re.test(x[2]));
-      if (l) add(l[0], l[1]);
-    }
     const nums = s => [...s.matchAll(/(\d+)\s*[–-]\s*(\d+)|(\d+)/g)].flatMap(x => x[3] ? [+x[3]] : Array.from({ length: Math.min(+x[2] - +x[1], 50) + 1 }, (_, i) => +x[1] + i));
+    // Zitate auch über Zeilenumbrüche und Trennstriche hinweg finden
+    for (const m of loc.matchAll(/[„“"]([^„“”"]{3,200})[“”"]/g)) {
+      const w = m[1].trim().split(/\s+/).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      const hit = new RegExp(w.join('(?:-?\\s+)'), 'i').exec(txt); if (hit) add(hit.index, hit.index + hit[0].length);
+    }
+    // OCR liest § oft als $, S, 5 oder 8; Überschriften stehen als „N Titel“ am Zeilenanfang
+    // Ganzer Abschnitt: von der Überschrift bis vor die nächste Überschrift (höchstens 60 Zeilen)
+    const head = n => new RegExp(`^\\s*(?:[§$S58]\\s*)?${n}\\.?\\s+[A-ZÄÖÜ]|^\\s*§\\s*${n}(?!\\d)`);
+    for (const m of loc.matchAll(/(?:§|Abschn(?:itt|\.)?)\s*(\d+)/g)) {
+      const i = lines.findIndex(x => head(m[1]).test(x[2])); if (i < 0) continue;
+      let j = lines.findIndex((x, k) => k > i && (head(+m[1] + 1).test(x[2]) || /^\s*§\s*\d+/.test(x[2]) || /^--- Seite/.test(x[2])));
+      if (j < 0 || j - i > 60) j = Math.min(lines.length, i + 60);
+      while (j - 1 > i && !lines[j - 1][2].trim()) j--;
+      add(lines[i][0], lines[j - 1][1]);
+    }
+    // Absatz N im Brieftext: Absätze enden an Leerzeilen oder an kurzen Zeilen mit Satzende
+    const abs = !/§|Abschn/.test(loc) && loc.match(/Abs(?:atz|ätze|\.)\s*([\d\s,–-]+(?:und\s*\d+)?)/);
+    if (abs) {
+      const start = Math.max(0, lines.findIndex(x => /^\s*(Sehr geehrte|Guten Tag|Hallo|Liebe)/.test(x[2])) + 1);
+      const wid = Math.max(...lines.slice(start).map(x => x[2].trimEnd().length)), P = [];
+      let cur = null;
+      lines.slice(start).forEach(x => {
+        const t = x[2].trim();
+        if (!t) { cur = null; return; }
+        if (!cur) P.push(cur = [x[0], x[1]]); else cur[1] = x[1];
+        if (/[.:!?]$/.test(t) && x[2].trimEnd().length < wid * 0.85) cur = null;
+      });
+      nums(abs[1]).forEach(n => { const q = P[n - 1]; if (q) add(q[0], q[1]); });
+    }
     const nr = loc.match(/Nr\.\s*([\d\s,–-]+(?:und\s*\d+)?)/);
     if (nr && /Postfach/.test(f.name)) nums(nr[1]).forEach(n => {
       const i = lines.findIndex(x => x[2].trim() === 'Nr. ' + n); if (i < 0) return;
