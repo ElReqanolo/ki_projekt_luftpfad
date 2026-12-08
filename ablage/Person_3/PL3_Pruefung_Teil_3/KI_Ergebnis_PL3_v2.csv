@@ -1,0 +1,7 @@
+Schritt;Wert;Quelle
+Satz Ingenieur ab 01.01.2024 (EUR je Stunde);101,74;07.24.03.011 S. 1
+Alter Wert VPI 2024-01 (Basis 2020);117,4;07.24.03.011 S. 1 und Indexreihen_VPI_Basiszins.xlsx Blatt VPI
+Neuer Wert VPI 2026-09 (Basis 2020; letzter Tabellenwert);124,1;Indexreihen_VPI_Basiszins.xlsx Blatt VPI
+Faktor;1,057070;Rechnung
+Satz zum 01.01.2027 (EUR je Stunde);107,55;Rechnung
+Kontrolle Brief 2023: 95,93 x 117,4 / 110,7;101,74;Rechnung

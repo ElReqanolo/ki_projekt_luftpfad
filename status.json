@@ -1,15 +1,15 @@
 {
  "version": 1,
- "letzterLauf": "2026-12-08T16:55:00+01:00",
+ "letzterLauf": "2026-12-08T17:30:00+01:00",
  "projekte": {
   "PL1": {
    "status": "ki_erledigt",
-   "runde": 2,
+   "runde": 3,
    "ergebnis": [
-    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v2.md",
-    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v2.csv"
+    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v3.md",
+    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v3.csv"
    ],
-   "hinweis": "Runde 2: 101,74 EUR liegt 14,31 % über 89,00 EUR (davor +7,79 %, dann +6,06 %); laut Preisliste ist der Brief 2023 eine Fortschreibung nach der Klausel. Offen: Prüfung durch die Person; Beleg für 95,93 EUR fehlt in den Unterlagen.",
+   "hinweis": "Runde 3: Zahlen unverändert (101,74 EUR liegt 14,31 % über 89,00 EUR; davor +7,79 %, dann +6,06 %), jetzt jede Angabe mit wörtlichem Zitat. Offen: Prüfung durch Kevin Schuster; Herleitung von 95,93 EUR und jeder Preisbrief nach 2023 fehlen in den Unterlagen.",
    "feedback": [
     {
      "datum": "2026-12-04T09:19:17+01:00",
@@ -69,18 +69,24 @@
      "von": "Admin",
      "art": "zuteilung",
      "text": "Zugeteilt an Kevin Schuster"
+    },
+    {
+     "datum": "2026-12-08T17:30:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
     }
    ],
    "person": 5
   },
   "PL2": {
    "status": "ki_erledigt",
-   "runde": 2,
+   "runde": 3,
    "ergebnis": [
-    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v2.md",
-    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v2.csv"
+    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v3.md",
+    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v3.csv"
    ],
-   "hinweis": "Runde 2: § 4 ergibt 89,00 × 1,19 = 105,91 EUR; Brief 2023 weicht ab (VPI statt 60/40, Basis 2020 statt 2010, Ausgang 2023 statt Vertragsbeginn). Offen: Prüfung durch die Person.",
+   "hinweis": "Runde 3: § 4 ergibt 89,00 × 1,19 = 105,91 EUR; Brief 2023 weicht ab (Index statt 60/40, Basis 2020 statt 2010, Ausgang 2023 statt Vertragsbeginn). Jetzt jede Angabe mit wörtlichem Zitat. Offen: Prüfung durch Elena Voss.",
    "feedback": [
     {
      "datum": "2026-12-04T09:19:17+01:00",
@@ -122,18 +128,24 @@
      "von": "Admin",
      "art": "zuteilung",
      "text": "Zugeteilt an Elena Voss"
+    },
+    {
+     "datum": "2026-12-08T17:30:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
     }
    ],
    "person": 4
   },
   "PL3": {
    "status": "ki_erledigt",
-   "runde": 1,
+   "runde": 2,
    "ergebnis": [
-    "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v1.md",
-    "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v1.csv"
+    "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v2.md",
+    "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v2.csv"
    ],
-   "hinweis": "Runde 1: VPI-Näherung 101,74 × 124,1/117,4 = 107,55 EUR; Befund: letzter Tabellenwert ist September 2026, nicht Januar 2027. Offen: Prüfung durch die Person.",
+   "hinweis": "Runde 2: 101,74 × 124,1 / 117,4 = 107,55 EUR; Befund: letzter Tabellenwert September 2026 passt nicht zum 01.01.2027 (nötig wäre Januar 2027). Jetzt jede Angabe mit wörtlichem Zitat. Offen: Prüfung durch Selim Ahrens.",
    "feedback": [],
    "verlauf": [
     {
@@ -153,18 +165,24 @@
      "von": "Admin",
      "art": "zuteilung",
      "text": "Zugeteilt an Selim Ahrens"
+    },
+    {
+     "datum": "2026-12-08T17:30:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
     }
    ],
    "person": 3
   },
   "PL4": {
    "status": "ki_erledigt",
-   "runde": 2,
+   "runde": 3,
    "ergebnis": [
-    "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v2.md",
-    "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v2.csv"
+    "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v3.md",
+    "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v3.csv"
    ],
-   "hinweis": "Runde 2: Periode endet 02.04.2027, Kündigung muss bis 02.01.2027 zugehen; weder Vertrag noch Nachträge 3 und 4 nennen eine Ankündigungsfrist. Offen: Prüfung durch die Person.",
+   "hinweis": "Runde 3: Periode endet 02.04.2027, Kündigung muss bis 02.01.2027 zugehen; Vertrag und Nachträge 3 und 4 nennen keine Ankündigungsfrist. Jetzt jede Angabe mit wörtlichem Zitat. Offen: Prüfung durch Kai Landmann.",
    "feedback": [
     {
      "datum": "2026-12-04T09:19:17+01:00",
@@ -206,18 +224,24 @@
      "von": "Admin",
      "art": "zuteilung",
      "text": "Zugeteilt an Kai Landmann"
+    },
+    {
+     "datum": "2026-12-08T17:30:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
     }
    ],
    "person": 2
   },
   "PL5": {
    "status": "ki_erledigt",
-   "runde": 2,
+   "runde": 3,
    "ergebnis": [
-    "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v2.md",
-    "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v2.csv"
+    "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v3.md",
+    "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v3.csv"
    ],
-   "hinweis": "Runde 2: 6 × 101,74 EUR + 25 % Samstag = 763,05 EUR netto; Lieferpflichten: Zutritt, Strom/Wasser/Hilfsmittel, Arbeitsschein oder Ticket; Entscheidungsvorlage A/B/C. Offen: Entscheidung der Gruppe, Prüfung durch die Person.",
+   "hinweis": "Runde 3: 6 × 101,74 EUR + 25 % Samstag = 763,05 EUR netto; Lieferpflichten Zutritt, Strom/Wasser/Hilfsmittel, Arbeitsschein oder Ticket; Entscheidungsvorlage A/B/C mit den neuen Fassungen. Offen: Entscheidung der Gruppe, Prüfung durch Henrike Baum.",
    "feedback": [
     {
      "datum": "2026-12-04T09:19:17+01:00",
@@ -259,6 +283,12 @@
      "von": "Admin",
      "art": "zuteilung",
      "text": "Zugeteilt an Henrike Baum"
+    },
+    {
+     "datum": "2026-12-08T17:30:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
     }
    ],
    "person": 1
