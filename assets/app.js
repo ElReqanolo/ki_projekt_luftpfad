@@ -683,7 +683,7 @@
   // ------------------------------------------------------------------ Quellen-Leiste
   async function openDrawer(fileId, loc, box) {
     const f = FILES[fileId]; if (!f) return;
-    const page = (loc.match(/S\.\s*(\d+)/) || [])[1];
+    let page = (loc.match(/S\.\s*(\d+)/) || [])[1];
     const d = $('#drawer'), inner = box || $('.drawer-inner', d);
     inner.innerHTML = `
       <button class="close" aria-label="Schließen">Schließen</button>
@@ -703,9 +703,10 @@
     const txt = await (await fetch(`data/text/${f.id}.txt`)).text();
     let part = txt;
     if (page) { const m = txt.split(/^--- Seite \d+ ---$/m); part = m[+page] || txt; }
-    const mk = markText(part, loc, f);
+    let mk = markText(part, loc, f);
+    if (!mk.n && page && part !== txt) { const all = markText(txt, loc, f); if (all.n) { mk = all; part = txt; page = null; } }
     $('.excerpt', inner).innerHTML = `<h3>${page ? 'Text von Seite ' + page : 'Text der Datei'}</h3>
-      ${mk.n ? '' : loc ? '<p class="hint small">Die Stelle ließ sich im Text nicht automatisch finden.</p>' : ''}
+      ${mk.n ? '' : !loc || /^(S\.\s*[\d–-]+)?[,\s]*(vollständig gelesen|am Bild gelesen)?$/.test(loc.trim()) ? '<p class="hint small">Die Quellenangabe nennt keine genaue Stelle, nur Datei oder Seite.</p>' : '<p class="hint small">Die Stelle ließ sich im Text nicht automatisch finden.</p>'}
       <pre class="text">${mk.n ? mk.html : esc(part.trim().slice(0, 6000)) + (part.length > 6000 ? '\n…' : '')}</pre>`;
     const first = $('.excerpt mark', inner); if (first) first.scrollIntoView({ block: 'center' });
   }
@@ -723,15 +724,25 @@
     // OCR liest § oft als $, S, 5 oder 8; Überschriften stehen als „N Titel“ am Zeilenanfang
     // Ganzer Abschnitt: von der Überschrift bis vor die nächste Überschrift (höchstens 60 Zeilen)
     const head = n => new RegExp(`^\\s*(?:[§$S58]\\s*)?${n}\\.?\\s+[A-ZÄÖÜ]|^\\s*§\\s*${n}(?!\\d)`);
-    for (const m of loc.matchAll(/(?:§|Abschn(?:itt|\.)?)\s*(\d+)/g)) {
-      const i = lines.findIndex(x => head(m[1]).test(x[2])); if (i < 0) continue;
-      let j = lines.findIndex((x, k) => k > i && (head(+m[1] + 1).test(x[2]) || /^\s*§\s*\d+/.test(x[2]) || /^--- Seite/.test(x[2])));
+    for (const m of loc.matchAll(/(?:§§?|Abschn(?:itte?|\.)?)\s*(\d+(?:\s*(?:,|und|–|-)\s*\d+)*)/g)) for (const n of nums(m[1])) {
+      const i = lines.findIndex(x => head(n).test(x[2])); if (i < 0) continue;
+      let j = lines.findIndex((x, k) => k > i && (head(n + 1).test(x[2]) || /^\s*§\s*\d+/.test(x[2]) || /^--- Seite/.test(x[2])));
       if (j < 0 || j - i > 60) j = Math.min(lines.length, i + 60);
       while (j - 1 > i && !lines[j - 1][2].trim()) j--;
       add(lines[i][0], lines[j - 1][1]);
     }
+    // Teil N im Prüfungsblatt: von „Teil N, …“ bis vor den nächsten Teil oder den Schlussteil
+    for (const m of loc.matchAll(/\bTeil\s+(\d)\b/g)) {
+      const i = lines.findIndex(x => new RegExp(`^Teil ${m[1]},`).test(x[2])); if (i < 0) continue;
+      let j = lines.findIndex((x, k) => k > i && /^(Teil \d+,|Die Nummern stehen|So gehen Sie vor|--- Seite)/.test(x[2]));
+      if (j < 0) j = lines.length;
+      while (j - 1 > i && !lines[j - 1][2].trim()) j--;
+      add(lines[i][0], lines[j - 1][1]);
+    }
     // Absatz N im Brieftext: Absätze enden an Leerzeilen oder an kurzen Zeilen mit Satzende
-    const abs = !/§|Abschn/.test(loc) && loc.match(/Abs(?:atz|ätze|\.)\s*([\d\s,–-]+(?:und\s*\d+)?)/);
+    const ORD = { erster: 1, zweiter: 2, dritter: 3, vierter: 4, fünfter: 5, letzter: -1 };
+    const ord = loc.match(/\b(erster|zweiter|dritter|vierter|fünfter|letzter) Absatz/);
+    const abs = !/§|Abschn/.test(loc) && (loc.match(/Abs(?:atz|ätze|\.)\s*(\d[\d\s,–-]*(?:und\s*\d+)?)/) || (ord && [0, String(ORD[ord[1]])]));
     if (abs) {
       const start = Math.max(0, lines.findIndex(x => /^\s*(Sehr geehrte|Guten Tag|Hallo|Liebe)/.test(x[2])) + 1);
       const wid = Math.max(...lines.slice(start).map(x => x[2].trimEnd().length)), P = [];
@@ -742,7 +753,7 @@
         if (!cur) P.push(cur = [x[0], x[1]]); else cur[1] = x[1];
         if (/[.:!?]$/.test(t) && x[2].trimEnd().length < wid * 0.85) cur = null;
       });
-      nums(abs[1]).forEach(n => { const q = P[n - 1]; if (q) add(q[0], q[1]); });
+      (abs[1] === '-1' ? [P.length] : nums(abs[1])).forEach(n => { const q = P[n - 1]; if (q) add(q[0], q[1]); });
     }
     const nr = loc.match(/Nr\.\s*([\d\s,–-]+(?:und\s*\d+)?)/);
     if (nr && /Postfach/.test(f.name)) nums(nr[1]).forEach(n => {
@@ -778,6 +789,7 @@
       const n = (src.match(/Personenbriefing[ _]([A-ZÄÖÜ]\w+[ _][A-ZÄÖÜ]\w+)/) || [])[1], who = n || (PERS[person] && PERS[person].name);
       return who ? pickFile(S.dateien.filter(f => f.name.startsWith('Personenbriefing_' + who.replace(' ', '_')))) : null;
     }
+    if (/Prüfungs(blatt|leistung)/.test(src)) return pickFile(S.dateien.filter(f => f.name.startsWith('00_Prüfungsleistung')));
     if (/^(Firmenbriefing|FB)\b/.test(src)) return pickFile(S.dateien.filter(f => f.name.startsWith('Firmenbriefing')));
     const pre = src.match(/^([^\s…]+?)_?…/);
     if (pre) return pickFile(S.dateien.filter(f => f.name.startsWith(pre[1])));
