@@ -80,7 +80,7 @@
    "person": 5
   },
   "PL2": {
-   "status": "ki_erledigt",
+   "status": "ueberprueft",
    "runde": 4,
    "ergebnis": [
     "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v4.md",
@@ -107,6 +107,13 @@
       "ablage/Person_4/PL2_Pruefung_Teil_2/Verbesserungen/2026-12-08_2010_04.03.01.018_2018-03-06_Wartungsvertrag_Torwinkel.pdf"
      ],
      "antwort": "v4: § 4 Satz 1 und 2 wörtlich aus dem Vertrag übernommen („bei Vertragsbeginn“ wie im Original), Aussage 2 in deiner Fassung mit Vertragswortlaut zum Vergleich; Zahl 105,91 EUR und Befund unverändert."
+    },
+    {
+     "datum": "2026-12-09T13:29:12.054Z",
+     "von": "Elena Voss",
+     "text": "Das Urteil der KI und zu den Aufgaben der KI lautet: \n\nDie KI kommt zu dem Ergebnis, dass der Preisbrief von 2023 (siehe: 07.24.03.011_2023-12-04_Indexberechnung_Luftpfad_Anlagentechnik.pdf) den Satz von 95,93 EUR aus dem Januar 2023 allein über den Verbraucherpreisindex auf Basis 2020 fortschreibt. § 4 des Vertrags  (siehe: 04.03.01.018, S. 1, §4) verlangt dagegen eine Anpassung zu 60 Prozent nach Tariflöhnen und zu 40 Prozent nach Erzeugerpreisen, jeweils ab den Werten bei Vertragsbeginn. Den Index lässt er nur ersatzweise zu, und zwar auf Basis 2010. Die Zahlen dazu findet man in der Preisliste (siehe: Indexreihen_VPI_Basiszins.xlsx, Blatt VPI, 01-2023, 01-2024)\n\nUm dieses Ergebnis zu prüfen, habe ich die angegebenen Quellen einzeln heruntergeladen und mit den Aussagen der KI verglichen. Das waren der Wartungsvertrag, die Preisliste und der Preisbrief von 2023. Beim Vertrag, der nur als Scan vorliegt, habe ich den Wortlaut von § 4 direkt am Bild der Seite abgeglichen. Die zitierten Stellen fanden sich jeweils an der angegebenen Fundstelle und stimmten inhaltlich mit den Aussagen der KI überein. Zur Sicherheit habe ich auch die Rechnung nach § 4 selbst nachvollzogen. Dabei kam ich auf denselben Stundensatz wie die KI, nämlich 105,91 EUR netto.\n\nInsgesamt hat die KI das richtige Ergebnis geliefert, weil sie richtig erkannt hat, welche Vertragsregelung und welcher Rechenweg maßgeblich sind. Außerdem hat sie zu jeder Aussage die passende Quelle angegeben, sodass man ihre Aussagen und Rechnungen nachprüfen kann. Anfangs ist es ihr allerdings nicht ganz gelungen, den Inhalt der PDF-Dateien korrekt auf die Website zu übertragen. Deshalb mussten die Quellen für die Prüfung zusätzlich heruntergeladen werden. Das war kaum Mehraufwand, weil die KI bei jeder Aussage die zugehörige Quelle hinterlegt hatte.\n\nAlles in allem hat die KI die Bearbeitung der Aufgabe erleichtert und gleichzeitig mehrere Möglichkeiten geboten, ihre Ergebnisse zu überprüfen.",
+     "runde": 4,
+     "erledigt": false
     }
    ],
    "verlauf": [
@@ -157,6 +164,12 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 4: Feedback eingearbeitet"
+    },
+    {
+     "datum": "2026-12-09T13:29:12.054Z",
+     "von": "Elena Voss",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
     }
    ],
    "person": 4
