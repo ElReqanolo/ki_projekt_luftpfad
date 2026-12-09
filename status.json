@@ -199,7 +199,7 @@
    "person": 3
   },
   "PL4": {
-   "status": "ki_erledigt",
+   "status": "ueberprueft",
    "runde": 3,
    "ergebnis": [
     "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v3.md",
@@ -215,6 +215,13 @@
      "erledigt": true,
      "art": "infos",
      "antwort": "Nachträge 3 und 4 eingearbeitet: Laufzeit und Frist bestätigt, keine Ankündigungsfrist (v2)."
+    },
+    {
+     "datum": "2026-12-09T12:41:24.894Z",
+     "von": "Kai Landmann",
+     "text": "Bitte trage mein Urteil fest in das Ergebnisdokument unter „Was die Gruppe selbst entscheiden oder liefern muss“ (Punkt 1, Prüfstelle) ein:\n\nAntwort der KI: „Der Vertrag beginnt am 03.04.2018, läuft drei Jahre und verlängert sich um je ein Jahr, Kündigungsfrist drei Monate zum Ende der Laufzeit.“\n\nStelle in der Unterlage: 04.03.01.018, S. 2, § 11 Laufzeit und Kündigung\n\nUrteil: Stimmt (ich habe die Stelle im Original-Scan 04.03.01.018 auf S. 2 selbst geprüft; die Angaben stehen dort wortwörtlich).\n\nAußerdem bitte eine kleine Detailkorrektur unter „Wo gesucht wurde“ vornehmen: In 04.03.01.018 auf S. 1 lautet die Überschrift exakt „§ 3 Pauschalvergütung“ (statt „§ 3 Pauschale“), und in der zugehörigen Quellenklammer bitte „04.03.01.018, S. 1, § 3 und § 4“ angeben.",
+     "runde": 3,
+     "erledigt": false
     }
    ],
    "verlauf": [
@@ -253,6 +260,12 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 3: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
+    },
+    {
+     "datum": "2026-12-09T12:41:24.894Z",
+     "von": "Kai Landmann",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
     }
    ],
    "person": 2
