@@ -271,7 +271,7 @@
    "person": 2
   },
   "PL5": {
-   "status": "ki_erledigt",
+   "status": "ueberprueft",
    "runde": 3,
    "ergebnis": [
     "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v3.md",
@@ -287,6 +287,13 @@
      "erledigt": true,
      "art": "infos",
      "antwort": "Preisliste und Nachtrag 4 eingearbeitet: Samstag +25 % ergibt 763,05 EUR netto, Lieferpflichten aus Vertrag § 9 und Preisliste (v2)."
+    },
+    {
+     "datum": "2026-12-09T13:06:20.318Z",
+     "von": "Henrike Baum",
+     "text": "C festgelegt , Indexsatz nur als Vorschlag mit Hinweis auf § 4: 107,55 EUR (Teil 3) würde nicht als vertragliche Anpassung ausgegeben. Da der Vertrag keine Ankündigungsfrist nennt (Teil 4), steht dem zeitlich nichts entgegen; Kantbogen kann zustimmen oder mit Zugang bis 02.01.2027 zum 02.04.2027 kündigen (Teil 4).\nRundung auf 763,05€ festlegen",
+     "runde": 3,
+     "erledigt": false
     }
    ],
    "verlauf": [
@@ -337,6 +344,12 @@
      "von": "Henrike Baum",
      "art": "zurueckgenommen",
      "text": "Abnahme zurückgenommen"
+    },
+    {
+     "datum": "2026-12-09T13:06:20.318Z",
+     "von": "Henrike Baum",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
     }
    ],
    "person": 1
