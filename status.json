@@ -80,7 +80,7 @@
    "person": 5
   },
   "PL2": {
-   "status": "ki_erledigt",
+   "status": "fertig",
    "runde": 5,
    "ergebnis": [
     "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v5.md",
@@ -177,6 +177,12 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 5: Feedback eingearbeitet"
+    },
+    {
+     "datum": "2026-12-09T13:36:41.402Z",
+     "von": "Elena Voss",
+     "art": "abgenommen",
+     "text": "Haken gesetzt: abgenommen"
     }
    ],
    "person": 4
