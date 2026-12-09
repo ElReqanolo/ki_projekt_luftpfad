@@ -80,7 +80,7 @@
    "person": 5
   },
   "PL2": {
-   "status": "ki_erledigt",
+   "status": "ueberprueft",
    "runde": 5,
    "ergebnis": [
     "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v5.md",
@@ -115,6 +115,13 @@
      "runde": 4,
      "erledigt": true,
      "antwort": "Urteil von Elena Voss unverändert unter „Was die Gruppe selbst entscheiden oder liefern muss“, Punkt 1, eingetragen; Hinweis ergänzt, dass die Indexwerte aus Indexreihen_VPI_Basiszins.xlsx stammen, nicht aus der Preisliste 04.03.01.032."
+    },
+    {
+     "datum": "2026-12-09T13:58:19.684Z",
+     "von": "Elena Voss",
+     "text": "Eintrag in eine Zeile der letzte Folie, der Präsentation: „Elena Voss, Teil 2 | Claude (Projektakte mit unseren Unterlagen) | Formel aus § 4 aufgestellt, Abweichungen des Briefs gesucht | § 4 am Scan 04.03.01.018 S. 1 gelesen, 89,00 EUR in 04.03.01.032 S. 1, Rechnung nachgerechnet“. Bitte anpassen.",
+     "runde": 5,
+     "erledigt": false
     }
    ],
    "verlauf": [
@@ -189,6 +196,12 @@
      "von": "Admin",
      "art": "zurueckgenommen",
      "text": "Abnahme zurückgenommen"
+    },
+    {
+     "datum": "2026-12-09T13:58:19.684Z",
+     "von": "Elena Voss",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
     }
    ],
    "person": 4
