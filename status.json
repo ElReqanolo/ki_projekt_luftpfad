@@ -271,7 +271,7 @@
    "person": 2
   },
   "PL5": {
-   "status": "ki_erledigt",
+   "status": "fertig",
    "runde": 3,
    "ergebnis": [
     "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v3.md",
@@ -325,6 +325,12 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 3: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
+    },
+    {
+     "datum": "2026-12-09T13:05:21.738Z",
+     "von": "Henrike Baum",
+     "art": "abgenommen",
+     "text": "Haken gesetzt: abgenommen"
     }
    ],
    "person": 1
