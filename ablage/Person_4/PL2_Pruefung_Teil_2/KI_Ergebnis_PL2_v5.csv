@@ -1,0 +1,8 @@
+Schritt;Wert;Quelle
+Satz Ingenieur bei Vertragsbeginn (EUR je Stunde);89,00;04.03.01.032 S. 1 Abschnitt 1 und 04.03.01.018 S. 2 § 5
+Faktor Tariflöhne;1,25;Prüfungsblatt S. 1 Teil 2
+Faktor Erzeugerpreise;1,10;Prüfungsblatt S. 1 Teil 2
+Gewicht Tariflöhne;0,60;04.03.01.018 S. 1 § 4
+Gewicht Erzeugerpreise;0,40;04.03.01.018 S. 1 § 4
+Gewichteter Faktor;1,19;Rechnung
+Satz nach § 4 (EUR je Stunde);105,91;Rechnung
