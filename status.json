@@ -80,7 +80,7 @@
    "person": 5
   },
   "PL2": {
-   "status": "fertig",
+   "status": "ki_erledigt",
    "runde": 5,
    "ergebnis": [
     "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v5.md",
@@ -183,6 +183,12 @@
      "von": "Elena Voss",
      "art": "abgenommen",
      "text": "Haken gesetzt: abgenommen"
+    },
+    {
+     "datum": "2026-12-09T13:56:28.497Z",
+     "von": "Admin",
+     "art": "zurueckgenommen",
+     "text": "Abnahme zurückgenommen"
     }
    ],
    "person": 4
