@@ -336,7 +336,7 @@
    "person": 2
   },
   "PL5": {
-   "status": "ki_erledigt",
+   "status": "fertig",
    "runde": 4,
    "ergebnis": [
     "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v4.md",
@@ -434,6 +434,12 @@
      "von": "Henrike Baum",
      "art": "zurueckgenommen",
      "text": "Abnahme zurückgenommen"
+    },
+    {
+     "datum": "2026-12-09T15:17:13.275Z",
+     "von": "Henrike Baum",
+     "art": "abgenommen",
+     "text": "Haken gesetzt: abgenommen"
     }
    ],
    "person": 1
