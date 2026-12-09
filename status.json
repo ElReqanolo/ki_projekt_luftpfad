@@ -1,6 +1,6 @@
 {
  "version": 1,
- "letzterLauf": "2026-12-09T14:45:00+01:00",
+ "letzterLauf": "2026-12-09T15:05:00+01:00",
  "projekte": {
   "PL1": {
    "status": "ki_erledigt",
@@ -80,13 +80,13 @@
    "person": 5
   },
   "PL2": {
-   "status": "ueberprueft",
-   "runde": 5,
+   "status": "ki_erledigt",
+   "runde": 6,
    "ergebnis": [
-    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v5.md",
-    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v5.csv"
+    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v6.md",
+    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v6.csv"
    ],
-   "hinweis": "Runde 5: Urteil von Elena Voss eingetragen, 105,91 EUR unverändert. Offen: nur noch Folie und Abgabe am 17.12.2026, 18:00 Uhr; Hinweis zur Bezeichnung „Preisliste“ in deinem Urteil prüfen.",
+   "hinweis": "Runde 6: Folienzeile nach deinem Urteil angepasst (Punkt 2), bitte bestätigen oder ändern. 105,91 EUR und Befund unverändert; offen nur noch Folie und Abgabe am 17.12.2026, 18:00 Uhr.",
    "feedback": [
     {
      "datum": "2026-12-04T09:19:17+01:00",
@@ -121,7 +121,8 @@
      "von": "Elena Voss",
      "text": "Eintrag in eine Zeile der letzte Folie, der Präsentation: „Elena Voss, Teil 2 | Claude (Projektakte mit unseren Unterlagen) | Formel aus § 4 aufgestellt, Abweichungen des Briefs gesucht | § 4 am Scan 04.03.01.018 S. 1 gelesen, 89,00 EUR in 04.03.01.032 S. 1, Rechnung nachgerechnet“. Bitte anpassen.",
      "runde": 5,
-     "erledigt": false
+     "erledigt": true,
+     "antwort": "v6: Folienzeile angepasst, „Wofür“ und „Wie geprüft“ nach deinem Urteil (drei Unterlagen geöffnet, jede Fundstelle verglichen, § 4 am Scan, Rechnung nachgerechnet); v5-Fassung zum Vergleich daneben, bitte bestätigen."
     }
    ],
    "verlauf": [
@@ -202,6 +203,12 @@
      "von": "Elena Voss",
      "art": "feedback",
      "text": "Verbesserungen eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-12-09T15:05:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 6: Feedback eingearbeitet"
     }
    ],
    "person": 4
