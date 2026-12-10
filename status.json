@@ -3,7 +3,7 @@
  "letzterLauf": "2026-12-10T00:40:00+01:00",
  "projekte": {
   "PL1": {
-   "status": "ki_erledigt",
+   "status": "ueberprueft",
    "runde": 3,
    "ergebnis": [
     "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v3.md",
@@ -19,6 +19,13 @@
      "erledigt": true,
      "art": "infos",
      "antwort": "Preisliste eingearbeitet: 89,00 EUR bestätigt, Brief 2023 laut Preisliste eine Fortschreibung (v2)."
+    },
+    {
+     "datum": "2026-12-10T07:08:06.134Z",
+     "von": "Kevin Schuster",
+     "text": "Die Rechnungen bitte anpassen und mit *100 oder /100 rechnen so dass die genaue Zahl rauskommt, bzw nutze einen schöneren Rechenweg. Bitte noch die Begründungen ein wenig besser gestallten, diese gefallen mir nicht so.",
+     "runde": 3,
+     "erledigt": false
     }
    ],
    "verlauf": [
@@ -75,6 +82,12 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 3: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
+    },
+    {
+     "datum": "2026-12-10T07:08:06.134Z",
+     "von": "Kevin Schuster",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
     }
    ],
    "person": 5
