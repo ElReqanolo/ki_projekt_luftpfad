@@ -1,15 +1,15 @@
 {
  "version": 1,
- "letzterLauf": "2026-12-10T00:40:00+01:00",
+ "letzterLauf": "2026-12-10T11:19:48+01:00",
  "projekte": {
   "PL1": {
-   "status": "ueberprueft",
-   "runde": 3,
+   "status": "ki_erledigt",
+   "runde": 4,
    "ergebnis": [
-    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v3.md",
-    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v3.csv"
+    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v4.md",
+    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v4.csv"
    ],
-   "hinweis": "Runde 3: Zahlen unverändert (101,74 EUR liegt 14,31 % über 89,00 EUR; davor +7,79 %, dann +6,06 %), jetzt jede Angabe mit wörtlichem Zitat. Offen: Prüfung durch Kevin Schuster; Herleitung von 95,93 EUR und jeder Preisbrief nach 2023 fehlen in den Unterlagen.",
+   "hinweis": "Runde 4: Rechenweg jetzt (Unterschied / Ausgangssatz) × 100 mit Probe, z. B. 12,74 / 89,00 × 100 = 14,31 %; Begründungen je Teilfrage in nummerierten Schritten. Zahlen unverändert (14,31 %, 6,06 %, 7,79 %). Offen: Prüfung und Urteil durch Kevin Schuster.",
    "feedback": [
     {
      "datum": "2026-12-04T09:19:17+01:00",
@@ -25,7 +25,8 @@
      "von": "Kevin Schuster",
      "text": "Die Rechnungen bitte anpassen und mit *100 oder /100 rechnen so dass die genaue Zahl rauskommt, bzw nutze einen schöneren Rechenweg. Bitte noch die Begründungen ein wenig besser gestallten, diese gefallen mir nicht so.",
      "runde": 3,
-     "erledigt": false
+     "erledigt": true,
+     "antwort": "Rechnungen auf (Unterschied / Ausgangssatz) × 100 mit Probe umgestellt und Begründungen je Teilfrage neu gegliedert (v4)."
     }
    ],
    "verlauf": [
@@ -88,6 +89,12 @@
      "von": "Kevin Schuster",
      "art": "feedback",
      "text": "Verbesserungen eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-12-10T11:19:48+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 4: Feedback eingearbeitet (Rechenweg mit × 100, Begründungen neu gegliedert)"
     }
    ],
    "person": 5
@@ -227,20 +234,21 @@
    "person": 4
   },
   "PL3": {
-   "status": "ueberprueft",
-   "runde": 2,
+   "status": "ki_erledigt",
+   "runde": 3,
    "ergebnis": [
-    "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v2.md",
-    "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v2.csv"
+    "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v3.md",
+    "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v3.csv"
    ],
-   "hinweis": "Runde 2: 101,74 × 124,1 / 117,4 = 107,55 EUR; Befund: letzter Tabellenwert September 2026 passt nicht zum 01.01.2027 (nötig wäre Januar 2027). Jetzt jede Angabe mit wörtlichem Zitat. Offen: Prüfung durch Selim Ahrens.",
+   "hinweis": "Runde 3: 107,55 EUR jetzt ausdrücklich als vorläufiger Satz zum 01.01.2027 (Indexwert September 2026), mit Formel zur Neuberechnung, sobald der Januarwert 2027 vorliegt. Dein Urteil steht im Vorschlag für die Prüfstelle; bitte bestätigen und abhaken.",
    "feedback": [
     {
      "datum": "2026-12-10T10:24:54.814Z",
      "von": "Selim Ahrens",
      "text": "Urteil: Der vorläufige Wert für den 01.01.2027 Beträgt 107,55€/Stunde, das entspricht dem Wert vom 01.09.2026, denn für die nachfolgenden Monate gibt es noch keinen Wert.\nDer Wert sollte nur vorläufig gemeldet werden. Es sollte daher eine Neuberechnung stattfinden sobald der neue Wert für den 01.01.2027 da ist.",
      "runde": 2,
-     "erledigt": false
+     "erledigt": true,
+     "antwort": "Befund und Zahl als vorläufig gekennzeichnet, Abschnitt zur Neuberechnung mit Januarwert 2027 ergänzt, Urteil in die Prüfstelle übernommen (v3); Hinweis: 124,1 ist der Monatswert September 2026, kein Wert vom 01.09.2026."
     }
    ],
    "verlauf": [
@@ -273,6 +281,12 @@
      "von": "Selim Ahrens",
      "art": "feedback",
      "text": "Verbesserungen eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-12-10T11:19:48+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Feedback eingearbeitet (vorläufiger Satz, Neuberechnung, Urteil)"
     }
    ],
    "person": 3
