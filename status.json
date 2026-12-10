@@ -227,14 +227,22 @@
    "person": 4
   },
   "PL3": {
-   "status": "ki_erledigt",
+   "status": "ueberprueft",
    "runde": 2,
    "ergebnis": [
     "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v2.md",
     "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v2.csv"
    ],
    "hinweis": "Runde 2: 101,74 × 124,1 / 117,4 = 107,55 EUR; Befund: letzter Tabellenwert September 2026 passt nicht zum 01.01.2027 (nötig wäre Januar 2027). Jetzt jede Angabe mit wörtlichem Zitat. Offen: Prüfung durch Selim Ahrens.",
-   "feedback": [],
+   "feedback": [
+    {
+     "datum": "2026-12-10T10:24:54.814Z",
+     "von": "Selim Ahrens",
+     "text": "Urteil: Der vorläufige Wert für den 01.01.2027 Beträgt 107,55€/Stunde, das entspricht dem Wert vom 01.09.2026, denn für die nachfolgenden Monate gibt es noch keinen Wert.\nDer Wert sollte nur vorläufig gemeldet werden. Es sollte daher eine Neuberechnung stattfinden sobald der neue Wert für den 01.01.2027 da ist.",
+     "runde": 2,
+     "erledigt": false
+    }
+   ],
    "verlauf": [
     {
      "datum": "2026-12-02T11:54:41+01:00",
@@ -259,6 +267,12 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 2: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
+    },
+    {
+     "datum": "2026-12-10T10:24:54.815Z",
+     "von": "Selim Ahrens",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
     }
    ],
    "person": 3
