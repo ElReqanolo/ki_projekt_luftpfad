@@ -3,7 +3,7 @@
  "letzterLauf": "2026-12-11T00:40:58+01:00",
  "projekte": {
   "PL1": {
-   "status": "ki_erledigt",
+   "status": "fertig",
    "runde": 4,
    "ergebnis": [
     "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v4.md",
@@ -95,6 +95,12 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 4: Feedback eingearbeitet (Rechenweg mit × 100, Begründungen neu gegliedert)"
+    },
+    {
+     "datum": "2026-12-11T12:09:37.706Z",
+     "von": "Kevin Schuster",
+     "art": "abgenommen",
+     "text": "Haken gesetzt: abgenommen"
     }
    ],
    "person": 5
