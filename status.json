@@ -1,1321 +1,1321 @@
 {
-  "version": 1,
-  "letzterLauf": "2026-12-12T00:31:02+01:00",
-  "projekte": {
-    "PL1": {
-      "status": "fertig",
-      "runde": 4,
-      "ergebnis": [
-        "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v4.md",
-        "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v4.csv"
-      ],
-      "hinweis": "Runde 4: Rechenweg jetzt (Unterschied / Ausgangssatz) × 100 mit Probe, z. B. 12,74 / 89,00 × 100 = 14,31 %; Begründungen je Teilfrage in nummerierten Schritten. Zahlen unverändert (14,31 %, 6,06 %, 7,79 %). Offen: Prüfung und Urteil durch Kevin Schuster.",
-      "feedback": [
-        {
-          "datum": "2026-12-04T09:19:17+01:00",
-          "von": "Claude (Datenaktualisierung)",
-          "text": "Die fehlenden Unterlagen liegen jetzt auf der Webseite (aus dem Kursordner vom 03.12.2026): 04.03.01.032 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.pdf (und .xlsx). Bitte das Ergebnis damit vervollständigen.",
-          "runde": 1,
-          "erledigt": true,
-          "art": "infos",
-          "antwort": "Preisliste eingearbeitet: 89,00 EUR bestätigt, Brief 2023 laut Preisliste eine Fortschreibung (v2)."
-        },
-        {
-          "datum": "2026-12-10T07:08:06.134Z",
-          "von": "Kevin Schuster",
-          "text": "Die Rechnungen bitte anpassen und mit *100 oder /100 rechnen so dass die genaue Zahl rauskommt, bzw nutze einen schöneren Rechenweg. Bitte noch die Begründungen ein wenig besser gestallten, diese gefallen mir nicht so.",
-          "runde": 3,
-          "erledigt": true,
-          "antwort": "Rechnungen auf (Unterschied / Ausgangssatz) × 100 mit Probe umgestellt und Begründungen je Teilfrage neu gegliedert (v4)."
-        }
-      ],
-      "verlauf": [
-        {
-          "datum": "2026-12-02T11:54:41+01:00",
-          "von": "Claude",
-          "art": "neu",
-          "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
-        },
-        {
-          "datum": "2026-12-03T08:45:10.013Z",
-          "von": "Kai Landmann",
-          "art": "zuteilung",
-          "text": "Übernommen von Kai Landmann"
-        },
-        {
-          "datum": "2026-12-03T08:45:15.458Z",
-          "von": "Kai Landmann",
-          "art": "zuteilung",
-          "text": "Abgegeben von Kai Landmann"
-        },
-        {
-          "datum": "2026-12-03T09:49:06+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen) – Teilergebnis, Infos benötigt"
-        },
-        {
-          "datum": "2026-12-04T09:19:17+01:00",
-          "von": "Claude",
-          "art": "infos",
-          "text": "Fehlende Unterlagen aus dem Datenraum geliefert (files/92_Datenraum)"
-        },
-        {
-          "datum": "2026-12-04T10:15:00+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: gelieferte Unterlagen eingearbeitet (Feedback)"
-        },
-        {
-          "datum": "2026-12-07T18:24:50.749Z",
-          "von": "Admin",
-          "art": "zuteilung",
-          "text": "Zugeteilt an Elena Voss"
-        },
-        {
-          "datum": "2026-12-07T18:25:14.125Z",
-          "von": "Admin",
-          "art": "zuteilung",
-          "text": "Zugeteilt an Kevin Schuster"
-        },
-        {
-          "datum": "2026-12-08T17:30:00+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 3: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
-        },
-        {
-          "datum": "2026-12-10T07:08:06.134Z",
-          "von": "Kevin Schuster",
-          "art": "feedback",
-          "text": "Verbesserungen eingetragen, Status „Überprüft“"
-        },
-        {
-          "datum": "2026-12-10T11:19:48+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 4: Feedback eingearbeitet (Rechenweg mit × 100, Begründungen neu gegliedert)"
-        },
-        {
-          "datum": "2026-12-11T12:09:37.706Z",
-          "von": "Kevin Schuster",
-          "art": "abgenommen",
-          "text": "Haken gesetzt: abgenommen"
-        }
-      ],
-      "person": 5
+ "version": 1,
+ "letzterLauf": "2026-12-12T00:31:02+01:00",
+ "projekte": {
+  "PL1": {
+   "status": "fertig",
+   "runde": 4,
+   "ergebnis": [
+    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v4.md",
+    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v4.csv"
+   ],
+   "hinweis": "Runde 4: Rechenweg jetzt (Unterschied / Ausgangssatz) × 100 mit Probe, z. B. 12,74 / 89,00 × 100 = 14,31 %; Begründungen je Teilfrage in nummerierten Schritten. Zahlen unverändert (14,31 %, 6,06 %, 7,79 %). Offen: Prüfung und Urteil durch Kevin Schuster.",
+   "feedback": [
+    {
+     "datum": "2026-12-04T09:19:17+01:00",
+     "von": "Claude (Datenaktualisierung)",
+     "text": "Die fehlenden Unterlagen liegen jetzt auf der Webseite (aus dem Kursordner vom 03.12.2026): 04.03.01.032 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.pdf (und .xlsx). Bitte das Ergebnis damit vervollständigen.",
+     "runde": 1,
+     "erledigt": true,
+     "art": "infos",
+     "antwort": "Preisliste eingearbeitet: 89,00 EUR bestätigt, Brief 2023 laut Preisliste eine Fortschreibung (v2)."
     },
-    "PL2": {
-      "status": "fertig",
-      "runde": 6,
-      "ergebnis": [
-        "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v6.md",
-        "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v6.csv"
-      ],
-      "hinweis": "Runde 6: Folienzeile nach deinem Urteil angepasst (Punkt 2), bitte bestätigen oder ändern. 105,91 EUR und Befund unverändert; offen nur noch Folie und Abgabe am 17.12.2026, 18:00 Uhr.",
-      "feedback": [
-        {
-          "datum": "2026-12-04T09:19:17+01:00",
-          "von": "Claude (Datenaktualisierung)",
-          "text": "Die fehlenden Unterlagen liegen jetzt auf der Webseite (aus dem Kursordner vom 03.12.2026): 04.03.01.032 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.pdf (und .xlsx). Bitte das Ergebnis damit vervollständigen.",
-          "runde": 1,
-          "erledigt": true,
-          "art": "infos",
-          "antwort": "Preisliste eingearbeitet: Ausgangssatz 89,00 EUR und Verweis auf die Klausel bestätigt, Zahl unverändert (v2)."
-        },
-        {
-          "datum": "2026-12-08T19:10:49.710Z",
-          "von": "Elena Voss",
-          "text": "Zu korrigierende Aussage 1: Die Pauschale wird zum 1. Januar angepasst [04.03.01.018, S. 1, „Die Pauschale wird zum 1. Januar eines Jahres angepasst“]. Maßgeblich sind zu 60 Prozent die Tariflöhne im Gewerbe [04.03.01.018, S. 1, „Maßgeblich sind zu 60 Prozent die“] und zu 40 Prozent die Erzeugerpreise der verwendeten Materialien [04.03.01.018, S. 1, „zu 40 Prozent die Entwicklung der Erzeugerpreise“], jeweils ab den Werten bei Vertragsbeginn [04.03.01.018, S. 1, „jeweils ausgehend von den Werten bei Vertragsbeginn“].\n\nDer Text, der Aussage 1 korrigieren soll: §4 in der Datei aus dem Anhang, von \"Die Pauschale wird... bis ... jeweils ausgehend von den Werten bis Vertragsbeginn.\" Der Text aus der PDF, den ich gerade beschrieben habe, soll 1 zu 1 zu übernommen werden. es gab nämlich im Antwortsatz der \nKI einige Formulierungsfehler. \n\nZu korrigierende Aussage 2: Der Verbraucherpreisindex gilt nur, wenn diese Werte entfallen, und dann auf Basis 2010\n\nDer Text, der Aussage 2 korrigieren soll: Es gelten die\nveröffentlichten Tariflöhne und Erzeugerpreise. Der Verbraucherpreisindex gilt nur, wenn diese Werte entfallen, und dann auf Basis 2010\n\nIch habe jetzt dein Ergebnis zu Ende gelesen. Ich möchte, dass du die Änderungen, die ich dir gegeben habe, anpasst. Der neue Stundensatz von 105,91 €/ h ist richtig. Du hast das auch richtig begründet. Der Befund klingt auch sehr gut.",
-          "runde": 3,
-          "erledigt": true,
-          "dateien": [
-            "ablage/Person_4/PL2_Pruefung_Teil_2/Verbesserungen/2026-12-08_2010_04.03.01.018_2018-03-06_Wartungsvertrag_Torwinkel.pdf"
-          ],
-          "antwort": "v4: § 4 Satz 1 und 2 wörtlich aus dem Vertrag übernommen („bei Vertragsbeginn“ wie im Original), Aussage 2 in deiner Fassung mit Vertragswortlaut zum Vergleich; Zahl 105,91 EUR und Befund unverändert."
-        },
-        {
-          "datum": "2026-12-09T13:29:12.054Z",
-          "von": "Elena Voss",
-          "text": "Das Urteil der KI und zu den Aufgaben der KI lautet: \n\nDie KI kommt zu dem Ergebnis, dass der Preisbrief von 2023 (siehe: 07.24.03.011_2023-12-04_Indexberechnung_Luftpfad_Anlagentechnik.pdf) den Satz von 95,93 EUR aus dem Januar 2023 allein über den Verbraucherpreisindex auf Basis 2020 fortschreibt. § 4 des Vertrags  (siehe: 04.03.01.018, S. 1, §4) verlangt dagegen eine Anpassung zu 60 Prozent nach Tariflöhnen und zu 40 Prozent nach Erzeugerpreisen, jeweils ab den Werten bei Vertragsbeginn. Den Index lässt er nur ersatzweise zu, und zwar auf Basis 2010. Die Zahlen dazu findet man in der Preisliste (siehe: Indexreihen_VPI_Basiszins.xlsx, Blatt VPI, 01-2023, 01-2024)\n\nUm dieses Ergebnis zu prüfen, habe ich die angegebenen Quellen einzeln heruntergeladen und mit den Aussagen der KI verglichen. Das waren der Wartungsvertrag, die Preisliste und der Preisbrief von 2023. Beim Vertrag, der nur als Scan vorliegt, habe ich den Wortlaut von § 4 direkt am Bild der Seite abgeglichen. Die zitierten Stellen fanden sich jeweils an der angegebenen Fundstelle und stimmten inhaltlich mit den Aussagen der KI überein. Zur Sicherheit habe ich auch die Rechnung nach § 4 selbst nachvollzogen. Dabei kam ich auf denselben Stundensatz wie die KI, nämlich 105,91 EUR netto.\n\nInsgesamt hat die KI das richtige Ergebnis geliefert, weil sie richtig erkannt hat, welche Vertragsregelung und welcher Rechenweg maßgeblich sind. Außerdem hat sie zu jeder Aussage die passende Quelle angegeben, sodass man ihre Aussagen und Rechnungen nachprüfen kann. Anfangs ist es ihr allerdings nicht ganz gelungen, den Inhalt der PDF-Dateien korrekt auf die Website zu übertragen. Deshalb mussten die Quellen für die Prüfung zusätzlich heruntergeladen werden. Das war kaum Mehraufwand, weil die KI bei jeder Aussage die zugehörige Quelle hinterlegt hatte.\n\nAlles in allem hat die KI die Bearbeitung der Aufgabe erleichtert und gleichzeitig mehrere Möglichkeiten geboten, ihre Ergebnisse zu überprüfen.",
-          "runde": 4,
-          "erledigt": true,
-          "antwort": "Urteil von Elena Voss unverändert unter „Was die Gruppe selbst entscheiden oder liefern muss“, Punkt 1, eingetragen; Hinweis ergänzt, dass die Indexwerte aus Indexreihen_VPI_Basiszins.xlsx stammen, nicht aus der Preisliste 04.03.01.032."
-        },
-        {
-          "datum": "2026-12-09T13:58:19.684Z",
-          "von": "Elena Voss",
-          "text": "Eintrag in eine Zeile der letzte Folie, der Präsentation: „Elena Voss, Teil 2 | Claude (Projektakte mit unseren Unterlagen) | Formel aus § 4 aufgestellt, Abweichungen des Briefs gesucht | § 4 am Scan 04.03.01.018 S. 1 gelesen, 89,00 EUR in 04.03.01.032 S. 1, Rechnung nachgerechnet“. Bitte anpassen.",
-          "runde": 5,
-          "erledigt": true,
-          "antwort": "v6: Folienzeile angepasst, „Wofür“ und „Wie geprüft“ nach deinem Urteil (drei Unterlagen geöffnet, jede Fundstelle verglichen, § 4 am Scan, Rechnung nachgerechnet); v5-Fassung zum Vergleich daneben, bitte bestätigen."
-        }
-      ],
-      "verlauf": [
-        {
-          "datum": "2026-12-02T11:54:41+01:00",
-          "von": "Claude",
-          "art": "neu",
-          "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
-        },
-        {
-          "datum": "2026-12-03T09:49:06+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen) – Teilergebnis, Infos benötigt"
-        },
-        {
-          "datum": "2026-12-04T09:19:17+01:00",
-          "von": "Claude",
-          "art": "infos",
-          "text": "Fehlende Unterlagen aus dem Datenraum geliefert (files/92_Datenraum)"
-        },
-        {
-          "datum": "2026-12-04T10:15:00+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: gelieferte Unterlagen eingearbeitet (Feedback)"
-        },
-        {
-          "datum": "2026-12-07T18:25:07.292Z",
-          "von": "Admin",
-          "art": "zuteilung",
-          "text": "Zugeteilt an Elena Voss"
-        },
-        {
-          "datum": "2026-12-08T17:30:00+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 3: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
-        },
-        {
-          "datum": "2026-12-08T19:10:49.710Z",
-          "von": "Elena Voss",
-          "art": "feedback",
-          "text": "Verbesserungen eingetragen, Status „Überprüft“"
-        },
-        {
-          "datum": "2026-12-09T00:45:00+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 4: Feedback eingearbeitet"
-        },
-        {
-          "datum": "2026-12-09T13:29:12.054Z",
-          "von": "Elena Voss",
-          "art": "feedback",
-          "text": "Verbesserungen eingetragen, Status „Überprüft“"
-        },
-        {
-          "datum": "2026-12-09T14:45:00+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 5: Feedback eingearbeitet"
-        },
-        {
-          "datum": "2026-12-09T13:36:41.402Z",
-          "von": "Elena Voss",
-          "art": "abgenommen",
-          "text": "Haken gesetzt: abgenommen"
-        },
-        {
-          "datum": "2026-12-09T13:56:28.497Z",
-          "von": "Admin",
-          "art": "zurueckgenommen",
-          "text": "Abnahme zurückgenommen"
-        },
-        {
-          "datum": "2026-12-09T13:58:19.684Z",
-          "von": "Elena Voss",
-          "art": "feedback",
-          "text": "Verbesserungen eingetragen, Status „Überprüft“"
-        },
-        {
-          "datum": "2026-12-09T15:05:00+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 6: Feedback eingearbeitet"
-        },
-        {
-          "datum": "2026-12-10T10:54:07.582Z",
-          "von": "Elena Voss",
-          "art": "abgenommen",
-          "text": "Haken gesetzt: abgenommen"
-        }
-      ],
-      "person": 4
-    },
-    "PL3": {
-      "status": "ki_erledigt",
-      "runde": 3,
-      "ergebnis": [
-        "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v3.md",
-        "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v3.csv"
-      ],
-      "hinweis": "Runde 3: 107,55 EUR jetzt ausdrücklich als vorläufiger Satz zum 01.01.2027 (Indexwert September 2026), mit Formel zur Neuberechnung, sobald der Januarwert 2027 vorliegt. Dein Urteil steht im Vorschlag für die Prüfstelle; bitte bestätigen und abhaken.",
-      "feedback": [
-        {
-          "datum": "2026-12-10T10:24:54.814Z",
-          "von": "Selim Ahrens",
-          "text": "Urteil: Der vorläufige Wert für den 01.01.2027 Beträgt 107,55€/Stunde, das entspricht dem Wert vom 01.09.2026, denn für die nachfolgenden Monate gibt es noch keinen Wert.\nDer Wert sollte nur vorläufig gemeldet werden. Es sollte daher eine Neuberechnung stattfinden sobald der neue Wert für den 01.01.2027 da ist.",
-          "runde": 2,
-          "erledigt": true,
-          "antwort": "Befund und Zahl als vorläufig gekennzeichnet, Abschnitt zur Neuberechnung mit Januarwert 2027 ergänzt, Urteil in die Prüfstelle übernommen (v3); Hinweis: 124,1 ist der Monatswert September 2026, kein Wert vom 01.09.2026."
-        }
-      ],
-      "verlauf": [
-        {
-          "datum": "2026-12-02T11:54:41+01:00",
-          "von": "Claude",
-          "art": "neu",
-          "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
-        },
-        {
-          "datum": "2026-12-03T09:49:06+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen)"
-        },
-        {
-          "datum": "2026-12-07T18:25:24.864Z",
-          "von": "Admin",
-          "art": "zuteilung",
-          "text": "Zugeteilt an Selim Ahrens"
-        },
-        {
-          "datum": "2026-12-08T17:30:00+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
-        },
-        {
-          "datum": "2026-12-10T10:24:54.815Z",
-          "von": "Selim Ahrens",
-          "art": "feedback",
-          "text": "Verbesserungen eingetragen, Status „Überprüft“"
-        },
-        {
-          "datum": "2026-12-10T11:19:48+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 3: Feedback eingearbeitet (vorläufiger Satz, Neuberechnung, Urteil)"
-        }
-      ],
-      "person": 3
-    },
-    "PL4": {
-      "status": "fertig",
-      "runde": 4,
-      "ergebnis": [
-        "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v4.md",
-        "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v4.csv"
-      ],
-      "hinweis": "Runde 4: Urteil von Kai Landmann eingetragen, § 3 Pauschalvergütung korrigiert; Zugang der Kündigung bis 02.01.2027 unverändert. Offen: Folie und Abgabe am 17.12.2026.",
-      "feedback": [
-        {
-          "datum": "2026-12-04T09:19:17+01:00",
-          "von": "Claude (Datenaktualisierung)",
-          "text": "Die fehlenden Unterlagen liegen jetzt auf der Webseite (aus dem Kursordner vom 03.12.2026): 04.03.02.007 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.007_2021-10-04_Nachtrag_Torwinkel.pdf; 04.03.02.021 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.021_2024-07-08_Nachtrag_Torwinkel.pdf (und .docx). Bitte das Ergebnis damit vervollständigen.",
-          "runde": 1,
-          "erledigt": true,
-          "art": "infos",
-          "antwort": "Nachträge 3 und 4 eingearbeitet: Laufzeit und Frist bestätigt, keine Ankündigungsfrist (v2)."
-        },
-        {
-          "datum": "2026-12-09T12:41:24.894Z",
-          "von": "Kai Landmann",
-          "text": "Bitte trage mein Urteil fest in das Ergebnisdokument unter „Was die Gruppe selbst entscheiden oder liefern muss“ (Punkt 1, Prüfstelle) ein:\n\nAntwort der KI: „Der Vertrag beginnt am 03.04.2018, läuft drei Jahre und verlängert sich um je ein Jahr, Kündigungsfrist drei Monate zum Ende der Laufzeit.“\n\nStelle in der Unterlage: 04.03.01.018, S. 2, § 11 Laufzeit und Kündigung\n\nUrteil: Stimmt (ich habe die Stelle im Original-Scan 04.03.01.018 auf S. 2 selbst geprüft; die Angaben stehen dort wortwörtlich).\n\nAußerdem bitte eine kleine Detailkorrektur unter „Wo gesucht wurde“ vornehmen: In 04.03.01.018 auf S. 1 lautet die Überschrift exakt „§ 3 Pauschalvergütung“ (statt „§ 3 Pauschale“), und in der zugehörigen Quellenklammer bitte „04.03.01.018, S. 1, § 3 und § 4“ angeben.",
-          "runde": 3,
-          "erledigt": true,
-          "antwort": "Urteil „Stimmt“ unter Punkt 1 eingetragen, Überschrift auf „§ 3 Pauschalvergütung“ korrigiert (am Bild von S. 1 bestätigt) und Quellenklammer auf „04.03.01.018, S. 1, § 3 und § 4“ geändert."
-        }
-      ],
-      "verlauf": [
-        {
-          "datum": "2026-12-02T11:54:41+01:00",
-          "von": "Claude",
-          "art": "neu",
-          "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
-        },
-        {
-          "datum": "2026-12-03T09:49:06+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen) – Teilergebnis, Infos benötigt"
-        },
-        {
-          "datum": "2026-12-04T09:19:17+01:00",
-          "von": "Claude",
-          "art": "infos",
-          "text": "Fehlende Unterlagen aus dem Datenraum geliefert (files/92_Datenraum)"
-        },
-        {
-          "datum": "2026-12-04T10:15:00+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: gelieferte Unterlagen eingearbeitet (Feedback)"
-        },
-        {
-          "datum": "2026-12-07T18:25:32.702Z",
-          "von": "Admin",
-          "art": "zuteilung",
-          "text": "Zugeteilt an Kai Landmann"
-        },
-        {
-          "datum": "2026-12-08T17:30:00+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 3: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
-        },
-        {
-          "datum": "2026-12-09T12:41:24.894Z",
-          "von": "Kai Landmann",
-          "art": "feedback",
-          "text": "Verbesserungen eingetragen, Status „Überprüft“"
-        },
-        {
-          "datum": "2026-12-09T14:45:00+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 4: Feedback eingearbeitet"
-        },
-        {
-          "datum": "2026-12-09T14:50:32.361Z",
-          "von": "Admin",
-          "art": "abgenommen",
-          "text": "Haken gesetzt: abgenommen"
-        }
-      ],
-      "person": 2
-    },
-    "PL5": {
-      "status": "fertig",
-      "runde": 4,
-      "ergebnis": [
-        "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v4.md",
-        "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v4.csv"
-      ],
-      "hinweis": "Runde 4: Entscheidung C (von Henrike Baum) und Rundung 763,05 EUR eingetragen. Offen: Abstimmung von C in der Gruppe, falls noch nicht geschehen, und Prüfung der Prüfstelle durch Henrike Baum.",
-      "feedback": [
-        {
-          "datum": "2026-12-04T09:19:17+01:00",
-          "von": "Claude (Datenaktualisierung)",
-          "text": "Die fehlenden Unterlagen liegen jetzt auf der Webseite (aus dem Kursordner vom 03.12.2026): 04.03.01.032 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.pdf (und .xlsx); 04.03.02.021 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.021_2024-07-08_Nachtrag_Torwinkel.pdf (und .docx). Bitte das Ergebnis damit vervollständigen.",
-          "runde": 1,
-          "erledigt": true,
-          "art": "infos",
-          "antwort": "Preisliste und Nachtrag 4 eingearbeitet: Samstag +25 % ergibt 763,05 EUR netto, Lieferpflichten aus Vertrag § 9 und Preisliste (v2)."
-        },
-        {
-          "datum": "2026-12-09T13:06:20.318Z",
-          "von": "Henrike Baum",
-          "text": "C festgelegt , Indexsatz nur als Vorschlag mit Hinweis auf § 4: 107,55 EUR (Teil 3) würde nicht als vertragliche Anpassung ausgegeben. Da der Vertrag keine Ankündigungsfrist nennt (Teil 4), steht dem zeitlich nichts entgegen; Kantbogen kann zustimmen oder mit Zugang bis 02.01.2027 zum 02.04.2027 kündigen (Teil 4).\nRundung auf 763,05€ festlegen",
-          "runde": 3,
-          "erledigt": true,
-          "antwort": "Entscheidung C mit deiner Begründung und die Rundung 763,05 EUR fest eingetragen; Lesart 763,08 EUR nur noch als verworfen vermerkt, Teile 2 und 4 auf die neuen Fassungen bezogen."
-        }
-      ],
-      "verlauf": [
-        {
-          "datum": "2026-12-02T11:54:41+01:00",
-          "von": "Claude",
-          "art": "neu",
-          "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
-        },
-        {
-          "datum": "2026-12-03T09:49:06+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen) – Teilergebnis, Infos benötigt"
-        },
-        {
-          "datum": "2026-12-04T09:19:17+01:00",
-          "von": "Claude",
-          "art": "infos",
-          "text": "Fehlende Unterlagen aus dem Datenraum geliefert (files/92_Datenraum)"
-        },
-        {
-          "datum": "2026-12-04T10:15:00+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: gelieferte Unterlagen eingearbeitet (Feedback)"
-        },
-        {
-          "datum": "2026-12-07T18:25:39.878Z",
-          "von": "Admin",
-          "art": "zuteilung",
-          "text": "Zugeteilt an Henrike Baum"
-        },
-        {
-          "datum": "2026-12-08T17:30:00+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 3: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
-        },
-        {
-          "datum": "2026-12-09T13:05:21.738Z",
-          "von": "Henrike Baum",
-          "art": "abgenommen",
-          "text": "Haken gesetzt: abgenommen"
-        },
-        {
-          "datum": "2026-12-09T13:05:26.659Z",
-          "von": "Henrike Baum",
-          "art": "zurueckgenommen",
-          "text": "Abnahme zurückgenommen"
-        },
-        {
-          "datum": "2026-12-09T13:06:20.318Z",
-          "von": "Henrike Baum",
-          "art": "feedback",
-          "text": "Verbesserungen eingetragen, Status „Überprüft“"
-        },
-        {
-          "datum": "2026-12-09T14:45:00+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 4: Feedback eingearbeitet"
-        },
-        {
-          "datum": "2026-12-09T15:07:04.815Z",
-          "von": "Henrike Baum",
-          "art": "abgenommen",
-          "text": "Haken gesetzt: abgenommen"
-        },
-        {
-          "datum": "2026-12-09T15:07:28.575Z",
-          "von": "Henrike Baum",
-          "art": "zurueckgenommen",
-          "text": "Abnahme zurückgenommen"
-        },
-        {
-          "datum": "2026-12-09T15:17:13.275Z",
-          "von": "Henrike Baum",
-          "art": "abgenommen",
-          "text": "Haken gesetzt: abgenommen"
-        }
-      ],
-      "person": 1
-    },
-    "START": {
-      "status": "fertig",
-      "runde": 2,
-      "ergebnis": [
-        "ablage/Person_2/START_Startfrage/KI_Ergebnis_START_v2.md",
-        "ablage/Person_2/START_Startfrage/KI_Ergebnis_START_v2.csv"
-      ],
-      "hinweis": "Runde 2: Zahlen erneut geprüft und unverändert (fällig 3.767,43 EUR, gesamt 5.055,27 EUR). Die Startfrage ist jetzt eine freiwillige Übung ohne Abgabe.",
-      "feedback": [],
-      "verlauf": [
-        {
-          "datum": "19.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        },
-        {
-          "datum": "2026-11-23T09:23:17.843Z",
-          "von": "Kai Landmann",
-          "art": "abgenommen",
-          "text": "Haken gesetzt: abgenommen"
-        }
-      ],
-      "person": 2
-    },
-    "A001": {
-      "status": "infos",
-      "runde": 2,
-      "ergebnis": [
-        "ablage/Person_3/A001_Projektmappe_fuer_die_eigene_Firma_anlegen/KI_Ergebnis_A001_v2.md"
-      ],
-      "hinweis": "Runde 2: an die neue Erwartung angepasst (Ordner mit START, Projektanweisung, Gedächtnis der Gruppe); Vorschlag für Projektanweisung und Gedächtnis neu. Offen: Rückmeldungen der vier Personen. Es fehlen Infos, siehe Liste.",
-      "feedback": [],
-      "verlauf": [
-        {
-          "datum": "19.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        },
-        {
-          "datum": "2026-11-23T13:06:15+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Status „Infos benötigt“: fehlende Infos aus der Gruppe bzw. vom Dozenten (neue Regel: egal von wem)"
-        }
-      ],
-      "person": 3,
-      "benoetigt": [
-        {
-          "was": "Funktion laut eigenem Personenbriefing, je Person mit Datum (für den Vermerk in START)",
-          "von": "Henrike Baum, Kai Landmann, Elena Voss, Kevin Schuster",
-          "wo": "Verbesserungsfeld dieses Projekts"
-        }
-      ]
-    },
-    "A002": {
-      "status": "ki_erledigt",
-      "runde": 3,
-      "ergebnis": [
-        "ablage/Person_2/A002_Unsere_Firma_auf_einer_Seite/KI_Ergebnis_A002_v3.md"
-      ],
-      "hinweis": "Runde 3: Bei jeder Abweichung steht jetzt, welcher Quelle der Agent glaubt und warum (Register vor Vertrag vor Briefing vor CAFM-Export); die Seite nennt abweichende Angaben (270 Wörter, 16 Sätze). Offen: Urteile prüfen, Bildschirmfotos, ob Kantbogen die Liste bekommt.",
-      "feedback": [
-        {
-          "datum": "2026-11-23T09:31:35.346Z",
-          "von": "Kai Landmann",
-          "text": "Wenn zwei quellen verschiedenes sagen. Entscheide selber welcher du mehr glaubst, dafür schreibe auch hin das es verschiedene angaben gibt.",
-          "runde": 2,
-          "erledigt": true,
-          "antwort": "Abweichungsliste um eine Spalte „Urteil“ (welcher Angabe der Agent glaubt und warum) ergänzt, auf der Seite die abweichenden Angaben bei Gründung und Absauganlage vermerkt und die Entscheidungsregel als Satz 16 aufgenommen."
-        }
-      ],
-      "verlauf": [
-        {
-          "datum": "19.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        },
-        {
-          "datum": "2026-11-23T09:31:35.346Z",
-          "von": "Kai Landmann",
-          "art": "feedback",
-          "text": "Verbesserungen eingetragen, Status „Überprüft“"
-        },
-        {
-          "datum": "2026-11-25T13:16:45+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 3: Feedback eingearbeitet"
-        }
-      ],
-      "person": 2
-    },
-    "A003": {
-      "status": "infos",
-      "runde": 2,
-      "ergebnis": [
-        "ablage/Person_2/A003_Posteingang_sortieren/KI_Ergebnis_A003_v2.md",
-        "ablage/Person_2/A003_Posteingang_sortieren/KI_Ergebnis_A003_v2.csv"
-      ],
-      "hinweis": "Runde 2: geprüft, inhaltlich unverändert. Offen: Rückfragen an die Federführenden und Bildschirmfotos. Es fehlen Infos, siehe Liste.",
-      "feedback": [],
-      "verlauf": [
-        {
-          "datum": "19.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        },
-        {
-          "datum": "2026-11-23T13:06:15+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Status „Infos benötigt“: fehlende Infos aus der Gruppe bzw. vom Dozenten (neue Regel: egal von wem)"
-        }
-      ],
-      "person": 2,
-      "benoetigt": [
-        {
-          "was": "Ob Einstufung und Zuständigkeit stimmen: Nr. 1, 4, 5 und 12",
-          "von": "Selim Ahrens",
-          "wo": "Verbesserungsfeld dieses Projekts"
-        },
-        {
-          "was": "Ob Einstufung und Zuständigkeit stimmen: Nr. 6 und 16",
-          "von": "Elena Voss",
-          "wo": "Verbesserungsfeld dieses Projekts"
-        },
-        {
-          "was": "Ob Einstufung und Zuständigkeit stimmen: Nr. 17 und 18 (dazu 1, 2, 3, 11)",
-          "von": "Kevin Schuster",
-          "wo": "Verbesserungsfeld dieses Projekts"
-        }
-      ]
-    },
-    "A004": {
-      "status": "ki_erledigt",
-      "runde": 3,
-      "ergebnis": [
-        "ablage/Person_1/A004_Der_erste_Auftrag_in_fuenf_Teilen/KI_Ergebnis_A004_v3.md",
-        "ablage/Person_1/A004_Der_erste_Auftrag_in_fuenf_Teilen/KI_Ergebnis_A004_v2.csv"
-      ],
-      "hinweis": "Runde 3: Zwei Fragen aus A001/A002 abgeleitet (Bestellungsdatum Landmann mit Widerspruch im Briefing; Gründungstag nicht im Briefing), Kündigungsfrist VTR-1005 bleibt Hauptvorschlag. Offen: Frage wählen, beide Chats selbst führen, Vergleich und Bildschirmfoto.",
-      "feedback": [
-        {
-          "datum": "2026-11-23T13:05:58.673Z",
-          "von": "Henrike Baum",
-          "text": "Siehe angehängte Dateien.",
-          "runde": 2,
-          "erledigt": true,
-          "dateien": [
-            "ablage/Person_1/A004_Der_erste_Auftrag_in_fuenf_Teilen/Verbesserungen/2026-11-23_1405_A004_Der_erste_Auftrag_in_fuenf_Teilen.pdf"
-          ],
-          "art": "infos",
-          "antwort": "Die angehängte Datei ist das unveränderte Aufgabenblatt A004; die offene Frage aus A001/A002 hat der Agent stattdessen aus deren Ergebnissen abgeleitet (Abschnitt 1.0, Kandidaten A und B)."
-        },
-        {
-          "datum": "2026-11-23T13:07:10.042Z",
-          "von": "Henrike Baum",
-          "text": "Siehe angehängte Dateien.",
-          "runde": 2,
-          "erledigt": true,
-          "dateien": [
-            "ablage/Person_1/A004_Der_erste_Auftrag_in_fuenf_Teilen/Verbesserungen/2026-11-23_1407_A002_Unsere_Firma_auf_einer_Seite.pdf"
-          ],
-          "antwort": "Angehängtes Aufgabenblatt A002 (unverändert) genutzt: offene Stelle Gründungstag als Kandidat B in Abschnitt 1.0 aufgenommen."
-        },
-        {
-          "datum": "2026-11-23T13:08:13.534Z",
-          "von": "Henrike Baum",
-          "text": "Siehe angehängte Dateien.",
-          "runde": 2,
-          "erledigt": true,
-          "dateien": [
-            "ablage/Person_1/A004_Der_erste_Auftrag_in_fuenf_Teilen/Verbesserungen/2026-11-23_1408_A001_Projektmappe_fuer_die_eigene_Firma_anlegen.pdf"
-          ],
-          "antwort": "Angehängtes Aufgabenblatt A001 (unverändert) genutzt: offene Stelle Bestellungsdatum Kai Landmann als Kandidat A mit beiden Fassungen und Referenz in Abschnitt 1.0 aufgenommen."
-        }
-      ],
-      "verlauf": [
-        {
-          "datum": "19.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        },
-        {
-          "datum": "2026-11-23T13:06:15+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Status „Infos benötigt“: fehlende Infos aus der Gruppe bzw. vom Dozenten (neue Regel: egal von wem)"
-        },
-        {
-          "datum": "2026-11-23T13:05:58.673Z",
-          "von": "Henrike Baum",
-          "art": "infos",
-          "text": "Fehlende Infos eingetragen, Status „Überprüft“"
-        },
-        {
-          "datum": "2026-11-23T13:07:10.042Z",
-          "von": "Henrike Baum",
-          "art": "feedback",
-          "text": "Hinweis für die KI eingetragen"
-        },
-        {
-          "datum": "2026-11-23T13:08:13.534Z",
-          "von": "Henrike Baum",
-          "art": "feedback",
-          "text": "Hinweis für die KI eingetragen"
-        },
-        {
-          "datum": "2026-11-25T13:16:45+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 3: Feedback und Anhänge eingearbeitet"
-        }
-      ],
-      "person": 1
-    },
-    "A005": {
-      "status": "infos",
-      "runde": 2,
-      "ergebnis": [
-        "ablage/Person_3/A005_Wer_ist_wer_im_Haus/KI_Ergebnis_A005_v2.md"
-      ],
-      "hinweis": "Runde 2: Mieter mit dem 3D-Modell abgeglichen (Flächen stimmen), Thermenfeld-Weg angepasst. Offen: Ansprechpersonen der Mieter, Abgleich mit Kevin. Es fehlen Infos, siehe Liste.",
-      "feedback": [],
-      "verlauf": [
-        {
-          "datum": "19.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        },
-        {
-          "datum": "2026-11-23T13:06:15+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Status „Infos benötigt“: fehlende Infos aus der Gruppe bzw. vom Dozenten (neue Regel: egal von wem)"
-        }
-      ],
-      "person": 3,
-      "benoetigt": [
-        {
-          "was": "Ob der Stand der Verzeichnisse zu dem passt, was die anderen aus ihren Unterlagen wissen, mit Datum",
-          "von": "Gruppe, vor allem Kevin Schuster (A007)",
-          "wo": "Verbesserungsfeld dieses Projekts"
-        }
-      ]
-    },
-    "A006": {
-      "status": "infos",
-      "runde": 2,
-      "ergebnis": [
-        "ablage/Person_5/A006_Rundgang_als_Sprachnotiz/KI_Ergebnis_A006_v2.md"
-      ],
-      "hinweis": "Runde 2: Lücken mit dem 3D-Modell gefüllt (Eingang 0131, Etagenzentrale-Kandidat 1029, RLT-Räume im 1. UG, Treppen EG↔UG bestätigt). Offen: Sprachnotiz, Ziele, Weg am Plan prüfen. Es fehlen Infos, siehe Liste.",
-      "feedback": [],
-      "verlauf": [
-        {
-          "datum": "19.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        },
-        {
-          "datum": "2026-11-23T13:06:15+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Status „Infos benötigt“: fehlende Infos aus der Gruppe bzw. vom Dozenten (neue Regel: egal von wem)"
-        }
-      ],
-      "person": 5,
-      "benoetigt": [
-        {
-          "was": "Welche Räume und Anlagen der Weg erreichen soll: Etagenzentrale EG",
-          "von": "Elena Voss",
-          "wo": "Verbesserungsfeld dieses Projekts"
-        },
-        {
-          "was": "Welche Räume und Anlagen der Weg erreichen soll: Abschaltbereiche",
-          "von": "Selim Ahrens",
-          "wo": "Verbesserungsfeld dieses Projekts"
-        }
-      ]
-    },
-    "A007": {
-      "status": "infos",
-      "runde": 2,
-      "ergebnis": [
-        "ablage/Person_5/A007_Was_ohne_Uebergabe_liegen_geblieben_ist/KI_Ergebnis_A007_v2.md",
-        "ablage/Person_5/A007_Was_ohne_Uebergabe_liegen_geblieben_ist/KI_Ergebnis_A007_v2.csv"
-      ],
-      "hinweis": "Runde 2: Klappenzahlen durch das 3D-Modell bestätigt; Übergaben an Torwinkel ruhen. Offen: Reihenfolge der ersten drei Punkte, Bestätigungen von Kai und Selim. Es fehlen Infos, siehe Liste.",
-      "feedback": [],
-      "verlauf": [
-        {
-          "datum": "19.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        },
-        {
-          "datum": "2026-11-23T13:06:15+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Status „Infos benötigt“: fehlende Infos aus der Gruppe bzw. vom Dozenten (neue Regel: egal von wem)"
-        }
-      ],
-      "person": 5,
-      "benoetigt": [
-        {
-          "was": "Bestätigung der Rechnungen 3322 bis 3329 gegen die Offene-Posten-Liste, vor allem 2026/3329 (16.12. oder 02.12.) und die fehlende 3328",
-          "von": "Kai Landmann",
-          "wo": "Verbesserungsfeld dieses Projekts"
-        },
-        {
-          "was": "Bestätigung der Vorgänge zu den warmen Räumen (Nr. 1, 11, 12, 13)",
-          "von": "Selim Ahrens",
-          "wo": "Verbesserungsfeld dieses Projekts"
-        }
-      ]
-    },
-    "A008": {
-      "status": "ki_erledigt",
-      "runde": 2,
-      "ergebnis": [
-        "ablage/Person_5/A008_Uebergabeliste_pruefen_und_Nachfolge_regel/KI_Ergebnis_A008_v2.md",
-        "ablage/Person_5/A008_Uebergabeliste_pruefen_und_Nachfolge_regel/KI_Ergebnis_A008_v2.csv"
-      ],
-      "hinweis": "Runde 2: 235 Klappen je Geschoss und Klasse durch das 3D-Modell bestätigt; fehlende Eingänge von Torwinkel kommen derzeit nicht. Offen: Entscheidungen mit Henrike, Prüflisten.",
-      "feedback": [],
-      "verlauf": [
-        {
-          "datum": "19.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-20T09:00:09+01:00",
-          "von": "KI-Agent",
-          "art": "infos",
-          "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        }
-      ],
-      "person": 5
-    },
-    "A014": {
-      "status": "ki_erledigt",
-      "runde": 2,
-      "ergebnis": [
-        "ablage/Person_4/A014_Hauschronik_1990_bis_2026_mit_Zusammenfueh/KI_Ergebnis_A014_v2.md",
-        "ablage/Person_4/A014_Hauschronik_1990_bis_2026_mit_Zusammenfueh/KI_Ergebnis_A014_v2.csv"
-      ],
-      "hinweis": "Runde 2: eigener Abschnitt 2008–2012 fertig (11 Ereignisse); Vorlage, Kurschat und Zusammenführung ruhen. Offen: Belegprüfung durch Elena.",
-      "feedback": [],
-      "verlauf": [
-        {
-          "datum": "19.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-20T09:00:09+01:00",
-          "von": "KI-Agent",
-          "art": "infos",
-          "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        }
-      ],
-      "person": 4
-    },
-    "A018": {
-      "status": "ki_erledigt",
-      "runde": 2,
-      "ergebnis": [
-        "ablage/Person_1/A018_Wartungsbericht_Lueftung_gegen_Auswertung/KI_Ergebnis_A018_v2.md",
-        "ablage/Person_1/A018_Wartungsbericht_Lueftung_gegen_Auswertung/KI_Ergebnis_A018_v2.csv"
-      ],
-      "hinweis": "Runde 2: Preisrechnung bestätigt (934,72 EUR netto/Jahr); Ablage in K62 und Antworten ruhen. Offen: Satzprüfung, Preisentscheidung.",
-      "feedback": [],
-      "verlauf": [
-        {
-          "datum": "19.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-20T09:00:09+01:00",
-          "von": "KI-Agent",
-          "art": "infos",
-          "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        }
-      ],
-      "person": 1
-    },
-    "A097": {
-      "status": "ki_erledigt",
-      "runde": 2,
-      "ergebnis": [
-        "ablage/Person_1/A097_Vortrag/KI_Ergebnis_A097_v2.md"
-      ],
-      "hinweis": "Runde 2: Der Vortrag mit acht Folien entfällt in dieser Form; die Datei bleibt als Vorrat. Was am 2.12. mitzubringen ist, steht im Kurschat.",
-      "feedback": [],
-      "verlauf": [
-        {
-          "datum": "19.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-20T09:00:09+01:00",
-          "von": "KI-Agent",
-          "art": "infos",
-          "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        }
-      ],
-      "person": 1
-    },
-    "A161": {
-      "status": "ki_erledigt",
-      "runde": 2,
-      "ergebnis": [
-        "ablage/Person_2/A161_Offene_Rechnungen_Preisanpassung_und_Laufz/KI_Ergebnis_A161_v2.md",
-        "ablage/Person_2/A161_Offene_Rechnungen_Preisanpassung_und_Laufz/KI_Ergebnis_A161_v2.csv"
-      ],
-      "hinweis": "Runde 2: Zahlen bestätigt; Schreiben in K61 ruht. Offen: Satz 2027 nach § 4, Basiszins, Entscheidungen.",
-      "feedback": [],
-      "verlauf": [
-        {
-          "datum": "19.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-20T09:00:09+01:00",
-          "von": "KI-Agent",
-          "art": "infos",
-          "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        }
-      ],
-      "person": 2
-    },
-    "A162": {
-      "status": "ki_erledigt",
-      "runde": 2,
-      "ergebnis": [
-        "ablage/Person_3/A162_Wartungstermine_2027_und_Abschaltungen_fes/KI_Ergebnis_A162_v2.md",
-        "ablage/Person_3/A162_Wartungstermine_2027_und_Abschaltungen_fes/KI_Ergebnis_A162_v2.csv"
-      ],
-      "hinweis": "Runde 2: Versorgung der Geschosse je Lüftungsanlage aus dem 3D-Modell ergänzt; K63 ruht. Offen: Termine festlegen, Abgleich der Anlagen mit dem Terminplan.",
-      "feedback": [],
-      "verlauf": [
-        {
-          "datum": "19.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-20T09:00:09+01:00",
-          "von": "KI-Agent",
-          "art": "infos",
-          "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        }
-      ],
-      "person": 3
-    },
-    "A163": {
-      "status": "ki_erledigt",
-      "runde": 2,
-      "ergebnis": [
-        "ablage/Person_4/A163_Trendaufzeichnung_Forum/KI_Ergebnis_A163_v2.md",
-        "ablage/Person_4/A163_Trendaufzeichnung_Forum/KI_Ergebnis_A163_v2.csv"
-      ],
-      "hinweis": "Runde 2: Forum im 3D-Modell ergänzt (11 Heizflächen, zwei Raumgeräte; Widerspruch bei der Anlagenzuordnung, Unterlagen gelten); K64 ruht. Offen: Heizflächen prüfen, Sofortmaßnahme freigeben.",
-      "feedback": [],
-      "verlauf": [
-        {
-          "datum": "20.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt (Teilergebnis, Infos benötigt)"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        }
-      ],
-      "person": 4
-    },
-    "A164": {
-      "status": "ki_erledigt",
-      "runde": 2,
-      "ergebnis": [
-        "ablage/Person_5/A164_Protokoll_09384_Rueckfrage_zur_Abnahme/KI_Ergebnis_A164_v2.md"
-      ],
-      "hinweis": "Runde 2: geprüft, unverändert; Abnahme-Rückfrage ruht. Offen: Entscheidung mit Henrike, Angebotsdatum.",
-      "feedback": [],
-      "verlauf": [
-        {
-          "datum": "19.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-20T09:00:09+01:00",
-          "von": "KI-Agent",
-          "art": "infos",
-          "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        }
-      ],
-      "person": 5
-    },
-    "A165": {
-      "status": "ki_erledigt",
-      "runde": 2,
-      "ergebnis": [
-        "ablage/Person_3/A165_Pruefauftrag_der_Verwaltung/KI_Ergebnis_A165_v2.md",
-        "ablage/Person_3/A165_Pruefauftrag_der_Verwaltung/KI_Ergebnis_A165_v2.csv"
-      ],
-      "hinweis": "Runde 2: Einsatzbilanz bestätigt (80 Einsätze, 210,25 h); Raumliste aus dem 3D-Modell als Hilfe zur Zuordnung. K05 ruht.",
-      "feedback": [],
-      "verlauf": [
-        {
-          "datum": "20.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt (Teilergebnis, Infos benötigt)"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        }
-      ],
-      "person": 3
-    },
-    "A166": {
-      "status": "ki_erledigt",
-      "runde": 3,
-      "ergebnis": [
-        "ablage/Person_2/A166_Regierechnung_Forum_Messung_und_Nachweise/KI_Ergebnis_A166_v3.md",
-        "ablage/Person_2/A166_Regierechnung_Forum_Messung_und_Nachweise/KI_Ergebnis_A166_v3.csv"
-      ],
-      "hinweis": "Runde 3: neu formuliert, mit wörtlichen Zitaten; Rechnung 2026-1182 passt zu keinem Forum-Einsatz, Vorschlag zurückziehen. Offen: Entscheidungen von Kai, Angebot Signalsteg kommt derzeit nicht.",
-      "feedback": [
-        {
-          "datum": "2026-12-08T16:28:05.534Z",
-          "von": "Kai Landmann",
-          "text": "Formoliere es anders",
-          "runde": 2,
-          "erledigt": true,
-          "antwort": "v3: ganze Datei neu formuliert (kürzer, Zusammenfassung oben, Gliederung nach Pflichtangaben), jede Angabe mit wörtlichem Zitat; Inhalt und Zahlen gleich. Bitte nennen, falls eine bestimmte Stelle gemeint war."
-        }
-      ],
-      "verlauf": [
-        {
-          "datum": "20.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt (Teilergebnis, Infos benötigt)"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        },
-        {
-          "datum": "2026-12-08T16:28:05.535Z",
-          "von": "Kai Landmann",
-          "art": "feedback",
-          "text": "Verbesserungen eingetragen, Status „Überprüft“"
-        },
-        {
-          "datum": "2026-12-09T00:45:00+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 3: Feedback eingearbeitet"
-        }
-      ],
-      "person": 2
-    },
-    "UEB-AKTE": {
-      "status": "infos",
-      "runde": 3,
-      "ergebnis": [
-        "ablage/Person_1/UEB-AKTE_Freiwillige_Uebung/KI_Ergebnis_UEB-AKTE_v3.md",
-        "ablage/Person_1/UEB-AKTE_Freiwillige_Uebung/KI_Ergebnis_UEB-AKTE_v3.csv"
-      ],
-      "hinweis": "Runde 3 (Teilergebnis): Index ausgewertet: 9 Einträge „Abfluss langsam“, vermutete Kette 29.04.–06.05.2025 (Raumpuls), 10 Fehlablagen, 36 Dateinamen ohne Nummer. Es fehlen der Auftrag und die Dokumente selbst.",
-      "feedback": [
-        {
-          "datum": "2026-11-23T13:57:19.092Z",
-          "von": "Henrike Baum",
-          "text": "Siehe angehängte Dateien.",
-          "runde": 2,
-          "erledigt": true,
-          "dateien": [
-            "ablage/Person_1/UEB-AKTE_Freiwillige_Uebung/Verbesserungen/2026-11-23_1457_00_Auszug_Datenraumindex.csv"
-          ],
-          "art": "infos",
-          "antwort": "Datenraumindex vollständig ausgewertet (Abfluss-Einträge, Kette Frühjahr 2025, Fehlablagen und Dateinamen); Auftrag und Dokumente selbst fehlen weiterhin."
-        }
-      ],
-      "verlauf": [
-        {
-          "datum": "19.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-20T09:00:09+01:00",
-          "von": "KI-Agent",
-          "art": "infos",
-          "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        },
-        {
-          "datum": "2026-11-23T13:06:15+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Status „Infos benötigt“: fehlende Infos aus der Gruppe bzw. vom Dozenten (neue Regel: egal von wem)"
-        },
-        {
-          "datum": "2026-11-23T13:57:19.092Z",
-          "von": "Henrike Baum",
-          "art": "infos",
-          "text": "Fehlende Infos eingetragen, Status „Überprüft“"
-        },
-        {
-          "datum": "2026-11-25T13:16:45+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 3: Infos eingearbeitet, Teilergebnis; Auftrag und Dokumente fehlen weiter"
-        }
-      ],
-      "person": 1,
-      "benoetigt": [
-        {
-          "was": "Auftrag der Übung „Akte Abfluss OG2 West“ (Auftragstext)",
-          "von": "Dozent (Kursteam), über Henrike Baum",
-          "wo": "00_Kurs/Uebung_akte_abfluss; als Anhang im Verbesserungsfeld"
-        },
-        {
-          "was": "Die Dokumente aus dem Auszug (PDFs aus der Spalte „Datei im Auszug“, mindestens die 22 Einträge zu Wasser/Abfluss), z. B. als ZIP",
-          "von": "Dozent (Kursteam), über Henrike Baum",
-          "wo": "00_Kurs/Uebung_akte_abfluss; als Anhang im Verbesserungsfeld"
-        }
-      ]
-    },
-    "UEB-ZAEHLER": {
-      "status": "ki_erledigt",
-      "runde": 3,
-      "ergebnis": [
-        "ablage/Person_3/UEB-ZAEHLER_Freiwillige_Uebung/KI_Ergebnis_UEB-ZAEHLER_v3.md",
-        "ablage/Person_3/UEB-ZAEHLER_Freiwillige_Uebung/KI_Ergebnis_UEB-ZAEHLER_v3.csv"
-      ],
-      "hinweis": "Runde 3: Übung gelöst: Tippfehler (eine Null zu viel) am 24.06.2026, richtiger Verbrauch 3.577 kWh; Haus 2026 rund 1,385 Mio kWh (nur Hauptzähler). Offen: Schritt 1 und Bilanz selbst machen; Achtung, das öffentliche Repository macht Daten und Lösung für andere Gruppen sichtbar.",
-      "feedback": [
-        {
-          "datum": "2026-11-23T12:13:41.560Z",
-          "von": "Selim Ahrens",
-          "text": "Hier sind die Angeforderten Dateien",
-          "runde": 2,
-          "erledigt": true,
-          "dateien": [
-            "ablage/Person_3/UEB-ZAEHLER_Freiwillige_Uebung/Verbesserungen/2026-11-23_1313_Uebung_zaehlerfehler.zip"
-          ],
-          "art": "infos",
-          "antwort": "ZIP vollständig ausgewertet: Fehlerzeile gefunden (24.06.2026, Zähler 21950889, 9.346.940 statt etwa 934.694 kWh), Gegenproben, Antworten auf beide Fragen und Entwurf des Prüfprotokolls in v3."
-        }
-      ],
-      "verlauf": [
-        {
-          "datum": "20.11.2026",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 1 erstellt"
-        },
-        {
-          "datum": "2026-11-20T09:00:09+01:00",
-          "von": "KI-Agent",
-          "art": "infos",
-          "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
-        },
-        {
-          "datum": "2026-11-23T10:16:02+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
-        },
-        {
-          "datum": "2026-11-23T13:06:15+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Status „Infos benötigt“: fehlende Infos aus der Gruppe bzw. vom Dozenten (neue Regel: egal von wem)"
-        },
-        {
-          "datum": "2026-11-23T12:13:41.560Z",
-          "von": "Selim Ahrens",
-          "art": "infos",
-          "text": "Fehlende Infos eingetragen, Status „Überprüft“"
-        },
-        {
-          "datum": "2026-11-25T13:16:45+01:00",
-          "von": "KI-Agent",
-          "art": "ki",
-          "text": "Runde 3: Infos eingearbeitet"
-        }
-      ],
-      "person": 3
+    {
+     "datum": "2026-12-10T07:08:06.134Z",
+     "von": "Kevin Schuster",
+     "text": "Die Rechnungen bitte anpassen und mit *100 oder /100 rechnen so dass die genaue Zahl rauskommt, bzw nutze einen schöneren Rechenweg. Bitte noch die Begründungen ein wenig besser gestallten, diese gefallen mir nicht so.",
+     "runde": 3,
+     "erledigt": true,
+     "antwort": "Rechnungen auf (Unterschied / Ausgangssatz) × 100 mit Probe umgestellt und Begründungen je Teilfrage neu gegliedert (v4)."
     }
+   ],
+   "verlauf": [
+    {
+     "datum": "2026-12-02T11:54:41+01:00",
+     "von": "Claude",
+     "art": "neu",
+     "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
+    },
+    {
+     "datum": "2026-12-03T08:45:10.013Z",
+     "von": "Kai Landmann",
+     "art": "zuteilung",
+     "text": "Übernommen von Kai Landmann"
+    },
+    {
+     "datum": "2026-12-03T08:45:15.458Z",
+     "von": "Kai Landmann",
+     "art": "zuteilung",
+     "text": "Abgegeben von Kai Landmann"
+    },
+    {
+     "datum": "2026-12-03T09:49:06+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen) – Teilergebnis, Infos benötigt"
+    },
+    {
+     "datum": "2026-12-04T09:19:17+01:00",
+     "von": "Claude",
+     "art": "infos",
+     "text": "Fehlende Unterlagen aus dem Datenraum geliefert (files/92_Datenraum)"
+    },
+    {
+     "datum": "2026-12-04T10:15:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: gelieferte Unterlagen eingearbeitet (Feedback)"
+    },
+    {
+     "datum": "2026-12-07T18:24:50.749Z",
+     "von": "Admin",
+     "art": "zuteilung",
+     "text": "Zugeteilt an Elena Voss"
+    },
+    {
+     "datum": "2026-12-07T18:25:14.125Z",
+     "von": "Admin",
+     "art": "zuteilung",
+     "text": "Zugeteilt an Kevin Schuster"
+    },
+    {
+     "datum": "2026-12-08T17:30:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
+    },
+    {
+     "datum": "2026-12-10T07:08:06.134Z",
+     "von": "Kevin Schuster",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-12-10T11:19:48+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 4: Feedback eingearbeitet (Rechenweg mit × 100, Begründungen neu gegliedert)"
+    },
+    {
+     "datum": "2026-12-11T12:09:37.706Z",
+     "von": "Kevin Schuster",
+     "art": "abgenommen",
+     "text": "Haken gesetzt: abgenommen"
+    }
+   ],
+   "person": 5
+  },
+  "PL2": {
+   "status": "fertig",
+   "runde": 6,
+   "ergebnis": [
+    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v6.md",
+    "ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v6.csv"
+   ],
+   "hinweis": "Runde 6: Folienzeile nach deinem Urteil angepasst (Punkt 2), bitte bestätigen oder ändern. 105,91 EUR und Befund unverändert; offen nur noch Folie und Abgabe am 17.12.2026, 18:00 Uhr.",
+   "feedback": [
+    {
+     "datum": "2026-12-04T09:19:17+01:00",
+     "von": "Claude (Datenaktualisierung)",
+     "text": "Die fehlenden Unterlagen liegen jetzt auf der Webseite (aus dem Kursordner vom 03.12.2026): 04.03.01.032 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.pdf (und .xlsx). Bitte das Ergebnis damit vervollständigen.",
+     "runde": 1,
+     "erledigt": true,
+     "art": "infos",
+     "antwort": "Preisliste eingearbeitet: Ausgangssatz 89,00 EUR und Verweis auf die Klausel bestätigt, Zahl unverändert (v2)."
+    },
+    {
+     "datum": "2026-12-08T19:10:49.710Z",
+     "von": "Elena Voss",
+     "text": "Zu korrigierende Aussage 1: Die Pauschale wird zum 1. Januar angepasst [04.03.01.018, S. 1, „Die Pauschale wird zum 1. Januar eines Jahres angepasst“]. Maßgeblich sind zu 60 Prozent die Tariflöhne im Gewerbe [04.03.01.018, S. 1, „Maßgeblich sind zu 60 Prozent die“] und zu 40 Prozent die Erzeugerpreise der verwendeten Materialien [04.03.01.018, S. 1, „zu 40 Prozent die Entwicklung der Erzeugerpreise“], jeweils ab den Werten bei Vertragsbeginn [04.03.01.018, S. 1, „jeweils ausgehend von den Werten bei Vertragsbeginn“].\n\nDer Text, der Aussage 1 korrigieren soll: §4 in der Datei aus dem Anhang, von \"Die Pauschale wird... bis ... jeweils ausgehend von den Werten bis Vertragsbeginn.\" Der Text aus der PDF, den ich gerade beschrieben habe, soll 1 zu 1 zu übernommen werden. es gab nämlich im Antwortsatz der \nKI einige Formulierungsfehler. \n\nZu korrigierende Aussage 2: Der Verbraucherpreisindex gilt nur, wenn diese Werte entfallen, und dann auf Basis 2010\n\nDer Text, der Aussage 2 korrigieren soll: Es gelten die\nveröffentlichten Tariflöhne und Erzeugerpreise. Der Verbraucherpreisindex gilt nur, wenn diese Werte entfallen, und dann auf Basis 2010\n\nIch habe jetzt dein Ergebnis zu Ende gelesen. Ich möchte, dass du die Änderungen, die ich dir gegeben habe, anpasst. Der neue Stundensatz von 105,91 €/ h ist richtig. Du hast das auch richtig begründet. Der Befund klingt auch sehr gut.",
+     "runde": 3,
+     "erledigt": true,
+     "dateien": [
+      "ablage/Person_4/PL2_Pruefung_Teil_2/Verbesserungen/2026-12-08_2010_04.03.01.018_2018-03-06_Wartungsvertrag_Torwinkel.pdf"
+     ],
+     "antwort": "v4: § 4 Satz 1 und 2 wörtlich aus dem Vertrag übernommen („bei Vertragsbeginn“ wie im Original), Aussage 2 in deiner Fassung mit Vertragswortlaut zum Vergleich; Zahl 105,91 EUR und Befund unverändert."
+    },
+    {
+     "datum": "2026-12-09T13:29:12.054Z",
+     "von": "Elena Voss",
+     "text": "Das Urteil der KI und zu den Aufgaben der KI lautet: \n\nDie KI kommt zu dem Ergebnis, dass der Preisbrief von 2023 (siehe: 07.24.03.011_2023-12-04_Indexberechnung_Luftpfad_Anlagentechnik.pdf) den Satz von 95,93 EUR aus dem Januar 2023 allein über den Verbraucherpreisindex auf Basis 2020 fortschreibt. § 4 des Vertrags  (siehe: 04.03.01.018, S. 1, §4) verlangt dagegen eine Anpassung zu 60 Prozent nach Tariflöhnen und zu 40 Prozent nach Erzeugerpreisen, jeweils ab den Werten bei Vertragsbeginn. Den Index lässt er nur ersatzweise zu, und zwar auf Basis 2010. Die Zahlen dazu findet man in der Preisliste (siehe: Indexreihen_VPI_Basiszins.xlsx, Blatt VPI, 01-2023, 01-2024)\n\nUm dieses Ergebnis zu prüfen, habe ich die angegebenen Quellen einzeln heruntergeladen und mit den Aussagen der KI verglichen. Das waren der Wartungsvertrag, die Preisliste und der Preisbrief von 2023. Beim Vertrag, der nur als Scan vorliegt, habe ich den Wortlaut von § 4 direkt am Bild der Seite abgeglichen. Die zitierten Stellen fanden sich jeweils an der angegebenen Fundstelle und stimmten inhaltlich mit den Aussagen der KI überein. Zur Sicherheit habe ich auch die Rechnung nach § 4 selbst nachvollzogen. Dabei kam ich auf denselben Stundensatz wie die KI, nämlich 105,91 EUR netto.\n\nInsgesamt hat die KI das richtige Ergebnis geliefert, weil sie richtig erkannt hat, welche Vertragsregelung und welcher Rechenweg maßgeblich sind. Außerdem hat sie zu jeder Aussage die passende Quelle angegeben, sodass man ihre Aussagen und Rechnungen nachprüfen kann. Anfangs ist es ihr allerdings nicht ganz gelungen, den Inhalt der PDF-Dateien korrekt auf die Website zu übertragen. Deshalb mussten die Quellen für die Prüfung zusätzlich heruntergeladen werden. Das war kaum Mehraufwand, weil die KI bei jeder Aussage die zugehörige Quelle hinterlegt hatte.\n\nAlles in allem hat die KI die Bearbeitung der Aufgabe erleichtert und gleichzeitig mehrere Möglichkeiten geboten, ihre Ergebnisse zu überprüfen.",
+     "runde": 4,
+     "erledigt": true,
+     "antwort": "Urteil von Elena Voss unverändert unter „Was die Gruppe selbst entscheiden oder liefern muss“, Punkt 1, eingetragen; Hinweis ergänzt, dass die Indexwerte aus Indexreihen_VPI_Basiszins.xlsx stammen, nicht aus der Preisliste 04.03.01.032."
+    },
+    {
+     "datum": "2026-12-09T13:58:19.684Z",
+     "von": "Elena Voss",
+     "text": "Eintrag in eine Zeile der letzte Folie, der Präsentation: „Elena Voss, Teil 2 | Claude (Projektakte mit unseren Unterlagen) | Formel aus § 4 aufgestellt, Abweichungen des Briefs gesucht | § 4 am Scan 04.03.01.018 S. 1 gelesen, 89,00 EUR in 04.03.01.032 S. 1, Rechnung nachgerechnet“. Bitte anpassen.",
+     "runde": 5,
+     "erledigt": true,
+     "antwort": "v6: Folienzeile angepasst, „Wofür“ und „Wie geprüft“ nach deinem Urteil (drei Unterlagen geöffnet, jede Fundstelle verglichen, § 4 am Scan, Rechnung nachgerechnet); v5-Fassung zum Vergleich daneben, bitte bestätigen."
+    }
+   ],
+   "verlauf": [
+    {
+     "datum": "2026-12-02T11:54:41+01:00",
+     "von": "Claude",
+     "art": "neu",
+     "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
+    },
+    {
+     "datum": "2026-12-03T09:49:06+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen) – Teilergebnis, Infos benötigt"
+    },
+    {
+     "datum": "2026-12-04T09:19:17+01:00",
+     "von": "Claude",
+     "art": "infos",
+     "text": "Fehlende Unterlagen aus dem Datenraum geliefert (files/92_Datenraum)"
+    },
+    {
+     "datum": "2026-12-04T10:15:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: gelieferte Unterlagen eingearbeitet (Feedback)"
+    },
+    {
+     "datum": "2026-12-07T18:25:07.292Z",
+     "von": "Admin",
+     "art": "zuteilung",
+     "text": "Zugeteilt an Elena Voss"
+    },
+    {
+     "datum": "2026-12-08T17:30:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
+    },
+    {
+     "datum": "2026-12-08T19:10:49.710Z",
+     "von": "Elena Voss",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-12-09T00:45:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 4: Feedback eingearbeitet"
+    },
+    {
+     "datum": "2026-12-09T13:29:12.054Z",
+     "von": "Elena Voss",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-12-09T14:45:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 5: Feedback eingearbeitet"
+    },
+    {
+     "datum": "2026-12-09T13:36:41.402Z",
+     "von": "Elena Voss",
+     "art": "abgenommen",
+     "text": "Haken gesetzt: abgenommen"
+    },
+    {
+     "datum": "2026-12-09T13:56:28.497Z",
+     "von": "Admin",
+     "art": "zurueckgenommen",
+     "text": "Abnahme zurückgenommen"
+    },
+    {
+     "datum": "2026-12-09T13:58:19.684Z",
+     "von": "Elena Voss",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-12-09T15:05:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 6: Feedback eingearbeitet"
+    },
+    {
+     "datum": "2026-12-10T10:54:07.582Z",
+     "von": "Elena Voss",
+     "art": "abgenommen",
+     "text": "Haken gesetzt: abgenommen"
+    }
+   ],
+   "person": 4
+  },
+  "PL3": {
+   "status": "ki_erledigt",
+   "runde": 3,
+   "ergebnis": [
+    "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v3.md",
+    "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v3.csv"
+   ],
+   "hinweis": "Runde 3: 107,55 EUR jetzt ausdrücklich als vorläufiger Satz zum 01.01.2027 (Indexwert September 2026), mit Formel zur Neuberechnung, sobald der Januarwert 2027 vorliegt. Dein Urteil steht im Vorschlag für die Prüfstelle; bitte bestätigen und abhaken.",
+   "feedback": [
+    {
+     "datum": "2026-12-10T10:24:54.814Z",
+     "von": "Selim Ahrens",
+     "text": "Urteil: Der vorläufige Wert für den 01.01.2027 Beträgt 107,55€/Stunde, das entspricht dem Wert vom 01.09.2026, denn für die nachfolgenden Monate gibt es noch keinen Wert.\nDer Wert sollte nur vorläufig gemeldet werden. Es sollte daher eine Neuberechnung stattfinden sobald der neue Wert für den 01.01.2027 da ist.",
+     "runde": 2,
+     "erledigt": true,
+     "antwort": "Befund und Zahl als vorläufig gekennzeichnet, Abschnitt zur Neuberechnung mit Januarwert 2027 ergänzt, Urteil in die Prüfstelle übernommen (v3); Hinweis: 124,1 ist der Monatswert September 2026, kein Wert vom 01.09.2026."
+    }
+   ],
+   "verlauf": [
+    {
+     "datum": "2026-12-02T11:54:41+01:00",
+     "von": "Claude",
+     "art": "neu",
+     "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
+    },
+    {
+     "datum": "2026-12-03T09:49:06+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen)"
+    },
+    {
+     "datum": "2026-12-07T18:25:24.864Z",
+     "von": "Admin",
+     "art": "zuteilung",
+     "text": "Zugeteilt an Selim Ahrens"
+    },
+    {
+     "datum": "2026-12-08T17:30:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
+    },
+    {
+     "datum": "2026-12-10T10:24:54.815Z",
+     "von": "Selim Ahrens",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-12-10T11:19:48+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Feedback eingearbeitet (vorläufiger Satz, Neuberechnung, Urteil)"
+    }
+   ],
+   "person": 3
+  },
+  "PL4": {
+   "status": "fertig",
+   "runde": 4,
+   "ergebnis": [
+    "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v4.md",
+    "ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v4.csv"
+   ],
+   "hinweis": "Runde 4: Urteil von Kai Landmann eingetragen, § 3 Pauschalvergütung korrigiert; Zugang der Kündigung bis 02.01.2027 unverändert. Offen: Folie und Abgabe am 17.12.2026.",
+   "feedback": [
+    {
+     "datum": "2026-12-04T09:19:17+01:00",
+     "von": "Claude (Datenaktualisierung)",
+     "text": "Die fehlenden Unterlagen liegen jetzt auf der Webseite (aus dem Kursordner vom 03.12.2026): 04.03.02.007 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.007_2021-10-04_Nachtrag_Torwinkel.pdf; 04.03.02.021 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.021_2024-07-08_Nachtrag_Torwinkel.pdf (und .docx). Bitte das Ergebnis damit vervollständigen.",
+     "runde": 1,
+     "erledigt": true,
+     "art": "infos",
+     "antwort": "Nachträge 3 und 4 eingearbeitet: Laufzeit und Frist bestätigt, keine Ankündigungsfrist (v2)."
+    },
+    {
+     "datum": "2026-12-09T12:41:24.894Z",
+     "von": "Kai Landmann",
+     "text": "Bitte trage mein Urteil fest in das Ergebnisdokument unter „Was die Gruppe selbst entscheiden oder liefern muss“ (Punkt 1, Prüfstelle) ein:\n\nAntwort der KI: „Der Vertrag beginnt am 03.04.2018, läuft drei Jahre und verlängert sich um je ein Jahr, Kündigungsfrist drei Monate zum Ende der Laufzeit.“\n\nStelle in der Unterlage: 04.03.01.018, S. 2, § 11 Laufzeit und Kündigung\n\nUrteil: Stimmt (ich habe die Stelle im Original-Scan 04.03.01.018 auf S. 2 selbst geprüft; die Angaben stehen dort wortwörtlich).\n\nAußerdem bitte eine kleine Detailkorrektur unter „Wo gesucht wurde“ vornehmen: In 04.03.01.018 auf S. 1 lautet die Überschrift exakt „§ 3 Pauschalvergütung“ (statt „§ 3 Pauschale“), und in der zugehörigen Quellenklammer bitte „04.03.01.018, S. 1, § 3 und § 4“ angeben.",
+     "runde": 3,
+     "erledigt": true,
+     "antwort": "Urteil „Stimmt“ unter Punkt 1 eingetragen, Überschrift auf „§ 3 Pauschalvergütung“ korrigiert (am Bild von S. 1 bestätigt) und Quellenklammer auf „04.03.01.018, S. 1, § 3 und § 4“ geändert."
+    }
+   ],
+   "verlauf": [
+    {
+     "datum": "2026-12-02T11:54:41+01:00",
+     "von": "Claude",
+     "art": "neu",
+     "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
+    },
+    {
+     "datum": "2026-12-03T09:49:06+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen) – Teilergebnis, Infos benötigt"
+    },
+    {
+     "datum": "2026-12-04T09:19:17+01:00",
+     "von": "Claude",
+     "art": "infos",
+     "text": "Fehlende Unterlagen aus dem Datenraum geliefert (files/92_Datenraum)"
+    },
+    {
+     "datum": "2026-12-04T10:15:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: gelieferte Unterlagen eingearbeitet (Feedback)"
+    },
+    {
+     "datum": "2026-12-07T18:25:32.702Z",
+     "von": "Admin",
+     "art": "zuteilung",
+     "text": "Zugeteilt an Kai Landmann"
+    },
+    {
+     "datum": "2026-12-08T17:30:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
+    },
+    {
+     "datum": "2026-12-09T12:41:24.894Z",
+     "von": "Kai Landmann",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-12-09T14:45:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 4: Feedback eingearbeitet"
+    },
+    {
+     "datum": "2026-12-09T14:50:32.361Z",
+     "von": "Admin",
+     "art": "abgenommen",
+     "text": "Haken gesetzt: abgenommen"
+    }
+   ],
+   "person": 2
+  },
+  "PL5": {
+   "status": "fertig",
+   "runde": 4,
+   "ergebnis": [
+    "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v4.md",
+    "ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v4.csv"
+   ],
+   "hinweis": "Runde 4: Entscheidung C (von Henrike Baum) und Rundung 763,05 EUR eingetragen. Offen: Abstimmung von C in der Gruppe, falls noch nicht geschehen, und Prüfung der Prüfstelle durch Henrike Baum.",
+   "feedback": [
+    {
+     "datum": "2026-12-04T09:19:17+01:00",
+     "von": "Claude (Datenaktualisierung)",
+     "text": "Die fehlenden Unterlagen liegen jetzt auf der Webseite (aus dem Kursordner vom 03.12.2026): 04.03.01.032 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.01_2017_bis_2019/04.03.01.032_2018-03-06_Anlage_3_Preisliste_Luftpfad_Anlagentechnik.pdf (und .xlsx); 04.03.02.021 unter files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/04.03.02_2020_bis_2024/04.03.02.021_2024-07-08_Nachtrag_Torwinkel.pdf (und .docx). Bitte das Ergebnis damit vervollständigen.",
+     "runde": 1,
+     "erledigt": true,
+     "art": "infos",
+     "antwort": "Preisliste und Nachtrag 4 eingearbeitet: Samstag +25 % ergibt 763,05 EUR netto, Lieferpflichten aus Vertrag § 9 und Preisliste (v2)."
+    },
+    {
+     "datum": "2026-12-09T13:06:20.318Z",
+     "von": "Henrike Baum",
+     "text": "C festgelegt , Indexsatz nur als Vorschlag mit Hinweis auf § 4: 107,55 EUR (Teil 3) würde nicht als vertragliche Anpassung ausgegeben. Da der Vertrag keine Ankündigungsfrist nennt (Teil 4), steht dem zeitlich nichts entgegen; Kantbogen kann zustimmen oder mit Zugang bis 02.01.2027 zum 02.04.2027 kündigen (Teil 4).\nRundung auf 763,05€ festlegen",
+     "runde": 3,
+     "erledigt": true,
+     "antwort": "Entscheidung C mit deiner Begründung und die Rundung 763,05 EUR fest eingetragen; Lesart 763,08 EUR nur noch als verworfen vermerkt, Teile 2 und 4 auf die neuen Fassungen bezogen."
+    }
+   ],
+   "verlauf": [
+    {
+     "datum": "2026-12-02T11:54:41+01:00",
+     "von": "Claude",
+     "art": "neu",
+     "text": "Projekt aus der Prüfungsleistung vom 02.12.2026 angelegt"
+    },
+    {
+     "datum": "2026-12-03T09:49:06+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt (auf Wunsch der Gruppe, Ablage nach Zuordnung im Prüfungsblatt; Person auf der Webseite noch nicht eingetragen) – Teilergebnis, Infos benötigt"
+    },
+    {
+     "datum": "2026-12-04T09:19:17+01:00",
+     "von": "Claude",
+     "art": "infos",
+     "text": "Fehlende Unterlagen aus dem Datenraum geliefert (files/92_Datenraum)"
+    },
+    {
+     "datum": "2026-12-04T10:15:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: gelieferte Unterlagen eingearbeitet (Feedback)"
+    },
+    {
+     "datum": "2026-12-07T18:25:39.878Z",
+     "von": "Admin",
+     "art": "zuteilung",
+     "text": "Zugeteilt an Henrike Baum"
+    },
+    {
+     "datum": "2026-12-08T17:30:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Neufassung auf Wunsch (Chat 08.12.2026), jede Quellenangabe mit wörtlichem Zitat, Zahlen unverändert"
+    },
+    {
+     "datum": "2026-12-09T13:05:21.738Z",
+     "von": "Henrike Baum",
+     "art": "abgenommen",
+     "text": "Haken gesetzt: abgenommen"
+    },
+    {
+     "datum": "2026-12-09T13:05:26.659Z",
+     "von": "Henrike Baum",
+     "art": "zurueckgenommen",
+     "text": "Abnahme zurückgenommen"
+    },
+    {
+     "datum": "2026-12-09T13:06:20.318Z",
+     "von": "Henrike Baum",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-12-09T14:45:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 4: Feedback eingearbeitet"
+    },
+    {
+     "datum": "2026-12-09T15:07:04.815Z",
+     "von": "Henrike Baum",
+     "art": "abgenommen",
+     "text": "Haken gesetzt: abgenommen"
+    },
+    {
+     "datum": "2026-12-09T15:07:28.575Z",
+     "von": "Henrike Baum",
+     "art": "zurueckgenommen",
+     "text": "Abnahme zurückgenommen"
+    },
+    {
+     "datum": "2026-12-09T15:17:13.275Z",
+     "von": "Henrike Baum",
+     "art": "abgenommen",
+     "text": "Haken gesetzt: abgenommen"
+    }
+   ],
+   "person": 1
+  },
+  "START": {
+   "status": "fertig",
+   "runde": 2,
+   "ergebnis": [
+    "ablage/Person_2/START_Startfrage/KI_Ergebnis_START_v2.md",
+    "ablage/Person_2/START_Startfrage/KI_Ergebnis_START_v2.csv"
+   ],
+   "hinweis": "Runde 2: Zahlen erneut geprüft und unverändert (fällig 3.767,43 EUR, gesamt 5.055,27 EUR). Die Startfrage ist jetzt eine freiwillige Übung ohne Abgabe.",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "19.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    },
+    {
+     "datum": "2026-11-23T09:23:17.843Z",
+     "von": "Kai Landmann",
+     "art": "abgenommen",
+     "text": "Haken gesetzt: abgenommen"
+    }
+   ],
+   "person": 2
+  },
+  "A001": {
+   "status": "infos",
+   "runde": 2,
+   "ergebnis": [
+    "ablage/Person_3/A001_Projektmappe_fuer_die_eigene_Firma_anlegen/KI_Ergebnis_A001_v2.md"
+   ],
+   "hinweis": "Runde 2: an die neue Erwartung angepasst (Ordner mit START, Projektanweisung, Gedächtnis der Gruppe); Vorschlag für Projektanweisung und Gedächtnis neu. Offen: Rückmeldungen der vier Personen. Es fehlen Infos, siehe Liste.",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "19.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    },
+    {
+     "datum": "2026-11-23T13:06:15+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Status „Infos benötigt“: fehlende Infos aus der Gruppe bzw. vom Dozenten (neue Regel: egal von wem)"
+    }
+   ],
+   "person": 3,
+   "benoetigt": [
+    {
+     "was": "Funktion laut eigenem Personenbriefing, je Person mit Datum (für den Vermerk in START)",
+     "von": "Henrike Baum, Kai Landmann, Elena Voss, Kevin Schuster",
+     "wo": "Verbesserungsfeld dieses Projekts"
+    }
+   ]
+  },
+  "A002": {
+   "status": "ki_erledigt",
+   "runde": 3,
+   "ergebnis": [
+    "ablage/Person_2/A002_Unsere_Firma_auf_einer_Seite/KI_Ergebnis_A002_v3.md"
+   ],
+   "hinweis": "Runde 3: Bei jeder Abweichung steht jetzt, welcher Quelle der Agent glaubt und warum (Register vor Vertrag vor Briefing vor CAFM-Export); die Seite nennt abweichende Angaben (270 Wörter, 16 Sätze). Offen: Urteile prüfen, Bildschirmfotos, ob Kantbogen die Liste bekommt.",
+   "feedback": [
+    {
+     "datum": "2026-11-23T09:31:35.346Z",
+     "von": "Kai Landmann",
+     "text": "Wenn zwei quellen verschiedenes sagen. Entscheide selber welcher du mehr glaubst, dafür schreibe auch hin das es verschiedene angaben gibt.",
+     "runde": 2,
+     "erledigt": true,
+     "antwort": "Abweichungsliste um eine Spalte „Urteil“ (welcher Angabe der Agent glaubt und warum) ergänzt, auf der Seite die abweichenden Angaben bei Gründung und Absauganlage vermerkt und die Entscheidungsregel als Satz 16 aufgenommen."
+    }
+   ],
+   "verlauf": [
+    {
+     "datum": "19.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    },
+    {
+     "datum": "2026-11-23T09:31:35.346Z",
+     "von": "Kai Landmann",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-11-25T13:16:45+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Feedback eingearbeitet"
+    }
+   ],
+   "person": 2
+  },
+  "A003": {
+   "status": "infos",
+   "runde": 2,
+   "ergebnis": [
+    "ablage/Person_2/A003_Posteingang_sortieren/KI_Ergebnis_A003_v2.md",
+    "ablage/Person_2/A003_Posteingang_sortieren/KI_Ergebnis_A003_v2.csv"
+   ],
+   "hinweis": "Runde 2: geprüft, inhaltlich unverändert. Offen: Rückfragen an die Federführenden und Bildschirmfotos. Es fehlen Infos, siehe Liste.",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "19.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    },
+    {
+     "datum": "2026-11-23T13:06:15+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Status „Infos benötigt“: fehlende Infos aus der Gruppe bzw. vom Dozenten (neue Regel: egal von wem)"
+    }
+   ],
+   "person": 2,
+   "benoetigt": [
+    {
+     "was": "Ob Einstufung und Zuständigkeit stimmen: Nr. 1, 4, 5 und 12",
+     "von": "Selim Ahrens",
+     "wo": "Verbesserungsfeld dieses Projekts"
+    },
+    {
+     "was": "Ob Einstufung und Zuständigkeit stimmen: Nr. 6 und 16",
+     "von": "Elena Voss",
+     "wo": "Verbesserungsfeld dieses Projekts"
+    },
+    {
+     "was": "Ob Einstufung und Zuständigkeit stimmen: Nr. 17 und 18 (dazu 1, 2, 3, 11)",
+     "von": "Kevin Schuster",
+     "wo": "Verbesserungsfeld dieses Projekts"
+    }
+   ]
+  },
+  "A004": {
+   "status": "ki_erledigt",
+   "runde": 3,
+   "ergebnis": [
+    "ablage/Person_1/A004_Der_erste_Auftrag_in_fuenf_Teilen/KI_Ergebnis_A004_v3.md",
+    "ablage/Person_1/A004_Der_erste_Auftrag_in_fuenf_Teilen/KI_Ergebnis_A004_v2.csv"
+   ],
+   "hinweis": "Runde 3: Zwei Fragen aus A001/A002 abgeleitet (Bestellungsdatum Landmann mit Widerspruch im Briefing; Gründungstag nicht im Briefing), Kündigungsfrist VTR-1005 bleibt Hauptvorschlag. Offen: Frage wählen, beide Chats selbst führen, Vergleich und Bildschirmfoto.",
+   "feedback": [
+    {
+     "datum": "2026-11-23T13:05:58.673Z",
+     "von": "Henrike Baum",
+     "text": "Siehe angehängte Dateien.",
+     "runde": 2,
+     "erledigt": true,
+     "dateien": [
+      "ablage/Person_1/A004_Der_erste_Auftrag_in_fuenf_Teilen/Verbesserungen/2026-11-23_1405_A004_Der_erste_Auftrag_in_fuenf_Teilen.pdf"
+     ],
+     "art": "infos",
+     "antwort": "Die angehängte Datei ist das unveränderte Aufgabenblatt A004; die offene Frage aus A001/A002 hat der Agent stattdessen aus deren Ergebnissen abgeleitet (Abschnitt 1.0, Kandidaten A und B)."
+    },
+    {
+     "datum": "2026-11-23T13:07:10.042Z",
+     "von": "Henrike Baum",
+     "text": "Siehe angehängte Dateien.",
+     "runde": 2,
+     "erledigt": true,
+     "dateien": [
+      "ablage/Person_1/A004_Der_erste_Auftrag_in_fuenf_Teilen/Verbesserungen/2026-11-23_1407_A002_Unsere_Firma_auf_einer_Seite.pdf"
+     ],
+     "antwort": "Angehängtes Aufgabenblatt A002 (unverändert) genutzt: offene Stelle Gründungstag als Kandidat B in Abschnitt 1.0 aufgenommen."
+    },
+    {
+     "datum": "2026-11-23T13:08:13.534Z",
+     "von": "Henrike Baum",
+     "text": "Siehe angehängte Dateien.",
+     "runde": 2,
+     "erledigt": true,
+     "dateien": [
+      "ablage/Person_1/A004_Der_erste_Auftrag_in_fuenf_Teilen/Verbesserungen/2026-11-23_1408_A001_Projektmappe_fuer_die_eigene_Firma_anlegen.pdf"
+     ],
+     "antwort": "Angehängtes Aufgabenblatt A001 (unverändert) genutzt: offene Stelle Bestellungsdatum Kai Landmann als Kandidat A mit beiden Fassungen und Referenz in Abschnitt 1.0 aufgenommen."
+    }
+   ],
+   "verlauf": [
+    {
+     "datum": "19.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    },
+    {
+     "datum": "2026-11-23T13:06:15+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Status „Infos benötigt“: fehlende Infos aus der Gruppe bzw. vom Dozenten (neue Regel: egal von wem)"
+    },
+    {
+     "datum": "2026-11-23T13:05:58.673Z",
+     "von": "Henrike Baum",
+     "art": "infos",
+     "text": "Fehlende Infos eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-11-23T13:07:10.042Z",
+     "von": "Henrike Baum",
+     "art": "feedback",
+     "text": "Hinweis für die KI eingetragen"
+    },
+    {
+     "datum": "2026-11-23T13:08:13.534Z",
+     "von": "Henrike Baum",
+     "art": "feedback",
+     "text": "Hinweis für die KI eingetragen"
+    },
+    {
+     "datum": "2026-11-25T13:16:45+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Feedback und Anhänge eingearbeitet"
+    }
+   ],
+   "person": 1
+  },
+  "A005": {
+   "status": "infos",
+   "runde": 2,
+   "ergebnis": [
+    "ablage/Person_3/A005_Wer_ist_wer_im_Haus/KI_Ergebnis_A005_v2.md"
+   ],
+   "hinweis": "Runde 2: Mieter mit dem 3D-Modell abgeglichen (Flächen stimmen), Thermenfeld-Weg angepasst. Offen: Ansprechpersonen der Mieter, Abgleich mit Kevin. Es fehlen Infos, siehe Liste.",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "19.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    },
+    {
+     "datum": "2026-11-23T13:06:15+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Status „Infos benötigt“: fehlende Infos aus der Gruppe bzw. vom Dozenten (neue Regel: egal von wem)"
+    }
+   ],
+   "person": 3,
+   "benoetigt": [
+    {
+     "was": "Ob der Stand der Verzeichnisse zu dem passt, was die anderen aus ihren Unterlagen wissen, mit Datum",
+     "von": "Gruppe, vor allem Kevin Schuster (A007)",
+     "wo": "Verbesserungsfeld dieses Projekts"
+    }
+   ]
+  },
+  "A006": {
+   "status": "infos",
+   "runde": 2,
+   "ergebnis": [
+    "ablage/Person_5/A006_Rundgang_als_Sprachnotiz/KI_Ergebnis_A006_v2.md"
+   ],
+   "hinweis": "Runde 2: Lücken mit dem 3D-Modell gefüllt (Eingang 0131, Etagenzentrale-Kandidat 1029, RLT-Räume im 1. UG, Treppen EG↔UG bestätigt). Offen: Sprachnotiz, Ziele, Weg am Plan prüfen. Es fehlen Infos, siehe Liste.",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "19.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    },
+    {
+     "datum": "2026-11-23T13:06:15+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Status „Infos benötigt“: fehlende Infos aus der Gruppe bzw. vom Dozenten (neue Regel: egal von wem)"
+    }
+   ],
+   "person": 5,
+   "benoetigt": [
+    {
+     "was": "Welche Räume und Anlagen der Weg erreichen soll: Etagenzentrale EG",
+     "von": "Elena Voss",
+     "wo": "Verbesserungsfeld dieses Projekts"
+    },
+    {
+     "was": "Welche Räume und Anlagen der Weg erreichen soll: Abschaltbereiche",
+     "von": "Selim Ahrens",
+     "wo": "Verbesserungsfeld dieses Projekts"
+    }
+   ]
+  },
+  "A007": {
+   "status": "infos",
+   "runde": 2,
+   "ergebnis": [
+    "ablage/Person_5/A007_Was_ohne_Uebergabe_liegen_geblieben_ist/KI_Ergebnis_A007_v2.md",
+    "ablage/Person_5/A007_Was_ohne_Uebergabe_liegen_geblieben_ist/KI_Ergebnis_A007_v2.csv"
+   ],
+   "hinweis": "Runde 2: Klappenzahlen durch das 3D-Modell bestätigt; Übergaben an Torwinkel ruhen. Offen: Reihenfolge der ersten drei Punkte, Bestätigungen von Kai und Selim. Es fehlen Infos, siehe Liste.",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "19.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    },
+    {
+     "datum": "2026-11-23T13:06:15+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Status „Infos benötigt“: fehlende Infos aus der Gruppe bzw. vom Dozenten (neue Regel: egal von wem)"
+    }
+   ],
+   "person": 5,
+   "benoetigt": [
+    {
+     "was": "Bestätigung der Rechnungen 3322 bis 3329 gegen die Offene-Posten-Liste, vor allem 2026/3329 (16.12. oder 02.12.) und die fehlende 3328",
+     "von": "Kai Landmann",
+     "wo": "Verbesserungsfeld dieses Projekts"
+    },
+    {
+     "was": "Bestätigung der Vorgänge zu den warmen Räumen (Nr. 1, 11, 12, 13)",
+     "von": "Selim Ahrens",
+     "wo": "Verbesserungsfeld dieses Projekts"
+    }
+   ]
+  },
+  "A008": {
+   "status": "ki_erledigt",
+   "runde": 2,
+   "ergebnis": [
+    "ablage/Person_5/A008_Uebergabeliste_pruefen_und_Nachfolge_regel/KI_Ergebnis_A008_v2.md",
+    "ablage/Person_5/A008_Uebergabeliste_pruefen_und_Nachfolge_regel/KI_Ergebnis_A008_v2.csv"
+   ],
+   "hinweis": "Runde 2: 235 Klappen je Geschoss und Klasse durch das 3D-Modell bestätigt; fehlende Eingänge von Torwinkel kommen derzeit nicht. Offen: Entscheidungen mit Henrike, Prüflisten.",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "19.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-20T09:00:09+01:00",
+     "von": "KI-Agent",
+     "art": "infos",
+     "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    }
+   ],
+   "person": 5
+  },
+  "A014": {
+   "status": "ki_erledigt",
+   "runde": 2,
+   "ergebnis": [
+    "ablage/Person_4/A014_Hauschronik_1990_bis_2026_mit_Zusammenfueh/KI_Ergebnis_A014_v2.md",
+    "ablage/Person_4/A014_Hauschronik_1990_bis_2026_mit_Zusammenfueh/KI_Ergebnis_A014_v2.csv"
+   ],
+   "hinweis": "Runde 2: eigener Abschnitt 2008–2012 fertig (11 Ereignisse); Vorlage, Kurschat und Zusammenführung ruhen. Offen: Belegprüfung durch Elena.",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "19.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-20T09:00:09+01:00",
+     "von": "KI-Agent",
+     "art": "infos",
+     "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    }
+   ],
+   "person": 4
+  },
+  "A018": {
+   "status": "ki_erledigt",
+   "runde": 2,
+   "ergebnis": [
+    "ablage/Person_1/A018_Wartungsbericht_Lueftung_gegen_Auswertung/KI_Ergebnis_A018_v2.md",
+    "ablage/Person_1/A018_Wartungsbericht_Lueftung_gegen_Auswertung/KI_Ergebnis_A018_v2.csv"
+   ],
+   "hinweis": "Runde 2: Preisrechnung bestätigt (934,72 EUR netto/Jahr); Ablage in K62 und Antworten ruhen. Offen: Satzprüfung, Preisentscheidung.",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "19.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-20T09:00:09+01:00",
+     "von": "KI-Agent",
+     "art": "infos",
+     "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    }
+   ],
+   "person": 1
+  },
+  "A097": {
+   "status": "ki_erledigt",
+   "runde": 2,
+   "ergebnis": [
+    "ablage/Person_1/A097_Vortrag/KI_Ergebnis_A097_v2.md"
+   ],
+   "hinweis": "Runde 2: Der Vortrag mit acht Folien entfällt in dieser Form; die Datei bleibt als Vorrat. Was am 2.12. mitzubringen ist, steht im Kurschat.",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "19.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-20T09:00:09+01:00",
+     "von": "KI-Agent",
+     "art": "infos",
+     "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    }
+   ],
+   "person": 1
+  },
+  "A161": {
+   "status": "ki_erledigt",
+   "runde": 2,
+   "ergebnis": [
+    "ablage/Person_2/A161_Offene_Rechnungen_Preisanpassung_und_Laufz/KI_Ergebnis_A161_v2.md",
+    "ablage/Person_2/A161_Offene_Rechnungen_Preisanpassung_und_Laufz/KI_Ergebnis_A161_v2.csv"
+   ],
+   "hinweis": "Runde 2: Zahlen bestätigt; Schreiben in K61 ruht. Offen: Satz 2027 nach § 4, Basiszins, Entscheidungen.",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "19.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-20T09:00:09+01:00",
+     "von": "KI-Agent",
+     "art": "infos",
+     "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    }
+   ],
+   "person": 2
+  },
+  "A162": {
+   "status": "ki_erledigt",
+   "runde": 2,
+   "ergebnis": [
+    "ablage/Person_3/A162_Wartungstermine_2027_und_Abschaltungen_fes/KI_Ergebnis_A162_v2.md",
+    "ablage/Person_3/A162_Wartungstermine_2027_und_Abschaltungen_fes/KI_Ergebnis_A162_v2.csv"
+   ],
+   "hinweis": "Runde 2: Versorgung der Geschosse je Lüftungsanlage aus dem 3D-Modell ergänzt; K63 ruht. Offen: Termine festlegen, Abgleich der Anlagen mit dem Terminplan.",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "19.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-20T09:00:09+01:00",
+     "von": "KI-Agent",
+     "art": "infos",
+     "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    }
+   ],
+   "person": 3
+  },
+  "A163": {
+   "status": "ki_erledigt",
+   "runde": 2,
+   "ergebnis": [
+    "ablage/Person_4/A163_Trendaufzeichnung_Forum/KI_Ergebnis_A163_v2.md",
+    "ablage/Person_4/A163_Trendaufzeichnung_Forum/KI_Ergebnis_A163_v2.csv"
+   ],
+   "hinweis": "Runde 2: Forum im 3D-Modell ergänzt (11 Heizflächen, zwei Raumgeräte; Widerspruch bei der Anlagenzuordnung, Unterlagen gelten); K64 ruht. Offen: Heizflächen prüfen, Sofortmaßnahme freigeben.",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "20.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt (Teilergebnis, Infos benötigt)"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    }
+   ],
+   "person": 4
+  },
+  "A164": {
+   "status": "ki_erledigt",
+   "runde": 2,
+   "ergebnis": [
+    "ablage/Person_5/A164_Protokoll_09384_Rueckfrage_zur_Abnahme/KI_Ergebnis_A164_v2.md"
+   ],
+   "hinweis": "Runde 2: geprüft, unverändert; Abnahme-Rückfrage ruht. Offen: Entscheidung mit Henrike, Angebotsdatum.",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "19.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-20T09:00:09+01:00",
+     "von": "KI-Agent",
+     "art": "infos",
+     "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    }
+   ],
+   "person": 5
+  },
+  "A165": {
+   "status": "ki_erledigt",
+   "runde": 2,
+   "ergebnis": [
+    "ablage/Person_3/A165_Pruefauftrag_der_Verwaltung/KI_Ergebnis_A165_v2.md",
+    "ablage/Person_3/A165_Pruefauftrag_der_Verwaltung/KI_Ergebnis_A165_v2.csv"
+   ],
+   "hinweis": "Runde 2: Einsatzbilanz bestätigt (80 Einsätze, 210,25 h); Raumliste aus dem 3D-Modell als Hilfe zur Zuordnung. K05 ruht.",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "20.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt (Teilergebnis, Infos benötigt)"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    }
+   ],
+   "person": 3
+  },
+  "A166": {
+   "status": "ki_erledigt",
+   "runde": 3,
+   "ergebnis": [
+    "ablage/Person_2/A166_Regierechnung_Forum_Messung_und_Nachweise/KI_Ergebnis_A166_v3.md",
+    "ablage/Person_2/A166_Regierechnung_Forum_Messung_und_Nachweise/KI_Ergebnis_A166_v3.csv"
+   ],
+   "hinweis": "Runde 3: neu formuliert, mit wörtlichen Zitaten; Rechnung 2026-1182 passt zu keinem Forum-Einsatz, Vorschlag zurückziehen. Offen: Entscheidungen von Kai, Angebot Signalsteg kommt derzeit nicht.",
+   "feedback": [
+    {
+     "datum": "2026-12-08T16:28:05.534Z",
+     "von": "Kai Landmann",
+     "text": "Formoliere es anders",
+     "runde": 2,
+     "erledigt": true,
+     "antwort": "v3: ganze Datei neu formuliert (kürzer, Zusammenfassung oben, Gliederung nach Pflichtangaben), jede Angabe mit wörtlichem Zitat; Inhalt und Zahlen gleich. Bitte nennen, falls eine bestimmte Stelle gemeint war."
+    }
+   ],
+   "verlauf": [
+    {
+     "datum": "20.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt (Teilergebnis, Infos benötigt)"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    },
+    {
+     "datum": "2026-12-08T16:28:05.535Z",
+     "von": "Kai Landmann",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-12-09T00:45:00+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Feedback eingearbeitet"
+    }
+   ],
+   "person": 2
+  },
+  "UEB-AKTE": {
+   "status": "infos",
+   "runde": 3,
+   "ergebnis": [
+    "ablage/Person_1/UEB-AKTE_Freiwillige_Uebung/KI_Ergebnis_UEB-AKTE_v3.md",
+    "ablage/Person_1/UEB-AKTE_Freiwillige_Uebung/KI_Ergebnis_UEB-AKTE_v3.csv"
+   ],
+   "hinweis": "Runde 3 (Teilergebnis): Index ausgewertet: 9 Einträge „Abfluss langsam“, vermutete Kette 29.04.–06.05.2025 (Raumpuls), 10 Fehlablagen, 36 Dateinamen ohne Nummer. Es fehlen der Auftrag und die Dokumente selbst.",
+   "feedback": [
+    {
+     "datum": "2026-11-23T13:57:19.092Z",
+     "von": "Henrike Baum",
+     "text": "Siehe angehängte Dateien.",
+     "runde": 2,
+     "erledigt": true,
+     "dateien": [
+      "ablage/Person_1/UEB-AKTE_Freiwillige_Uebung/Verbesserungen/2026-11-23_1457_00_Auszug_Datenraumindex.csv"
+     ],
+     "art": "infos",
+     "antwort": "Datenraumindex vollständig ausgewertet (Abfluss-Einträge, Kette Frühjahr 2025, Fehlablagen und Dateinamen); Auftrag und Dokumente selbst fehlen weiterhin."
+    }
+   ],
+   "verlauf": [
+    {
+     "datum": "19.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-20T09:00:09+01:00",
+     "von": "KI-Agent",
+     "art": "infos",
+     "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    },
+    {
+     "datum": "2026-11-23T13:06:15+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Status „Infos benötigt“: fehlende Infos aus der Gruppe bzw. vom Dozenten (neue Regel: egal von wem)"
+    },
+    {
+     "datum": "2026-11-23T13:57:19.092Z",
+     "von": "Henrike Baum",
+     "art": "infos",
+     "text": "Fehlende Infos eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-11-25T13:16:45+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Infos eingearbeitet, Teilergebnis; Auftrag und Dokumente fehlen weiter"
+    }
+   ],
+   "person": 1,
+   "benoetigt": [
+    {
+     "was": "Auftrag der Übung „Akte Abfluss OG2 West“ (Auftragstext)",
+     "von": "Dozent (Kursteam), über Henrike Baum",
+     "wo": "00_Kurs/Uebung_akte_abfluss; als Anhang im Verbesserungsfeld"
+    },
+    {
+     "was": "Die Dokumente aus dem Auszug (PDFs aus der Spalte „Datei im Auszug“, mindestens die 22 Einträge zu Wasser/Abfluss), z. B. als ZIP",
+     "von": "Dozent (Kursteam), über Henrike Baum",
+     "wo": "00_Kurs/Uebung_akte_abfluss; als Anhang im Verbesserungsfeld"
+    }
+   ]
+  },
+  "UEB-ZAEHLER": {
+   "status": "ki_erledigt",
+   "runde": 3,
+   "ergebnis": [
+    "ablage/Person_3/UEB-ZAEHLER_Freiwillige_Uebung/KI_Ergebnis_UEB-ZAEHLER_v3.md",
+    "ablage/Person_3/UEB-ZAEHLER_Freiwillige_Uebung/KI_Ergebnis_UEB-ZAEHLER_v3.csv"
+   ],
+   "hinweis": "Runde 3: Übung gelöst: Tippfehler (eine Null zu viel) am 24.06.2026, richtiger Verbrauch 3.577 kWh; Haus 2026 rund 1,385 Mio kWh (nur Hauptzähler). Offen: Schritt 1 und Bilanz selbst machen; Achtung, das öffentliche Repository macht Daten und Lösung für andere Gruppen sichtbar.",
+   "feedback": [
+    {
+     "datum": "2026-11-23T12:13:41.560Z",
+     "von": "Selim Ahrens",
+     "text": "Hier sind die Angeforderten Dateien",
+     "runde": 2,
+     "erledigt": true,
+     "dateien": [
+      "ablage/Person_3/UEB-ZAEHLER_Freiwillige_Uebung/Verbesserungen/2026-11-23_1313_Uebung_zaehlerfehler.zip"
+     ],
+     "art": "infos",
+     "antwort": "ZIP vollständig ausgewertet: Fehlerzeile gefunden (24.06.2026, Zähler 21950889, 9.346.940 statt etwa 934.694 kWh), Gegenproben, Antworten auf beide Fragen und Entwurf des Prüfprotokolls in v3."
+    }
+   ],
+   "verlauf": [
+    {
+     "datum": "20.11.2026",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-11-20T09:00:09+01:00",
+     "von": "KI-Agent",
+     "art": "infos",
+     "text": "Nachprüfung aller Projekte: Status „Infos benötigt“, Teilergebnis Runde 1 bleibt gültig"
+    },
+    {
+     "datum": "2026-11-23T10:16:02+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 2: auf Wunsch unabhängig vom Status geprüft und an die Lage vom 23.11. angepasst"
+    },
+    {
+     "datum": "2026-11-23T13:06:15+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Status „Infos benötigt“: fehlende Infos aus der Gruppe bzw. vom Dozenten (neue Regel: egal von wem)"
+    },
+    {
+     "datum": "2026-11-23T12:13:41.560Z",
+     "von": "Selim Ahrens",
+     "art": "infos",
+     "text": "Fehlende Infos eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-11-25T13:16:45+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Infos eingearbeitet"
+    }
+   ],
+   "person": 3
   }
+ }
 }
