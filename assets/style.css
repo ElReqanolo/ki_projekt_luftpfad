@@ -601,3 +601,15 @@ pre.text mark { background: #ffe27a; color: #0d2b48; box-shadow: 0 0 0 2px #ffe2
   body.fo-vollbild .fo-slide:last-child { break-after: auto; }
   .fo-zuviel { outline: none; }
 }
+
+/* Eigenes Projekt anlegen oder bearbeiten */
+.pf-form { margin-top: 0; }
+.pf-form input:not([type=checkbox]), .pf-form select { font: inherit; padding: .45em .55em; border: 1.5px solid var(--rule); border-radius: 4px; background: var(--panel); color: var(--ink); }
+.pf-form textarea { background: var(--panel); color: var(--ink); }
+.pf-row { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: end; }
+.pf-row label { display: flex; flex-direction: column; gap: .25rem; font-weight: 700; }
+.pf-lead { padding-bottom: .3rem; }
+.pf-bet { border: 1.5px solid var(--rule); border-radius: 4px; padding: .5rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.pf-bet legend { font-weight: 700; padding: 0 .3rem; }
+.pf-bet label { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; }
+.page-head .row-between h1 { margin-bottom: 0; }
