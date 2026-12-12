@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "projekt": "PL-FOLIEN",
+ "teil": 2,
+ "quelle": "PL2",
+ "ergebnis": {
+  "titel": "Teil 2: Verfahren nach § 4",
+  "untertitel": "Welchen Satz ergibt § 4 bei +25 % Tariflöhnen und +10 % Erzeugerpreisen?",
+  "wert": "105,91 €",
+  "wertText": "Satz Ingenieur je Stunde netto nach § 4, gerechnet vom Satz bei Vertragsbeginn",
+  "wertQuelle": "04.03.01.018, S. 1, § 4 · 04.03.01.032, S. 1",
+  "kacheln": [
+   {
+    "wert": "60 / 40",
+    "text": "Gewichte Tariflöhne zu Erzeugerpreisen laut § 4"
+   },
+   {
+    "wert": "1,19",
+    "text": "gewichteter Faktor aus 1,25 und 1,10"
+   }
+  ],
+  "rechenweg": [
+   {
+    "schritt": "Satz bei Vertragsbeginn",
+    "rechnung": "89,00 € je Stunde",
+    "quelle": "04.03.01.032, S. 1; 04.03.01.018, S. 2",
+    "fett": false
+   },
+   {
+    "schritt": "Tariflöhne seit Vertragsbeginn",
+    "rechnung": "+25 % → Faktor 1,25",
+    "quelle": "Prüfungsblatt, S. 1, Teil 2",
+    "fett": false
+   },
+   {
+    "schritt": "Erzeugerpreise seit Vertragsbeginn",
+    "rechnung": "+10 % → Faktor 1,10",
+    "quelle": "Prüfungsblatt, S. 1, Teil 2",
+    "fett": false
+   },
+   {
+    "schritt": "Gewichteter Faktor",
+    "rechnung": "0,60 × 1,25 + 0,40 × 1,10 = 1,19",
+    "quelle": "04.03.01.018, S. 1, § 4",
+    "fett": false
+   },
+   {
+    "schritt": "Satz nach § 4",
+    "rechnung": "89,00 × 1,19 = 105,91 €",
+    "quelle": "Rechnung",
+    "fett": true
+   }
+  ],
+  "befund": "Der Preisbrief von 2023 schreibt 95,93 € allein mit dem Verbraucherpreisindex (Basis 2020) ab Januar 2023 fort; § 4 verlangt 60 % Tariflöhne und 40 % Erzeugerpreise ab Vertragsbeginn und lässt den Index nur ersatzweise mit Basis 2010 zu.",
+  "befundQuelle": "07.24.03.011, S. 1 · 04.03.01.018, S. 1, § 4",
+  "notiz": "Einheiten: Die Entwicklungen gehen als Verhältnis ohne Einheit ein (1,25 und 1,10), nicht als Prozentpunkte; die Gewichte 0,60 und 0,40 ergeben zusammen 1. Ausgangspunkt ist der Satz bei Vertragsbeginn, nicht der Satz des letzten Briefs."
+ },
+ "pruefung": {
+  "titel": "Teil 2: Antwort der KI geprüft",
+  "untertitel": "Eine Stelle, an der wir die Antwort der KI mit der Unterlage verglichen haben",
+  "kiAntwort": "„Maßgeblich sind zu 60 Prozent die Tariflöhne und zu 40 Prozent die Erzeugerpreise, jeweils ab den Werten bei Vertragsbeginn: 89,00 × 1,19 = 105,91 EUR.“",
+  "stelle": "04.03.01.018 (Vertrag, Scan), S. 1, § 4, am Bild der Seite abgeglichen",
+  "urteil": "stimmt",
+  "urteilText": "Wortlaut von § 4 am Scan verglichen, alle zitierten Stellen an der Fundstelle gefunden; Rechnung selbst nachgerechnet: ebenfalls 105,91 € netto.",
+  "zusatz": [
+   {
+    "titel": "Wo der Brief abweicht",
+    "text": "Index statt Tariflöhne und Erzeugerpreise · Ausgang 2023 (95,93 €) statt Vertragsbeginn (89,00 €) · Basis 2020 statt 2010 · keine Gewichtung 60/40 (07.24.03.011, S. 1; Indexreihen_VPI_Basiszins.xlsx, Blatt VPI)."
+   }
+  ],
+  "bild": null,
+  "notiz": "§ 4 im Scan zeigen (S. 1) und die vier Abweichungen des Briefs nennen."
+ },
+ "kiZeile": {
+  "werkzeug": "Claude, Projektakte mit unseren Unterlagen",
+  "wofuer": "Formel aus § 4 aufgestellt und Satz berechnet (105,91 €), Abweichungen des Preisbriefs 2023 gesucht, Quellen angeben lassen",
+  "wieGeprueft": "Vertrag 04.03.01.018, Preisliste 04.03.01.032 und Preisbrief 07.24.03.011 selbst geöffnet, jede Stelle verglichen; § 4 am Bild des Scans (S. 1) abgeglichen; Rechnung selbst nachgerechnet"
+ },
+ "fertig": false,
+ "offen": [
+  "Urteil aus deiner Prüfung vom 09.12.2026 übernommen und gekürzt: bitte prüfen, ob es so auf die Folie soll."
+ ],
+ "verbesserungen": [],
+ "protokoll": [
+  {
+   "datum": "2026-12-12T14:30:00+01:00",
+   "von": "Claude",
+   "was": "Folien für Teil 2 aus dem abgenommenen KI-Ergebnis angelegt (ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v6.md)",
+   "felder": []
+  }
+ ]
+}

@@ -503,6 +503,28 @@
    ],
    "person": 1
   },
+  "PL-FOLIEN": {
+   "person": null,
+   "status": "ki_erledigt",
+   "runde": 1,
+   "ergebnis": [
+    "ablage/Person_5/PL-FOLIEN_Praesentation/Folien_Teil_1.json",
+    "ablage/Person_4/PL-FOLIEN_Praesentation/Folien_Teil_2.json",
+    "ablage/Person_3/PL-FOLIEN_Praesentation/Folien_Teil_3.json",
+    "ablage/Person_2/PL-FOLIEN_Praesentation/Folien_Teil_4.json",
+    "ablage/Person_1/PL-FOLIEN_Praesentation/Folien_Teil_5.json"
+   ],
+   "hinweis": "Runde 1: 12 Folien aus den abgenommenen Ergebnissen PL1 bis PL5 angelegt (Titel, je Teil Ergebnis und Prüfung der KI, Tabelle zum KI-Einsatz). Offen: Urteil auf der Prüffolie bei Teil 1 und Teil 5, Bild zum Ort im Haus bei Teil 5, Zeilen der letzten Folie von allen bestätigen.",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "2026-12-12T14:30:00+01:00",
+     "von": "Claude",
+     "art": "neu",
+     "text": "Projekt angelegt: gemeinsame Präsentation aus PL1 bis PL5 im Design der Antrittsvorstellung"
+    }
+   ]
+  },
   "START": {
    "status": "fertig",
    "runde": 2,

@@ -1,0 +1,410 @@
+/* Gemeinsame Präsentation zur Prüfungsleistung (Projekt PL-FOLIEN).
+ * Ein Folienmodell für beides: die Vorschau auf der Webseite (HTML) und die PowerPoint-Datei (.pptx).
+ * Design nach der Antrittsvorstellung der Gruppe (Farben, Schrift Calibri, Folienmaster und Layouts
+ * liegen unverändert unter assets/praesentation/vorlage/).
+ * Ohne Abhängigkeiten; läuft im Browser (window.Folien) und unter Node (module.exports, für tools/folien.js).
+ */
+(function (root) {
+  'use strict';
+  const W = 13.333, H = 7.5, EMU = 914400;
+  const C = {
+    dunkel: '0E4A5C', text: '1B2A30', grau: '5B6B72', hell: 'E8F4F8', linie: 'C9DFE6', blau: '3FA7C9',
+    hellblau: '7FC8DE', blassblau: 'A9D9E8', gruen: '2E7D6B', rot: 'B5462F', fast: 'F4F9FB', weiss: 'FFFFFF'
+  };
+  const URTEILE = {
+    stimmt: { label: 'Stimmt', farbe: C.gruen },
+    widerspricht: { label: 'Widerspricht der Unterlage', farbe: C.rot },
+    nicht_belegt: { label: 'Nicht belegt', farbe: C.grau }
+  };
+  const TEILE = {
+    1: 'Ausgangssatz Ingenieur', 2: 'Verfahren nach § 4', 3: 'Näherung mit dem Index',
+    4: 'Laufzeit und Kündigung', 5: 'Empfehlung'
+  };
+  const RAHMEN = {
+    titel: 'Stundensatz Ingenieur zum 1. Januar 2027',
+    untertitel: 'Prüfungsleistung · Wartungsvertrag VTR-1005 mit Kantbogen',
+    datum: '18.12.2026',
+    firma: 'LUFTPFAD ANLAGENTECHNIK',
+    dateiname: 'PL_02_Luftpfad'
+  };
+  // Höchstlängen (Zeichen). Richtwerte für die Eingabe; maßgeblich ist, ob der Text in der Vorschau in sein Feld passt.
+  const LIMIT = {
+    titel: 38, untertitel: 100, wert: 11, wertText: 100, wertQuelle: 80, kWert: 10, kText: 60,
+    schritt: 40, rechnung: 46, quelle: 52, zeilen: 7, kacheln: 2, befund: 300, befundQuelle: 110,
+    kiAntwort: 260, stelle: 120, urteilText: 230, zusatz: 3, zTitel: 30, zText: 230,
+    werkzeug: 70, wofuer: 150, wieGeprueft: 230, notiz: 1500
+  };
+
+  // ------------------------------------------------------------------ Bausteine
+  const R = (t, o) => Object.assign({ t: String(t == null ? '' : t) }, o || {});
+  const P = (runs, o) => Object.assign({ runs: Array.isArray(runs) ? runs : [runs] }, o || {});
+  const lines = s => String(s == null ? '' : s).split(/\r?\n/);
+  const shape = (geom, x, y, w, h, o) => Object.assign({ k: 'shape', geom, x, y, w, h }, o || {});
+  const text = (x, y, w, h, paras, o) => Object.assign({ k: 'text', x, y, w, h, paras, anchor: 't', ins: [0, 0, 0, 0] }, o || {});
+  const img = (x, y, w, h, src, alt) => ({ k: 'img', x, y, w, h, src, alt: alt || '' });
+  const card = (x, y, w, h, o) => shape('roundRect', x, y, w, h, Object.assign({ adj: 2807, fill: C.weiss, line: C.linie, shadow: true }, o || {}));
+  const leer = s => !String(s == null ? '' : s).trim();
+
+  // Bild in einen Rahmen einpassen (Seitenverhältnis bleibt)
+  function fit(x, y, w, h, iw, ih) {
+    if (!iw || !ih) return { x, y, w, h };
+    const s = Math.min(w / iw, h / ih), nw = iw * s, nh = ih * s;
+    return { x: x + (w - nw) / 2, y: y + (h - nh) / 2, w: nw, h: nh };
+  }
+
+  // Kopf einer Inhaltsfolie: Titel, Untertitel, Namensschild der Person (Pflicht laut Prüfungsblatt)
+  function kopf(titel, untertitel, wer) {
+    const els = [
+      text(0.6, 0.4, 9.0, 0.75, [P(R(titel, { sz: 32, b: true, c: C.dunkel }))], { ph: 'title', anchor: 'ctr', name: 'Titel' }),
+      text(0.6, 1.12, 12.13, 0.42, [P(R(untertitel, { sz: 15, c: C.grau }))], { ph: 'body', name: 'Untertitel' })
+    ];
+    if (wer) {
+      els.push(shape('roundRect', 9.7, 0.56, 2.35, 0.42, { adj: 50000, fill: C.hell, name: 'Namensschild' }));
+      els.push(text(9.7, 0.56, 2.35, 0.42, [P([R(wer.name, { sz: 12, b: true, c: C.dunkel }), R('  Teil ' + wer.teil, { sz: 12, c: C.grau })], { algn: 'ctr' })], { anchor: 'ctr', name: 'Name' }));
+    }
+    return els;
+  }
+  // Was das Folienlayout in PowerPoint selbst zeichnet; in der HTML-Vorschau nachgebaut
+  function rahmenHtml(nr) {
+    return [
+      img(12.2, 0.5, 0.55, 0.55, 'logo-dunkel', 'Luftpfad'),
+      text(0.6, 7.02, 8.0, 0.3, [P(R('Luftpfad Anlagentechnik GmbH  ·  Prüfungsleistung Stundensatz Ingenieur  ·  ' + RAHMEN.datum, { sz: 10, c: C.grau }))], { anchor: 'ctr' }),
+    ].map(e => Object.assign(e, { nurHtml: true })).concat([
+      text(12.3, 7.02, 0.45, 0.3, [P(R(String(nr), { sz: 10, c: C.grau }), { algn: 'r' })], { anchor: 'ctr', ph: 'sldNum', name: 'Foliennummer' })
+    ]);
+  }
+
+  // ------------------------------------------------------------------ Folien
+  function titelFolie(d) {
+    const els = [
+      img(0.75, 0.7, 0.66, 0.66, 'logo-hell', 'Luftpfad Bildmarke'),
+      text(1.55, 0.7, 6, 0.66, [P(R(RAHMEN.firma, { sz: 13, b: true, c: C.weiss, spc: 500 }))], { anchor: 'ctr', name: 'Firma' }),
+      img(6.0, 0.95, 7.33, 4.71, 'wellen', 'Luftstrom-Motiv'),
+      text(0.73, 1.6, 8.2, 1.7, [P(R(RAHMEN.titel, { sz: 38, b: true, c: C.weiss }))], { ph: 'title', anchor: 'b', name: 'Titel' }),
+      text(0.73, 3.4, 8.6, 0.5, [P(R(RAHMEN.untertitel, { sz: 20, c: C.hellblau }))], { ph: 'body', name: 'Untertitel' }),
+      text(0.73, 4.3, 7.5, 2.0, d.wer.map(w => P([R(w.name, { sz: 14, b: true, c: C.weiss }), R('  Teil ' + w.teil + ' · ' + TEILE[w.teil], { sz: 14, c: C.blassblau })], { after: 5 })), { name: 'Namen' }),
+      text(0.73, 6.55, 4, 0.35, [P(R(RAHMEN.datum + ' · Vortrag', { sz: 12, c: C.hellblau }))], { anchor: 'ctr', name: 'Datum' })
+    ];
+    return { layout: 'titel', els, titel: RAHMEN.titel };
+  }
+
+  function ergebnisFolie(t, wer) {
+    const e = t.ergebnis || {};
+    const els = kopf(e.titel, e.untertitel, wer);
+    // Ergebniskarte
+    els.push(shape('roundRect', 0.6, 1.75, 3.95, 2.45, { adj: 3500, fill: C.dunkel, shadow: true, name: 'Ergebnis' }));
+    els.push(text(0.85, 1.9, 3.45, 2.2, [
+      P(R('ERGEBNIS', { sz: 10, b: true, c: C.hellblau, spc: 200 }), { after: 2 }),
+      P(R(e.wert, { sz: 40, b: true, c: C.weiss }), { after: 2 }),
+      ...lines(e.wertText).map(l => P(R(l, { sz: 13, c: C.weiss }), { after: 6 })),
+      P(R(e.wertQuelle, { sz: 10, b: true, c: C.hellblau }))
+    ], { name: 'Ergebnistext' }));
+    // Kacheln
+    (e.kacheln || []).slice(0, LIMIT.kacheln).forEach((k, i) => {
+      const x = 0.6 + i * 2.025;
+      els.push(shape('roundRect', x, 4.35, 1.925, 1.2, { adj: 4000, fill: C.hell, name: 'Kachel ' + (i + 1) }));
+      els.push(text(x + 0.17, 4.45, 1.6, 1.05, [P(R(k.wert, { sz: 22, b: true, c: C.dunkel }), { after: 3 }), ...lines(k.text).map(l => P(R(l, { sz: 10.5, c: C.grau })))], { name: 'Kacheltext ' + (i + 1) }));
+    });
+    // Rechenweg
+    els.push(text(4.85, 1.72, 7.88, 0.3, [P(R('RECHENWEG', { sz: 10, b: true, c: C.blau, spc: 200 }))], { anchor: 'ctr', name: 'Rechenweg Kopf' }));
+    const head = ['Schritt', 'Rechnung', 'Quelle'].map(h => ({ paras: [P(R(h, { sz: 11, b: true, c: C.weiss }))], fill: C.dunkel }));
+    const rows = [{ h: 0.34, cells: head }].concat((e.rechenweg || []).slice(0, LIMIT.zeilen).map((r, i) => {
+      const f = !!r.fett, fill = f ? C.hell : i % 2 ? C.fast : C.weiss;
+      return {
+        h: 0.36, cells: [
+          { paras: [P(R(r.schritt, { sz: 11.5, b: f, c: C.text }))], fill },
+          { paras: [P(R(r.rechnung, { sz: 11.5, b: true, c: f ? C.dunkel : C.text }))], fill },
+          { paras: [P(R(r.quelle, { sz: 10, c: C.grau }))], fill }
+        ]
+      };
+    }));
+    els.push({ k: 'table', x: 4.85, y: 2.05, w: 7.88, h: 3.5, cols: [2.3, 3.15, 2.43], rows, name: 'Rechenweg' });
+    // Befund
+    els.push(shape('roundRect', 0.6, 5.72, 12.13, 1.18, { adj: 6000, fill: C.hell, name: 'Befund' }));
+    els.push(text(0.85, 5.8, 11.65, 1.04, [
+      P([R('Befund  ', { sz: 14, b: true, c: C.dunkel }), R(e.befund, { sz: 13, c: C.text })], { after: 3 }),
+      P(R(e.befundQuelle, { sz: 10, b: true, c: C.blau }))
+    ], { anchor: 'ctr', name: 'Befundtext' }));
+    return { layout: 'inhalt', els, titel: e.titel };
+  }
+
+  function pruefungFolie(t, wer, name) {
+    const p = t.pruefung || {};
+    const els = kopf(p.titel, p.untertitel, wer);
+    const u = URTEILE[p.urteil];
+    // Antwort der KI
+    els.push(card(0.6, 1.72, 5.9, 2.8, { name: 'Antwort der KI' }));
+    els.push(shape('ellipse', 0.85, 1.92, 0.55, 0.55, { fill: C.hell, name: 'Kreis KI' }));
+    els.push(img(0.97, 2.04, 0.31, 0.31, 'ki', 'Antwort der KI'));
+    els.push(text(1.55, 1.92, 4.7, 0.55, [P(R('Antwort der KI', { sz: 18, b: true, c: C.dunkel }))], { anchor: 'ctr' }));
+    els.push(text(0.85, 2.65, 5.4, 1.75, lines(p.kiAntwort).map(l => P(R(l, { sz: 14, i: true, c: C.text }), { after: 6 })), { name: 'Antwort' }));
+    // Prüfung an der Unterlage
+    els.push(card(6.83, 1.72, 5.9, 2.8, { name: 'Geprüft' }));
+    els.push(shape('ellipse', 7.08, 1.92, 0.55, 0.55, { fill: u ? u.farbe : C.grau, name: 'Kreis Urteil' }));
+    els.push(img(7.2, 2.04, 0.31, 0.31, 'geprueft', 'Geprüft'));
+    els.push(text(7.78, 1.92, 4.7, 0.55, [P(R('Geprüft an der Unterlage', { sz: 18, b: true, c: C.dunkel }))], { anchor: 'ctr' }));
+    els.push(text(7.08, 2.65, 5.4, 1.75, [
+      P([R('Stelle  ', { sz: 12, b: true, c: C.dunkel }), R(p.stelle, { sz: 12, b: true, c: C.blau })], { after: 6 }),
+      P([R('Urteil  ', { sz: 15, b: true, c: C.dunkel }), u ? R(u.label, { sz: 15, b: true, c: u.farbe }) : R('fehlt noch, trägt ' + name + ' ein', { sz: 13, i: true, c: C.rot })], { after: 6 }),
+      ...lines(p.urteilText).filter(l => l.trim()).map(l => P(R(l, { sz: 12.5, c: C.text }), { after: 4 }))
+    ], { name: 'Urteil' }));
+    // Zusatz (z. B. wo gesucht, Entscheidung, Ort im Haus) und optional ein Bild
+    const z = (p.zusatz || []).filter(x => !leer(x.titel) || !leer(x.text)).slice(0, LIMIT.zusatz);
+    const bild = p.bild && p.bild.pfad;
+    if (z.length || bild) {
+      els.push(shape('roundRect', 0.6, 4.75, 12.13, 2.1, { adj: 5500, fill: C.hell, name: 'Zusatz' }));
+      const tw = bild ? 7.9 : 11.65;
+      if (z.length) els.push(text(0.85, 4.9, tw, 1.8, z.map(x => P([R(x.titel ? x.titel + '  ' : '', { sz: 13.5, b: true, c: C.dunkel }), R(x.text, { sz: 13, c: C.text })], { after: 8 })), { anchor: 'ctr', name: 'Zusatztext' }));
+      if (bild) { const f = fit(8.95, 4.88, 3.6, 1.84, p.bild.w, p.bild.h); els.push(img(f.x, f.y, f.w, f.h, 'bild:' + p.bild.pfad, p.bild.alt || 'Bild')); }
+    }
+    return { layout: 'inhalt', els, titel: p.titel };
+  }
+
+  function kiFolie(d) {
+    const els = kopf('Wie wir KI eingesetzt haben', 'Werkzeug, Zweck und Art der Prüfung je Person, nach der Vorlage im Prüfungsblatt', null);
+    const head = ['Wer', 'Werkzeug', 'Wofür', 'Wie geprüft'].map(h => ({ paras: [P(R(h, { sz: 12, b: true, c: C.weiss }))], fill: C.dunkel }));
+    const rows = [{ h: 0.4, cells: head }].concat(d.teile.map((t, i) => {
+      const z = t.kiZeile || {}, fill = i % 2 ? C.fast : C.weiss, w = d.wer[i];
+      const cell = s => ({ paras: [P(R(s, { sz: 10.5, c: C.text }))], fill });
+      return { h: 0.7, cells: [{ paras: [P(R(w.name, { sz: 11, b: true, c: C.dunkel })), P(R('Teil ' + w.teil, { sz: 10.5, c: C.grau }))], fill }, cell(z.werkzeug), cell(z.wofuer), cell(z.wieGeprueft)] };
+    }));
+    els.push({ k: 'table', x: 0.6, y: 1.72, w: 12.13, h: 5.15, cols: [1.95, 2.45, 3.6, 4.13], rows, name: 'KI-Einsatz' });
+    return { layout: 'inhalt', els, titel: 'Wie wir KI eingesetzt haben' };
+  }
+
+  // Aus den fünf Teil-Dateien die 12 Folien bauen: Titel, je Teil Ergebnis und Prüfung, KI-Tabelle
+  // d = { teile: [t1..t5], namen: {teil: 'Name'} }
+  function deck(d) {
+    const teile = [1, 2, 3, 4, 5].map(n => d.teile.find(t => t && +t.teil === n) || leererTeil(n));
+    const wer = teile.map(t => ({ teil: t.teil, name: (d.namen && d.namen[t.teil]) || 'Person ' + t.teil }));
+    const slides = [Object.assign(titelFolie({ wer }), { typ: 'titel', notiz: d.titelNotiz || '' })];
+    teile.forEach((t, i) => {
+      slides.push(Object.assign(ergebnisFolie(t, wer[i]), { typ: 'ergebnis', teil: t.teil, notiz: (t.ergebnis || {}).notiz || '' }));
+      slides.push(Object.assign(pruefungFolie(t, wer[i], wer[i].name), { typ: 'pruefung', teil: t.teil, notiz: (t.pruefung || {}).notiz || '' }));
+    });
+    slides.push(Object.assign(kiFolie({ teile, wer }), { typ: 'ki', notiz: '' }));
+    slides.forEach((s, i) => { s.nr = i + 1; if (s.layout === 'inhalt') s.els = s.els.concat(rahmenHtml(s.nr)); });
+    return slides;
+  }
+
+  function leererTeil(n) {
+    return {
+      version: 1, projekt: 'PL-FOLIEN', teil: n, quelle: 'PL' + n,
+      ergebnis: { titel: 'Teil ' + n + ': ' + TEILE[n], untertitel: '', wert: '', wertText: '', wertQuelle: '', kacheln: [], rechenweg: [], befund: '', befundQuelle: '', notiz: '' },
+      pruefung: { titel: 'Teil ' + n + ': Antwort der KI geprüft', untertitel: 'Eine Stelle, an der wir die KI mit der Unterlage verglichen haben', kiAntwort: '', stelle: '', urteil: '', urteilText: '', zusatz: [], bild: null, notiz: '' },
+      kiZeile: { werkzeug: '', wofuer: '', wieGeprueft: '' },
+      fertig: false, offen: [], verbesserungen: [], protokoll: []
+    };
+  }
+
+  // Prüft Pflichtangaben laut Prüfungsblatt (S. 3 und 4) und die Richtwerte für die Länge
+  function pruefen(t) {
+    const out = [], e = t.ergebnis || {}, p = t.pruefung || {}, z = t.kiZeile || {};
+    const need = (v, msg) => { if (leer(v)) out.push(msg); };
+    need(e.wert, 'Ergebnisfolie: die Zahl fehlt');
+    need(e.befund, 'Ergebnisfolie: der Befund in einem Satz fehlt');
+    if (!(e.rechenweg || []).length) out.push('Ergebnisfolie: der Rechenweg fehlt');
+    (e.rechenweg || []).forEach((r, i) => { if (leer(r.quelle)) out.push(`Rechenweg Zeile ${i + 1}: Quelle fehlt (Dokumentnummer und Seite, oder „Rechnung“)`); });
+    need(e.wertQuelle, 'Ergebnisfolie: Quelle zur Zahl fehlt');
+    need(e.befundQuelle, 'Ergebnisfolie: Quelle zum Befund fehlt');
+    need(p.kiAntwort, 'Prüffolie: die Antwort der KI fehlt');
+    need(p.stelle, 'Prüffolie: die Stelle in der Unterlage fehlt');
+    if (!URTEILE[p.urteil]) out.push('Prüffolie: das Urteil fehlt (stimmt, widerspricht oder nicht belegt)');
+    if (leer(z.werkzeug) || leer(z.wofuer) || leer(z.wieGeprueft)) out.push('Letzte Folie: Werkzeug, Wofür und Wie geprüft vollständig ausfüllen');
+    const len = (v, max, wo) => { if (String(v || '').length > max) out.push(`${wo}: ${String(v).length} Zeichen, Richtwert höchstens ${max}`); };
+    len(e.titel, LIMIT.titel, 'Titel Ergebnisfolie'); len(e.untertitel, LIMIT.untertitel, 'Untertitel Ergebnisfolie');
+    len(e.wert, LIMIT.wert, 'Zahl'); len(e.wertText, LIMIT.wertText, 'Text zur Zahl'); len(e.wertQuelle, LIMIT.wertQuelle, 'Quelle zur Zahl');
+    (e.kacheln || []).forEach((k, i) => { len(k.wert, LIMIT.kWert, `Kachel ${i + 1} Wert`); len(k.text, LIMIT.kText, `Kachel ${i + 1} Text`); });
+    if ((e.rechenweg || []).length > LIMIT.zeilen) out.push(`Rechenweg: höchstens ${LIMIT.zeilen} Zeilen`);
+    (e.rechenweg || []).forEach((r, i) => { len(r.schritt, LIMIT.schritt, `Rechenweg Zeile ${i + 1} Schritt`); len(r.rechnung, LIMIT.rechnung, `Rechenweg Zeile ${i + 1} Rechnung`); len(r.quelle, LIMIT.quelle, `Rechenweg Zeile ${i + 1} Quelle`); });
+    len(e.befund, LIMIT.befund, 'Befund'); len(e.befundQuelle, LIMIT.befundQuelle, 'Quelle zum Befund');
+    len(p.titel, LIMIT.titel, 'Titel Prüffolie'); len(p.untertitel, LIMIT.untertitel, 'Untertitel Prüffolie');
+    len(p.kiAntwort, LIMIT.kiAntwort, 'Antwort der KI'); len(p.stelle, LIMIT.stelle, 'Stelle'); len(p.urteilText, LIMIT.urteilText, 'Begründung des Urteils');
+    (p.zusatz || []).forEach((x, i) => { len(x.titel, LIMIT.zTitel, `Zusatz ${i + 1} Überschrift`); len(x.text, LIMIT.zText, `Zusatz ${i + 1} Text`); });
+    len(z.werkzeug, LIMIT.werkzeug, 'Werkzeug'); len(z.wofuer, LIMIT.wofuer, 'Wofür'); len(z.wieGeprueft, LIMIT.wieGeprueft, 'Wie geprüft');
+    return out;
+  }
+
+  // ------------------------------------------------------------------ HTML-Vorschau
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const cq = inch => (inch / W * 100).toFixed(4) + 'cqw';
+  const pt = p => cq(p / 72);
+  const pct = (v, of) => (v / of * 100).toFixed(4) + '%';
+  function runHtml(r) {
+    if (!r.t) return '';
+    return `<span style="font-size:${pt(r.sz || 14)};color:#${r.c || C.text};${r.b ? 'font-weight:700;' : ''}${r.i ? 'font-style:italic;' : ''}${r.spc ? `letter-spacing:${pt(r.spc / 100)};` : ''}">${esc(r.t)}</span>`;
+  }
+  function parasHtml(paras) {
+    return paras.map(p => {
+      const sz = Math.max(...p.runs.map(r => r.sz || 14));
+      const inner = p.runs.map(runHtml).join('');
+      return `<p style="text-align:${p.algn === 'ctr' ? 'center' : p.algn === 'r' ? 'right' : 'left'};margin:0 0 ${pt(p.after || 0)};font-size:${pt(sz)}">${inner || '&#8203;'}</p>`;
+    }).join('');
+  }
+  function elHtml(e, opt) {
+    const box = `left:${pct(e.x, W)};top:${pct(e.y, H)};width:${pct(e.w, W)};height:${pct(e.h, H)}`;
+    const data = e.name ? ` data-el="${esc(e.name)}"` : '';
+    if (e.k === 'shape') {
+      const r = e.geom === 'ellipse' ? '50%' : e.geom === 'roundRect' ? cq((e.adj || 16667) / 100000 * Math.min(e.w, e.h)) : '0';
+      return `<div class="fo-sh" style="${box};background:#${e.fill || 'transparent'};border-radius:${r};${e.line ? `box-shadow:inset 0 0 0 ${cq(0.0104)} #${e.line}${e.shadow ? ',' : ';'}` : e.shadow ? 'box-shadow:' : ''}${e.shadow ? `0 ${cq(0.028)} ${cq(0.11)} rgba(14,74,92,.14);` : ''}"></div>`;
+    }
+    if (e.k === 'img') {
+      const src = opt.img(e.src);
+      return src ? `<img class="fo-img" style="${box}" src="${esc(src)}" alt="${esc(e.alt)}">` : `<div class="fo-img fo-img-leer" style="${box}">Bild wird geladen</div>`;
+    }
+    if (e.k === 'text') {
+      const [l, t, r, b] = e.ins;
+      const just = e.anchor === 'ctr' ? 'center' : e.anchor === 'b' ? 'flex-end' : 'flex-start';
+      return `<div class="fo-tx" style="${box};padding:${cq(t)} ${cq(r)} ${cq(b)} ${cq(l)};justify-content:${just}"${data}><div class="fo-fit">${parasHtml(e.paras)}</div></div>`;
+    }
+    if (e.k === 'table') {
+      const cols = e.cols.map(c => `<col style="width:${pct(c, e.w)}">`).join('');
+      const rows = e.rows.map(r => `<tr style="height:${pt(r.h * 72)}">${r.cells.map(c => `<td style="background:#${c.fill || C.weiss};padding:${cq(0.05)} ${cq(0.09)}">${parasHtml(c.paras)}</td>`).join('')}</tr>`).join('');
+      return `<div class="fo-tb" style="${box}"${data}><table><colgroup>${cols}</colgroup>${rows}</table></div>`;
+    }
+    return '';
+  }
+  // opt.img(key) liefert die Bildadresse; Symbole und Logo aus assets/praesentation/
+  function html(slide, opt) {
+    opt = Object.assign({ basis: 'assets/praesentation/', img: null }, opt || {});
+    const basis = opt.basis;
+    const own = opt.img;
+    opt.img = k => (k.startsWith('bild:') ? (own ? own(k.slice(5)) : '') : basis + k + '.png');
+    return `<div class="fo-slide ${slide.layout === 'titel' ? 'fo-dunkel' : ''}" data-nr="${slide.nr}"><div class="fo-in">${slide.els.map(e => elHtml(e, opt)).join('')}</div></div>`;
+  }
+  // Nach dem Einfügen ins Dokument: Felder, deren Text nicht hineinpasst
+  function ueberlauf(slideEl) {
+    const out = [];
+    slideEl.querySelectorAll('.fo-tx, .fo-tb').forEach(el => {
+      const inner = el.classList.contains('fo-tb') ? el.firstElementChild : el.firstElementChild;
+      const avail = el.clientHeight - (el.classList.contains('fo-tx') ? parseFloat(getComputedStyle(el).paddingTop) + parseFloat(getComputedStyle(el).paddingBottom) : 0);
+      const tooHigh = inner.scrollHeight > avail + 1, tooWide = inner.scrollWidth > el.clientWidth + 1;
+      el.classList.toggle('fo-zuviel', tooHigh || tooWide);
+      if ((tooHigh || tooWide) && el.dataset.el) out.push(el.dataset.el);
+    });
+    return out;
+  }
+
+  // ------------------------------------------------------------------ PowerPoint (OOXML)
+  const NS = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"';
+  const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const xe = s => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const emu = v => Math.round(v * EMU);
+  const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const fillX = c => c ? `<a:solidFill><a:srgbClr val="${c}"/></a:solidFill>` : '<a:noFill/>';
+  function rPr(r, tag) {
+    return `<a:${tag || 'rPr'} lang="de-DE" sz="${Math.round((r.sz || 14) * 100)}"${r.b ? ' b="1"' : ''}${r.i ? ' i="1"' : ''}${r.spc ? ` spc="${r.spc}"` : ''} dirty="0">${fillX(r.c || C.text)}</a:${tag || 'rPr'}>`;
+  }
+  function parasX(paras) {
+    return paras.map(p => {
+      const algn = p.algn === 'ctr' ? ' algn="ctr"' : p.algn === 'r' ? ' algn="r"' : '';
+      const runs = p.runs.filter(r => r.t).map(r => `<a:r>${rPr(r)}<a:t>${xe(r.t)}</a:t></a:r>`).join('');
+      const last = p.runs[p.runs.length - 1] || {};
+      return `<a:p><a:pPr marL="0" indent="0"${algn}>${p.after ? `<a:spcAft><a:spcPts val="${Math.round(p.after * 100)}"/></a:spcAft>` : ''}<a:buNone/></a:pPr>${runs}${rPr(last, 'endParaRPr')}</a:p>`;
+    }).join('');
+  }
+  const xfrm = e => `<a:xfrm><a:off x="${emu(e.x)}" y="${emu(e.y)}"/><a:ext cx="${emu(e.w)}" cy="${emu(e.h)}"/></a:xfrm>`;
+  const shadowX = '<a:effectLst><a:outerShdw blurRad="101600" dist="25400" dir="5400000" algn="bl" rotWithShape="0"><a:srgbClr val="0E4A5C"><a:alpha val="12000"/></a:srgbClr></a:outerShdw></a:effectLst>';
+  function slideXml(slide, media) {
+    let id = 2;
+    const parts = slide.els.filter(e => !e.nurHtml).map(e => {
+      const nid = id++, nm = xe(e.name || (e.k + ' ' + nid));
+      if (e.k === 'shape') {
+        const geom = e.geom === 'roundRect' ? `<a:prstGeom prst="roundRect"><a:avLst><a:gd name="adj" fmla="val ${Math.round(e.adj || 16667)}"/></a:avLst></a:prstGeom>` : `<a:prstGeom prst="${e.geom}"><a:avLst/></a:prstGeom>`;
+        return `<p:sp><p:nvSpPr><p:cNvPr id="${nid}" name="${nm}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(e)}${geom}${fillX(e.fill)}${e.line ? `<a:ln w="9525"><a:solidFill><a:srgbClr val="${e.line}"/></a:solidFill></a:ln>` : '<a:ln><a:noFill/></a:ln>'}${e.shadow ? shadowX : ''}</p:spPr></p:sp>`;
+      }
+      if (e.k === 'text') {
+        if (e.ph === 'sldNum') return `<p:sp><p:nvSpPr><p:cNvPr id="${nid}" name="${nm}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="sldNum" sz="quarter" idx="4294967295"/></p:nvPr></p:nvSpPr><p:spPr>${xfrm(e)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr lIns="0" tIns="0" rIns="0" bIns="0" anchor="ctr"/><a:lstStyle/><a:p><a:pPr algn="r"/><a:fld id="{F7021451-1387-4CA6-816F-3879F97B5CBC}" type="slidenum">${rPr(e.paras[0].runs[0])}<a:t>${slide.nr}</a:t></a:fld><a:endParaRPr lang="de-DE"/></a:p></p:txBody></p:sp>`;
+        const ph = e.ph === 'title' ? '<p:ph type="title" idx="100" hasCustomPrompt="1"/>' : e.ph === 'body' ? '<p:ph type="body" idx="101" hasCustomPrompt="1"/>' : '';
+        const [l, t, r, b] = e.ins.map(emu);
+        return `<p:sp><p:nvSpPr><p:cNvPr id="${nid}" name="${nm}"/><p:cNvSpPr${ph ? '><a:spLocks noGrp="1"/></p:cNvSpPr>' : ' txBox="1"/>'}<p:nvPr>${ph}</p:nvPr></p:nvSpPr><p:spPr>${xfrm(e)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln><a:noFill/></a:ln></p:spPr><p:txBody><a:bodyPr wrap="square" lIns="${l}" tIns="${t}" rIns="${r}" bIns="${b}" rtlCol="0" anchor="${e.anchor || 't'}"><a:noAutofit/></a:bodyPr><a:lstStyle/>${parasX(e.paras)}</p:txBody></p:sp>`;
+      }
+      if (e.k === 'img') {
+        const rid = media(e.src);
+        if (!rid) return '';
+        return `<p:pic><p:nvPicPr><p:cNvPr id="${nid}" name="${nm}" descr="${xe(e.alt)}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>${xfrm(e)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`;
+      }
+      if (e.k === 'table') {
+        const ln = s => `<a:${s} w="9525"><a:solidFill><a:srgbClr val="${C.linie}"/></a:solidFill></a:${s}>`;
+        const rows = e.rows.map(r => `<a:tr h="${emu(r.h)}">${r.cells.map(c => `<a:tc><a:txBody><a:bodyPr/><a:lstStyle/>${parasX(c.paras)}</a:txBody><a:tcPr marL="${emu(0.09)}" marR="${emu(0.09)}" marT="${emu(0.05)}" marB="${emu(0.05)}" anchor="ctr">${ln('lnL')}${ln('lnR')}${ln('lnT')}${ln('lnB')}${fillX(c.fill || C.weiss)}</a:tcPr></a:tc>`).join('')}</a:tr>`).join('');
+        const h = e.rows.reduce((s, r) => s + r.h, 0);
+        return `<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="${nid}" name="${nm}"/><p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr><p:xfrm><a:off x="${emu(e.x)}" y="${emu(e.y)}"/><a:ext cx="${emu(e.w)}" cy="${emu(h)}"/></p:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr firstRow="1" bandRow="1"/><a:tblGrid>${e.cols.map(c => `<a:gridCol w="${emu(c)}"/>`).join('')}</a:tblGrid>${rows}</a:tbl></a:graphicData></a:graphic></p:graphicFrame>`;
+      }
+      return '';
+    }).join('');
+    return `${XML}<p:sld ${NS}><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>${parts}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
+  }
+  function notesXml(text, nr) {
+    const paras = lines(text).map(l => `<a:p><a:r><a:rPr lang="de-DE" dirty="0"/><a:t>${xe(l)}</a:t></a:r></a:p>`).join('') || '<a:p><a:endParaRPr lang="de-DE"/></a:p>';
+    return `${XML}<p:notes ${NS}><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr><p:sp><p:nvSpPr><p:cNvPr id="2" name="Folienbild"/><p:cNvSpPr><a:spLocks noGrp="1" noRot="1" noChangeAspect="1"/></p:cNvSpPr><p:nvPr><p:ph type="sldImg"/></p:nvPr></p:nvSpPr><p:spPr/></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Notizen"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/>${paras}</p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="4" name="Foliennummer"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="sldNum" sz="quarter" idx="10"/></p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:fld id="{F7021451-1387-4CA6-816F-3879F97B5CBC}" type="slidenum"><a:rPr lang="de-DE"/><a:t>${nr}</a:t></a:fld><a:endParaRPr lang="de-DE"/></a:p></p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:notes>`;
+  }
+  const rels = list => `${XML}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${list.map(([id, type, target]) => `<Relationship Id="${id}" Type="${type.startsWith('http') ? type : REL + '/' + type}" Target="${xe(target)}"/>`).join('')}</Relationships>`;
+
+  const VORLAGE = [
+    'ppt/theme/theme1.xml', 'ppt/theme/theme2.xml', 'ppt/slideMasters/slideMaster1.xml', 'ppt/slideMasters/_rels/slideMaster1.xml.rels',
+    'ppt/slideLayouts/slideLayout1.xml', 'ppt/slideLayouts/slideLayout2.xml', 'ppt/slideLayouts/slideLayout3.xml', 'ppt/slideLayouts/slideLayout4.xml',
+    'ppt/slideLayouts/_rels/slideLayout1.xml.rels', 'ppt/slideLayouts/_rels/slideLayout2.xml.rels', 'ppt/slideLayouts/_rels/slideLayout3.xml.rels', 'ppt/slideLayouts/_rels/slideLayout4.xml.rels',
+    'ppt/notesMasters/notesMaster1.xml', 'ppt/notesMasters/_rels/notesMaster1.xml.rels', 'ppt/media/image1.png', 'ppt/media/image2.png',
+    'ppt/presProps.xml', 'ppt/viewProps.xml', 'ppt/tableStyles.xml'
+  ];
+  const SYMBOLE = ['logo-hell', 'logo-dunkel', 'wellen', 'ki', 'geprueft'];
+
+  // slides: Ergebnis von deck(). io.load(pfad) -> Promise<Uint8Array> für Dateien unter assets/praesentation/
+  // io.bild(repoPfad) -> Promise<{data: Uint8Array, ext}> für hochgeladene Bilder, io.zip(entries) -> Blob/Buffer
+  async function pptx(slides, io) {
+    const enc = new TextEncoder();
+    const files = [];
+    const add = (name, data) => files.push({ name, data: typeof data === 'string' ? enc.encode(data) : data });
+    for (const f of VORLAGE) add(f, await io.load('vorlage/' + f));
+    const mediaFiles = new Map(); // key -> {name}
+    let mediaNr = 10;
+    async function medium(key) {
+      if (mediaFiles.has(key)) return mediaFiles.get(key);
+      let entry = null;
+      try {
+        if (key.startsWith('bild:')) {
+          const b = await io.bild(key.slice(5));
+          const ext = /jpe?g/i.test(b.ext) ? 'jpeg' : 'png';
+          entry = { name: `image${mediaNr++}.${ext}` }; add('ppt/media/' + entry.name, b.data);
+        } else {
+          entry = { name: `image${mediaNr++}.png` }; add('ppt/media/' + entry.name, await io.load(key + '.png'));
+        }
+      } catch (e) { entry = null; }
+      mediaFiles.set(key, entry);
+      return entry;
+    }
+    const n = slides.length;
+    for (const s of slides) {
+      const keys = [...new Set(s.els.filter(e => e.k === 'img' && !e.nurHtml).map(e => e.src))];
+      const relList = [['rId1', 'slideLayout', `../slideLayouts/slideLayout${s.layout === 'titel' ? 2 : 3}.xml`], ['rId2', 'notesSlide', `../notesSlides/notesSlide${s.nr}.xml`]];
+      const rid = {};
+      for (const k of keys) {
+        const m = await medium(k);
+        if (m) { rid[k] = 'rId' + (relList.length + 1); relList.push([rid[k], 'image', '../media/' + m.name]); }
+      }
+      add(`ppt/slides/slide${s.nr}.xml`, slideXml(s, k => rid[k]));
+      add(`ppt/slides/_rels/slide${s.nr}.xml.rels`, rels(relList));
+      add(`ppt/notesSlides/notesSlide${s.nr}.xml`, notesXml(s.notiz, s.nr));
+      add(`ppt/notesSlides/_rels/notesSlide${s.nr}.xml.rels`, rels([['rId1', 'notesMaster', '../notesMasters/notesMaster1.xml'], ['rId2', 'slide', `../slides/slide${s.nr}.xml`]]));
+    }
+    const sl = slides.map(s => s.nr);
+    add('ppt/presentation.xml', `${XML}<p:presentation ${NS} saveSubsetFonts="1"><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:notesMasterIdLst><p:notesMasterId r:id="rId2"/></p:notesMasterIdLst><p:sldIdLst>${sl.map(i => `<p:sldId id="${255 + i}" r:id="rId${10 + i}"/>`).join('')}</p:sldIdLst><p:sldSz cx="12192000" cy="6858000"/><p:notesSz cx="6858000" cy="9144000"/><p:defaultTextStyle><a:lvl1pPr marL="0" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1"><a:defRPr sz="1800" kern="1200"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+mn-lt"/><a:ea typeface="+mn-ea"/><a:cs typeface="+mn-cs"/></a:defRPr></a:lvl1pPr></p:defaultTextStyle></p:presentation>`);
+    add('ppt/_rels/presentation.xml.rels', rels([
+      ['rId1', 'slideMaster', 'slideMasters/slideMaster1.xml'], ['rId2', 'notesMaster', 'notesMasters/notesMaster1.xml'],
+      ['rId3', 'theme', 'theme/theme1.xml'], ['rId4', 'presProps', 'presProps.xml'], ['rId5', 'viewProps', 'viewProps.xml'], ['rId6', 'tableStyles', 'tableStyles.xml']
+    ].concat(sl.map(i => [`rId${10 + i}`, 'slide', `slides/slide${i}.xml`]))));
+    const now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+    add('docProps/core.xml', `${XML}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${xe(RAHMEN.titel)}</dc:title><dc:creator>Luftpfad Anlagentechnik GmbH</dc:creator><cp:lastModifiedBy>Projektakte Luftpfad</cp:lastModifiedBy><dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${now}</dcterms:modified></cp:coreProperties>`);
+    add('docProps/app.xml', `${XML}<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><Application>Microsoft Office PowerPoint</Application><Slides>${n}</Slides><Notes>${n}</Notes><Company>Luftpfad Anlagentechnik GmbH</Company></Properties>`);
+    add('_rels/.rels', rels([['rId1', 'officeDocument', 'ppt/presentation.xml'], ['rId2', 'http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties', 'docProps/core.xml'], ['rId3', 'extended-properties', 'docProps/app.xml']]));
+    const ov = (part, type) => `<Override PartName="/${part}" ContentType="application/vnd.openxmlformats-officedocument.${type}"/>`;
+    add('[Content_Types].xml', `${XML}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${ov('ppt/presentation.xml', 'presentationml.presentation.main+xml')}${ov('ppt/slideMasters/slideMaster1.xml', 'presentationml.slideMaster+xml')}${[1, 2, 3, 4].map(i => ov(`ppt/slideLayouts/slideLayout${i}.xml`, 'presentationml.slideLayout+xml')).join('')}${ov('ppt/notesMasters/notesMaster1.xml', 'presentationml.notesMaster+xml')}${ov('ppt/theme/theme1.xml', 'theme+xml')}${ov('ppt/theme/theme2.xml', 'theme+xml')}${ov('ppt/presProps.xml', 'presentationml.presProps+xml')}${ov('ppt/viewProps.xml', 'presentationml.viewProps+xml')}${ov('ppt/tableStyles.xml', 'presentationml.tableStyles+xml')}${sl.map(i => ov(`ppt/slides/slide${i}.xml`, 'presentationml.slide+xml') + ov(`ppt/notesSlides/notesSlide${i}.xml`, 'presentationml.notesSlide+xml')).join('')}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>${ov('docProps/app.xml', 'extended-properties+xml')}</Types>`);
+    // [Content_Types].xml muss als erste Datei im Archiv stehen
+    files.unshift(files.pop());
+    return io.zip(files);
+  }
+
+  const api = { W, H, C, URTEILE, TEILE, RAHMEN, LIMIT, SYMBOLE, deck, leererTeil, pruefen, html, ueberlauf, pptx };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Folien = api;
+})(typeof window !== 'undefined' ? window : globalThis);

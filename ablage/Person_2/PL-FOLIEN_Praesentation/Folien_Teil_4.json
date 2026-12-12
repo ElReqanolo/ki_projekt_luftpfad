@@ -1,0 +1,98 @@
+{
+ "version": 1,
+ "projekt": "PL-FOLIEN",
+ "teil": 4,
+ "quelle": "PL4",
+ "ergebnis": {
+  "titel": "Teil 4: Laufzeit und Kündigung",
+  "untertitel": "Bis wann muss die Kündigung zugehen, damit der Vertrag zum Ende der Periode endet?",
+  "wert": "02.01.2027",
+  "wertText": "spätester Zugang der Kündigung (ein Samstag, gilt laut Blatt trotzdem)",
+  "wertQuelle": "04.03.01.018, S. 2, § 11 · Prüfungsblatt, S. 2",
+  "kacheln": [
+   {
+    "wert": "02.04.2027",
+    "text": "Ende der laufenden Periode"
+   },
+   {
+    "wert": "3 Monate",
+    "text": "Kündigungsfrist zum Ende der Laufzeit"
+   }
+  ],
+  "rechenweg": [
+   {
+    "schritt": "Vertragsbeginn",
+    "rechnung": "03.04.2018",
+    "quelle": "04.03.01.018, S. 2, § 11; 04.03.02.021, S. 1",
+    "fett": false
+   },
+   {
+    "schritt": "Erste Laufzeit, drei Jahre",
+    "rechnung": "03.04.2018 bis 02.04.2021",
+    "quelle": "04.03.01.018, S. 2, § 11",
+    "fett": false
+   },
+   {
+    "schritt": "Verlängerung um je ein Jahr",
+    "rechnung": "jeweils 03.04. bis 02.04.",
+    "quelle": "04.03.01.018, S. 2, § 11",
+    "fett": false
+   },
+   {
+    "schritt": "Periode am Stichtag 02.12.2026",
+    "rechnung": "03.04.2026 bis 02.04.2027",
+    "quelle": "Rechnung",
+    "fett": false
+   },
+   {
+    "schritt": "Zugang drei Monate davor",
+    "rechnung": "02.01.2027",
+    "quelle": "04.03.01.018, S. 2, § 11; Prüfungsblatt, S. 2",
+    "fett": true
+   },
+   {
+    "schritt": "Form der Kündigung",
+    "rechnung": "Einschreiben oder Textform",
+    "quelle": "04.03.01.018, S. 2, § 11",
+    "fett": false
+   }
+  ],
+  "befund": "Nein, der Vertrag nennt keine Frist, bis wann eine Preisanpassung angekündigt sein muss: § 4 regelt nur die Anpassung zum 1. Januar, und die Nachträge 3 und 4 lassen alle übrigen Bestimmungen unverändert.",
+  "befundQuelle": "04.03.01.018, S. 1, § 4 · 04.03.02.007, S. 1 · 04.03.02.021, S. 1",
+  "notiz": "Die Periode endet am Tag vor dem Jahrestag des Beginns (02.04.2027, ein Freitag). Der Zugangstag liegt drei Kalendermonate davor und gilt laut Blatt auch am Wochenende."
+ },
+ "pruefung": {
+  "titel": "Teil 4: Antwort der KI geprüft",
+  "untertitel": "Eine Stelle, an der wir die Antwort der KI mit der Unterlage verglichen haben",
+  "kiAntwort": "„Der Vertrag beginnt am 03.04.2018, läuft drei Jahre und verlängert sich um je ein Jahr, Kündigungsfrist drei Monate zum Ende der Laufzeit.“",
+  "stelle": "04.03.01.018 (Vertrag, Scan), S. 2, § 11 Laufzeit und Kündigung",
+  "urteil": "stimmt",
+  "urteilText": "Stelle im Original-Scan auf S. 2 selbst geprüft; die Angaben stehen dort wortwörtlich.",
+  "zusatz": [
+   {
+    "titel": "Wo gesucht",
+    "text": "Vertrag S. 1–3 (§ 3, § 4, § 11, § 16), Nachtrag 3 (Datensicherung, 04.03.02.007, S. 1) und Nachtrag 4 (Kaltwasser-Regelung, 04.03.02.021, S. 1): keine Ankündigungsfrist für Preisanpassungen."
+   }
+  ],
+  "bild": null,
+  "notiz": "§ 11 im Scan zeigen (S. 2). Für Teil 5 wichtig: Kündigt Kantbogen wegen einer Anpassung, endet der Vertrag frühestens am 02.04.2027."
+ },
+ "kiZeile": {
+  "werkzeug": "Claude, Projektakte mit unseren Unterlagen",
+  "wofuer": "Fristen berechnet und Vertrag nach einer Ankündigungsfrist durchsucht",
+  "wieGeprueft": "§ 11 und § 4 am Scan 04.03.01.018 gelesen, Daten im Kalender nachgezählt"
+ },
+ "fertig": false,
+ "offen": [
+  "Zeile für die letzte Folie ist ein Vorschlag der KI: bitte so anpassen, wie du wirklich geprüft hast."
+ ],
+ "verbesserungen": [],
+ "protokoll": [
+  {
+   "datum": "2026-12-12T14:30:00+01:00",
+   "von": "Claude",
+   "was": "Folien für Teil 4 aus dem abgenommenen KI-Ergebnis angelegt (ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v4.md)",
+   "felder": []
+  }
+ ]
+}

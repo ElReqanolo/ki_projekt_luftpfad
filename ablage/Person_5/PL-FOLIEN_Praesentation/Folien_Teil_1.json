@@ -1,0 +1,103 @@
+{
+ "version": 1,
+ "projekt": "PL-FOLIEN",
+ "teil": 1,
+ "quelle": "PL1",
+ "ergebnis": {
+  "titel": "Teil 1: Ausgangssatz Ingenieur",
+  "untertitel": "Um wie viel Prozent liegt der Satz von November 2026 über dem Satz bei Vertragsbeginn?",
+  "wert": "14,31 %",
+  "wertText": "liegt der Satz im November 2026 (101,74 €) über dem Satz bei Vertragsbeginn (89,00 €)",
+  "wertQuelle": "04.03.01.032, S. 1 · 07.24.03.011, S. 1 · Postfach Nr. 15",
+  "kacheln": [
+   {
+    "wert": "6,06 %",
+    "text": "101,74 € über dem Satz davor (95,93 € ab 01.01.2023)"
+   },
+   {
+    "wert": "7,79 %",
+    "text": "Satz davor (95,93 €) über dem Satz bei Vertragsbeginn"
+   }
+  ],
+  "rechenweg": [
+   {
+    "schritt": "Satz bei Vertragsbeginn",
+    "rechnung": "89,00 € je Stunde",
+    "quelle": "04.03.01.032, S. 1; 04.03.01.018, S. 2",
+    "fett": false
+   },
+   {
+    "schritt": "Satz davor, ab 01.01.2023",
+    "rechnung": "95,93 € je Stunde",
+    "quelle": "07.24.03.011, S. 1",
+    "fett": false
+   },
+   {
+    "schritt": "Satz im November 2026",
+    "rechnung": "101,74 € je Stunde (ab 01.01.2024)",
+    "quelle": "07.24.03.011, S. 1; Postfach Nr. 15",
+    "fett": false
+   },
+   {
+    "schritt": "Unterschied",
+    "rechnung": "101,74 − 89,00 = 12,74 €",
+    "quelle": "Rechnung",
+    "fett": false
+   },
+   {
+    "schritt": "Prozent",
+    "rechnung": "12,74 / 89,00 × 100 = 14,31 %",
+    "quelle": "Rechnung",
+    "fett": true
+   },
+   {
+    "schritt": "Probe",
+    "rechnung": "89,00 × 1,1431 = 101,74 €",
+    "quelle": "Rechnung",
+    "fett": false
+   }
+  ],
+  "befund": "Belegt sind 89,00 € bei Vertragsbeginn und 101,74 € ab 01.01.2024; wie 95,93 € (ab 2023) zustande kamen, ist nicht belegt, und der Brief von 2023 ist laut Preisliste eine Fortschreibung, keine neue Vereinbarung.",
+  "befundQuelle": "07.24.03.011, S. 1 · 04.03.01.032, S. 1 („zum 1. Januar eines Jahres fortgeschrieben“)",
+  "notiz": "Rechenweg: Prozent = Unterschied / Ausgangssatz × 100, auf zwei Nachkommastellen.\nFalls gefragt wird, warum 7,79 % und 6,06 % zusammen nicht 14,31 % ergeben: Die zweite Erhöhung rechnet vom schon erhöhten Satz, die Faktoren werden multipliziert (1,0779 × 1,0606 = 1,1431).\nDer Brief nennt 6,05 %, weil er mit den Indexwerten rechnet (117,4 / 110,7); aus den Cent-Beträgen ergeben sich 6,06 %."
+ },
+ "pruefung": {
+  "titel": "Teil 1: Antwort der KI geprüft",
+  "untertitel": "Eine Stelle, an der wir die Antwort der KI mit der Unterlage verglichen haben",
+  "kiAntwort": "„Satz Ingenieur bei Vertragsbeginn: 89,00 EUR je Stunde.“",
+  "stelle": "04.03.01.018 (Vertrag, Scan), S. 2; 04.03.01.032 (Preisliste), S. 1, Zeile Ingenieur",
+  "urteil": "",
+  "urteilText": "",
+  "zusatz": [
+   {
+    "titel": "Wo gesucht",
+    "text": "Für 95,93 € gibt es keinen eigenen Brief: Preisliste S. 1–2, Vertrag S. 1–3 und Datenraumindex durchsucht; 95,93 € steht nur als „Satz bisher“ in 07.24.03.011, S. 1."
+   },
+   {
+    "titel": "Fortschreibung",
+    "text": "Die Preisliste schreibt die Preise nach der Klausel des Vertrags „zum 1. Januar eines Jahres“ fort (04.03.01.032, S. 1); der Brief gilt ab 01.01.2024 (07.24.03.011, S. 1)."
+   }
+  ],
+  "bild": null,
+  "notiz": "Hier die Stelle im Vertragsscan zeigen (S. 2): Dort steht der Satz für den Ingenieur bei Vertragsbeginn. Urteil nennen."
+ },
+ "kiZeile": {
+  "werkzeug": "Claude, Projektakte mit unseren Unterlagen",
+  "wofuer": "Sätze gesucht, Prozente gerechnet, Begründung aufgestellt",
+  "wieGeprueft": "Jede Zahl in 04.03.01.032 S. 1, 07.24.03.011 S. 1 und Postfach 15 nachgeschlagen, Prozente mit dem Taschenrechner nachgerechnet"
+ },
+ "fertig": false,
+ "offen": [
+  "Urteil auf der Prüffolie eintragen (stimmt, widerspricht oder nicht belegt) und kurz begründen.",
+  "Zeile für die letzte Folie ist ein Vorschlag der KI: bitte so anpassen, wie du wirklich geprüft hast."
+ ],
+ "verbesserungen": [],
+ "protokoll": [
+  {
+   "datum": "2026-12-12T14:30:00+01:00",
+   "von": "Claude",
+   "was": "Folien für Teil 1 aus dem abgenommenen KI-Ergebnis angelegt (ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v4.md)",
+   "felder": []
+  }
+ ]
+}

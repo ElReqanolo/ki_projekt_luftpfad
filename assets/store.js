@@ -271,6 +271,32 @@
     return r.blob();
   }
 
+  // JSON-Datei im Repository lesen und ändern (z. B. Folien einer Person in ihrer Ablage).
+  // fn(daten) ändert die Daten; bei einem Konflikt wird mit frischen Daten wiederholt.
+  const RepoJson = {
+    async read(path) { return JSON.parse(await (await readRepo(path)).text()); },
+    async update(path, fn, message, init) {
+      if (workerUrl() ? !sessionUser() : !LS.get('token', '')) throw new Error(workerUrl() ? 'Zum Speichern bitte zuerst anmelden.' : 'Zum Speichern bitte in den Ablage-Einstellungen ein GitHub-Token hinterlegen.');
+      for (let attempt = 0; attempt < 3; attempt++) {
+        let data, sha;
+        try {
+          const file = await (await gh(`contents/${encPath(path)}?ref=${encodeURIComponent(C.branch)}&t=${Date.now()}`)).json();
+          data = JSON.parse(decodeURIComponent(escape(atob(file.content.replace(/\n/g, '')))));
+          sha = file.sha;
+        } catch (e) {
+          if (e.status !== 404 || !init) throw e;
+          data = JSON.parse(JSON.stringify(init));
+        }
+        fn(data);
+        try {
+          await gh(`contents/${encPath(path)}`, { method: 'PUT', body: JSON.stringify({ message, content: textB64(JSON.stringify(data, null, 1) + '\n'), sha, branch: C.branch }) });
+          treeCache = null;
+          return data;
+        } catch (e) { if (attempt === 2 || ![409, 422].includes(e.status)) throw e; }
+      }
+    }
+  };
+
   // Prüft das Token Schritt für Schritt, ohne etwas zu ändern
   async function checkToken(token) {
     const steps = [];
@@ -327,6 +353,7 @@
     checkToken,
     status: Status,
     readRepo,
+    repoJson: RepoJson,
     config: C, LS,
     // Mit Login-Dienst gibt es nur die gemeinsame Ablage
     backend() { return !workerUrl() && LS.get('mode', 'github') === 'local' ? Local : GitHub; },

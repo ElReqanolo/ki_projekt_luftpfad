@@ -1,0 +1,103 @@
+{
+ "version": 1,
+ "projekt": "PL-FOLIEN",
+ "teil": 3,
+ "quelle": "PL3",
+ "ergebnis": {
+  "titel": "Teil 3: Näherung mit dem Index",
+  "untertitel": "Welchen Satz Ingenieur ergibt der Verbraucherpreisindex zum 01.01.2027?",
+  "wert": "107,55 €",
+  "wertText": "vorläufiger Satz Ingenieur je Stunde zum 01.01.2027, mit dem Indexstand September 2026",
+  "wertQuelle": "07.24.03.011, S. 1 · Indexreihen_VPI_Basiszins.xlsx, Blatt VPI",
+  "kacheln": [
+   {
+    "wert": "+5,71 %",
+    "text": "Index von 117,4 auf 124,1 Punkte"
+   },
+   {
+    "wert": "09/2026",
+    "text": "letzter Wert der Tabelle, nicht Januar 2027"
+   }
+  ],
+  "rechenweg": [
+   {
+    "schritt": "Satz des letzten Preisbriefs",
+    "rechnung": "101,74 € je Stunde",
+    "quelle": "07.24.03.011, S. 1",
+    "fett": false
+   },
+   {
+    "schritt": "Alter Wert: Index Januar 2024",
+    "rechnung": "117,4 Punkte (Basis 2020)",
+    "quelle": "07.24.03.011, S. 1; Blatt VPI, 2024-01",
+    "fett": false
+   },
+   {
+    "schritt": "Neuer Wert: letzter Tabellenwert",
+    "rechnung": "124,1 Punkte (September 2026)",
+    "quelle": "Indexreihen_VPI_Basiszins.xlsx, Blatt VPI, 2026-09",
+    "fett": false
+   },
+   {
+    "schritt": "Satz × neuer / alter Wert",
+    "rechnung": "101,74 × 124,1 / 117,4 = 107,5463",
+    "quelle": "Rechnung",
+    "fett": false
+   },
+   {
+    "schritt": "Gerundet",
+    "rechnung": "107,55 € je Stunde",
+    "quelle": "Rechnung",
+    "fett": true
+   },
+   {
+    "schritt": "Probe am Brief 2023",
+    "rechnung": "95,93 × 117,4 / 110,7 = 101,74 €",
+    "quelle": "07.24.03.011, S. 1",
+    "fett": false
+   }
+  ],
+  "befund": "Nicht zum 01.01.2027 passt der letzte Stand der Tabelle (September 2026, 124,1 Punkte), denn der Brief rechnet mit dem Januarwert; 107,55 € ist deshalb nur vorläufig und wird mit dem Januarwert 2027 neu gerechnet.",
+  "befundQuelle": "Indexreihen_VPI_Basiszins.xlsx, Blatt VPI · 07.24.03.011, S. 1 · Postfach Nr. 15",
+  "notiz": "Formel wie im Preisbrief von 2023: Satz mal neuer Wert durch alter Wert. Beide Indexwerte haben Basis 2020 und lassen sich deshalb teilen. Die Abrechnung hat die Tabelle laut Postfach Nr. 15 nur bis September nachgetragen."
+ },
+ "pruefung": {
+  "titel": "Teil 3: Antwort der KI geprüft",
+  "untertitel": "Eine Stelle, an der wir die Antwort der KI mit der Unterlage verglichen haben",
+  "kiAntwort": "„Vorläufiger Satz Ingenieur zum 01.01.2027: 101,74 × 124,1 / 117,4 = 107,55 EUR; letzter Wert der Tabelle 124,1 Punkte (September 2026).“",
+  "stelle": "Indexreihen_VPI_Basiszins.xlsx, Blatt VPI, letzte Zeile 2026-09; 07.24.03.011, S. 1",
+  "urteil": "stimmt",
+  "urteilText": "Als vorläufiger Wert: 107,55 € entspricht dem Stand September 2026, für die Monate danach gibt es noch keinen Wert. Neu rechnen, sobald der Januarwert 2027 da ist.",
+  "zusatz": [
+   {
+    "titel": "Neu rechnen",
+    "text": "Sobald der Januarwert 2027 vorliegt: 101,74 × Index Januar 2027 / 117,4, auf zwei Nachkommastellen, Basis 2020 (07.24.03.011, S. 1)."
+   },
+   {
+    "titel": "Basiswechsel",
+    "text": "Die Tabelle wechselt im Januar 2020 von Basis 2015 auf 2020; beide Werte der Rechnung haben Basis 2020 (Blatt VPI)."
+   }
+  ],
+  "bild": null,
+  "notiz": "In der Tabelle die letzte Zeile 2026-09 zeigen. Das Urteil ist „stimmt, als vorläufiger Wert“."
+ },
+ "kiZeile": {
+  "werkzeug": "Claude, Projektakte mit unseren Unterlagen",
+  "wofuer": "Indexrechnung aufgestellt und vorläufigen Satz berechnet",
+  "wieGeprueft": "117,4 und 124,1 im Blatt VPI nachgeschlagen, Methode am Brief 07.24.03.011 nachgerechnet (95,93 × 117,4 / 110,7 = 101,74)"
+ },
+ "fertig": false,
+ "offen": [
+  "Urteil „stimmt (als vorläufiger Wert)“ aus deinem Feedback zu PL3 übernommen: bitte bestätigen.",
+  "Zeile für die letzte Folie ist ein Vorschlag der KI: bitte so anpassen, wie du wirklich geprüft hast."
+ ],
+ "verbesserungen": [],
+ "protokoll": [
+  {
+   "datum": "2026-12-12T14:30:00+01:00",
+   "von": "Claude",
+   "was": "Folien für Teil 3 aus dem abgenommenen KI-Ergebnis angelegt (ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v3.md)",
+   "felder": []
+  }
+ ]
+}

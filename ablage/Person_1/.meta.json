@@ -133,5 +133,10 @@
   "herkunft": "KI-Agent, Runde 4, Quellen in der Datei",
   "von": "KI-Agent",
   "am": "09.12.2026"
+ },
+ "PL-FOLIEN_Praesentation/Folien_Teil_5.json": {
+  "herkunft": "Folien für Teil 5 der gemeinsamen Präsentation, aus KI_Ergebnis_PL5 (abgenommen); bearbeiten auf der Projektseite PL-FOLIEN",
+  "von": "Claude",
+  "am": "12.12.2026"
  }
 }
