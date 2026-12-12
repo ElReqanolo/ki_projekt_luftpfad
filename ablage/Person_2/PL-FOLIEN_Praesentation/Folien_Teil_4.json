@@ -80,18 +80,17 @@
  "kiZeile": {
   "werkzeug": "Claude, Projektakte mit unseren Unterlagen",
   "wofuer": "Fristen berechnet und Vertrag nach einer Ankündigungsfrist durchsucht",
-  "wieGeprueft": "§ 11 und § 4 am Scan 04.03.01.018 gelesen, Daten im Kalender nachgezählt"
+  "wieGeprueft": "Quellen-ZIP und Aufgabenstellung an Gemini gegeben, dazu das Ergebnis, und gefragt, ob alles sinnvoll ist; was dabei unsicher war, selbst in den Unterlagen nachgeprüft"
  },
  "fertig": false,
- "offen": [
-  "Zeile für die letzte Folie ist ein Vorschlag der KI: bitte so anpassen, wie du wirklich geprüft hast."
- ],
+ "offen": [],
  "verbesserungen": [
   {
    "datum": "2026-12-12T14:10:40.528Z",
    "von": "Kai Landmann",
    "text": "Letzte Folie wie ich es überprüft habe: Gemini die Zip gegeben der Quellen + Aufgabenstellung. Daraufhin Ergebniss gegeben und gefragt ob alles sindvoll ist. Wenn was nciht sicher war selbst überprüft.",
-   "erledigt": false
+   "erledigt": true,
+   "antwort": "Spalte „Wie geprüft“ der letzten Folie nach deiner Beschreibung umgeschrieben (Gemini mit Quellen-ZIP und Aufgabenstellung, Ergebnis auf Sinn geprüft, Unsicheres selbst nachgeprüft); Werkzeug und Zweck unverändert."
   }
  ],
  "protokoll": [
@@ -106,6 +105,15 @@
    "von": "Kai Landmann",
    "was": "Verbesserung für die KI eingetragen: Letzte Folie wie ich es überprüft habe: Gemini die Zip gegeben der Quellen + Aufgabenstellung. Daraufhin Ergebniss gegeben und gefragt ob al …",
    "felder": []
+  },
+  {
+   "datum": "2026-12-12T15:20:00+01:00",
+   "von": "KI-Agent",
+   "was": "Verbesserung von Kai Landmann eingearbeitet: „Wie geprüft“ auf der letzten Folie beschreibt jetzt seine Prüfung mit Gemini (vorher KI-Vorschlag: „§ 11 und § 4 am Scan 04.03.01.018 gelesen, Daten im Kalender nachgezählt“). Offen-Punkt zur Zeile entfernt.",
+   "felder": [
+    "kiZeile.wieGeprueft",
+    "offen"
+   ]
   }
  ]
 }
