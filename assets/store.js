@@ -245,17 +245,26 @@
     },
     // fn(projektObjekt) ändert das Projekt; wird bei Konflikt mit frischen Daten wiederholt
     async update(id, fn, message) {
+      return this.mutate(data => {
+        data.projekte[id] = Object.assign({ status: 'offen', runde: 0, ergebnis: [], hinweis: '', feedback: [], verlauf: [] }, data.projekte[id]);
+        fn(data.projekte[id]);
+        return data.projekte[id];
+      }, message);
+    },
+    // fn(ganzerStatus) ändert beliebige Projekte (z. B. neues Projekt anlegen oder löschen) und gibt
+    // einen Wert zurück; bei Konflikt wird mit frischen Daten wiederholt
+    async mutate(fn, message) {
       if (workerUrl() ? !sessionUser() : !LS.get('token', '')) throw new Error(workerUrl() ? 'Zum Speichern bitte zuerst anmelden.' : 'Zum Speichern bitte in den Ablage-Einstellungen ein GitHub-Token hinterlegen.');
       for (let attempt = 0; attempt < 3; attempt++) {
         const r = await gh(`contents/status.json?ref=${encodeURIComponent(C.branch)}&t=${Date.now()}`);
         const file = await r.json();
         const data = JSON.parse(decodeURIComponent(escape(atob(file.content.replace(/\n/g, '')))));
-        data.projekte[id] = Object.assign({ status: 'offen', runde: 0, ergebnis: [], hinweis: '', feedback: [], verlauf: [] }, data.projekte[id]);
-        fn(data.projekte[id]);
+        data.projekte = data.projekte || {};
+        const out = fn(data);
         try {
           await gh('contents/status.json', { method: 'PUT', body: JSON.stringify({ message, content: textB64(JSON.stringify(data, null, 1) + '\n'), sha: file.sha, branch: C.branch }) });
           this.data = data;
-          return data.projekte[id];
+          return out;
         } catch (e) { if (attempt === 2 || ![409, 422].includes(e.status)) throw e; }
       }
     }

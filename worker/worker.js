@@ -17,7 +17,8 @@
  * Rechte:
  *   admin   darf alles: jede Ablage, status.json, Benutzer verwalten
  *   person  darf in ablage/Person_<N>/ (eigene Ablage) schreiben und in status.json nur die
- *           Projekte ändern, bei denen sie federführend ist (Feld "person" je Projekt)
+ *           Projekte ändern, bei denen sie federführend ist (Feld "person" je Projekt);
+ *           außerdem ein eigenes Projekt (G01, G02 …) neu anlegen und, solange unbearbeitet, löschen
  *   Lesen geht für alle, auch ohne Anmeldung.
  */
 
@@ -232,7 +233,7 @@ async function checkStatusChange(user, content, apiUrl, ghHeaders, branch) {
   for (const id of new Set([...Object.keys(op), ...Object.keys(np)])) {
     if (same(op[id], np[id])) continue;
     const o = op[id], n = np[id];
-    if (isClaimOrRelease(user, o, n)) continue;
+    if (isClaimOrRelease(user, o, n) || isOwnNewProject(user, id, o, n) || isOwnProjectRemoved(user, o, n)) continue;
     if (!o || !n || o.person == null || o.person !== user.person || n.person !== o.person) {
       throw httpError(403, `Verbesserungen und Abhaken bei ${id} sind nur der federführenden Person und dem Admin-Konto erlaubt.`);
     }
@@ -252,6 +253,24 @@ function isClaimOrRelease(user, o, n) {
   const rest = x => { const { person, verlauf, ...r } = { ...D, ...x }; return JSON.stringify(Object.keys(r).sort().map(k => [k, r[k]])); };
   const ov = o.verlauf || [], nv = n.verlauf || [];
   return rest(o) === rest(n) && nv.length === ov.length + 1 && JSON.stringify(nv.slice(0, -1)) === JSON.stringify(ov);
+}
+
+// Eigene Projekte der Gruppe (Nummer G01, G02 …): Jede Person mit Personennummer darf eines anlegen,
+// federführend ist sie selbst. Erlaubt ist nur ein frischer Eintrag mit Angaben unter "eigen" und genau
+// einem Verlaufseintrag; danach gelten die normalen Regeln für die federführende Person.
+const EIGEN_ID = /^G\d{2,3}$/;
+function isOwnNewProject(user, id, o, n) {
+  if (o || !n || user.person == null || !EIGEN_ID.test(id)) return false;
+  const e = n.eigen;
+  if (!e || typeof e !== 'object' || !String(e.titel || '').trim()) return false;
+  if (JSON.stringify(n).length > 20000) return false;
+  return Number(n.person) === Number(user.person) && (n.status || 'offen') === 'offen' && !n.runde &&
+    !(n.ergebnis || []).length && !(n.feedback || []).length && (n.verlauf || []).length === 1;
+}
+// Ein eigenes Projekt löschen darf die federführende Person, solange der Agent es noch nicht bearbeitet hat
+function isOwnProjectRemoved(user, o, n) {
+  if (!o || n || user.person == null || !o.eigen) return false;
+  return Number(o.person) === Number(user.person) && (o.status || 'offen') === 'offen' && !o.runde && !(o.ergebnis || []).length;
 }
 
 function mayWrite(user, file) {

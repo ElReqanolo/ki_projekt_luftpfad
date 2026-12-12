@@ -13,7 +13,7 @@
   const fileUrl = f => 'files/' + f.path.split('/').map(encodeURIComponent).join('/');
   const slug = s => s.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/ß/g, 'ss')
     .normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 42).replace(/_$/, '');
-  const projFolder = p => `${p.id}_${slug(p.titel.split(':')[0])}`;
+  const projFolder = p => p.ordner || `${p.id}_${slug(p.titel.split(':')[0])}`;
   const personDot = n => `<span class="dot ${COLORS[n]}" aria-hidden="true"></span>`;
   const personLink = n => { const p = PERS[n]; if (!p) return '<span class="muted">noch nicht zugeteilt</span>'; return `<a class="plink ${COLORS[n]}" href="#/person/${n}">${personDot(n)}${esc(p.name)}</a>`; };
   const ext = f => `<span class="ext ext-${f.ext}">${esc(f.ext)}</span>`;
@@ -30,13 +30,48 @@
   // Zuteilbare Projekte (Prüfungsteile): die Person steht in status.json, nicht im Inhalt
   function syncAssign() {
     if (!Ablage.status.data) return false;
-    let changed = false;
+    let changed = syncCustom();
     S.projekte.filter(p => p.zuteilbar).forEach(p => {
       const v = +Ablage.status.get(p.id).person || null;
       if (p.person !== v) { p.person = v; p.persons = v ? [v] : []; changed = true; }
     });
     return changed;
   }
+  // Eigene Projekte der Gruppe (G01, G02 …): auf der Webseite angelegt, die Angaben stehen in
+  // status.json unter "eigen". Sie kommen zu den Projekten aus data/site.json hinzu.
+  const EIGEN_KETTE = 'Eigene Projekte der Gruppe';
+  const BASE_IDS = new Set();
+  const isoToDe = v => { const m = String(v || '').match(/^(\d{4})-(\d\d)-(\d\d)$/); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; };
+  const deToIso = v => { const m = String(v || '').match(/^(\d\d)\.(\d\d)\.(\d{4})$/); return m ? `${m[3]}-${m[2]}-${m[1]}` : ''; };
+  function customProject(id, o) {
+    const e = o.eigen || {}, person = +o.person || null;
+    const lines = t => String(t || '').split('\n').map(x => x.trim()).filter(Boolean);
+    return {
+      id, eigen: true, titel: String(e.titel || id).slice(0, 120), person,
+      persons: [...new Set([person, ...(e.beteiligt || []).map(Number)])].filter(n => PERS[n]),
+      kette: EIGEN_KETTE, due: /^\d\d\.\d\d\.\d{4}$/.test(e.due || '') ? e.due : '', aufwand: String(e.aufwand || 'nach Absprache'),
+      worum: esc(e.worum || '').replace(/\n/g, '<br>'), fakten: [], abgabe: lines(e.abgabe).map(esc), beteiligte: [],
+      angelegt: { von: e.von || '', am: e.am || '' }, roh: e,
+      ordner: /^G\d+_[A-Za-z0-9_]+$/.test(e.ordner || '') && e.ordner.startsWith(id + '_') ? e.ordner : ''
+    };
+  }
+  function syncCustom() {
+    const sp = Ablage.status.data.projekte || {};
+    const ids = Object.keys(sp).filter(id => sp[id] && sp[id].eigen && !BASE_IDS.has(id)).sort((a, b) => a.localeCompare(b, 'de', { numeric: true }));
+    const sig = JSON.stringify(ids.map(id => [id, sp[id].eigen, sp[id].person]));
+    if (sig === (syncCustom.sig || '[]')) return false;
+    syncCustom.sig = sig;
+    S.projekte = S.projekte.filter(p => !p.eigen);
+    Object.keys(PROJ).forEach(id => { if (PROJ[id].eigen) delete PROJ[id]; });
+    ids.forEach(id => { const p = customProject(id, sp[id]); S.projekte.push(p); PROJ[id] = p; });
+    S.ketten[EIGEN_KETTE] = 'von der Gruppe auf der Webseite angelegt';
+    return true;
+  }
+  // Anlegen darf jede angemeldete Person mit Personennummer und das Admin-Konto
+  const canCreate = () => { const me = Ablage.auth.user(); return !!(me && (me.person || me.role === 'admin')); };
+  const canEditCustom = p => { const me = Ablage.auth.user(); return !!(p && p.eigen && me && (me.role === 'admin' || me.person === p.person)); };
+  const newBtn = () => canCreate() ? '<a class="btn primary" href="#/neu">Neues Projekt anlegen</a>'
+    : Ablage.auth.enabled() && !Ablage.auth.user() ? '<button type="button" class="link" data-login>Zum Anlegen eines Projekts anmelden</button>' : '';
   const fmtDT = iso => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? esc(iso) : d.toLocaleDateString('de-DE') + ', ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr'; };
   const stBadge = o => { const d = ST[o.status] || ST.offen; return `<span class="badge ${d.cls}">${o.status === 'fertig' ? '<span aria-hidden="true">✓ </span>' : ''}${esc(d.label(o))}</span>`; };
   function paintStatus() {
@@ -80,7 +115,7 @@
       return;
     }
     S.dateien.forEach(f => FILES[f.id] = f);
-    S.projekte.forEach(p => PROJ[p.id] = p);
+    S.projekte.forEach(p => { PROJ[p.id] = p; BASE_IDS.add(p.id); });
     S.personen.forEach(p => PERS[p.nr] = p);
     indexCitations();
     $('#stand').textContent = 'Stand der Unterlagen: ' + S.stand;
@@ -105,9 +140,9 @@
     const [, view, a, b] = (location.hash || '#/').split('/');
     closeDrawer();
     document.body.classList.remove('nav-open'); $('.menu-btn').setAttribute('aria-expanded', 'false');
-    const nav = view === 'person' ? 'person-' + a : view === 'projekt' ? 'projekte' : view === 'datei' ? 'dateien' : (view || 'home');
+    const nav = view === 'person' ? 'person-' + a : view === 'projekt' || view === 'neu' ? 'projekte' : view === 'datei' ? 'dateien' : (view || 'home');
     $$('.nav a[data-nav]').forEach(x => x.toggleAttribute('aria-current', x.dataset.nav === nav));
-    const views = { '': home, firma, gebaeude, projekte, projekt: () => projekt(a), dateien, datei: () => datei(a, b), person: () => person(a, b), suche: () => suche(decodeURIComponent(a || '')), admin, notizen: () => notizen(a, b), folien: foVollbild };
+    const views = { '': home, firma, gebaeude, projekte, projekt: () => b === 'bearbeiten' ? projektForm(PROJ[a] || null, a) : projekt(a), dateien, datei: () => datei(a, b), person: () => person(a, b), suche: () => suche(decodeURIComponent(a || '')), admin, notizen: () => notizen(a, b), folien: foVollbild, neu: () => projektForm(null) };
     const fp = $('#fo-page'); if (fp && view !== 'folien') fp.remove();
     document.body.classList.toggle('fo-vollbild', view === 'folien');
     (views[view || ''] || home)();
@@ -135,6 +170,7 @@
     const A = S.firma.ansteht;
     const blaetter = S.projekte.filter(p => p.ruht).slice().sort((a, b) => a.person - b.person || a.id.localeCompare(b.id));
     const lage = S.firmenbriefing.sections.find(s => s.title.startsWith('19'));
+    const eigene = S.projekte.filter(p => p.eigen);
     main.innerHTML = `
       <section class="hero">
         <h1>Luftpfad <span>Anlagentechnik GmbH</span></h1>
@@ -160,6 +196,15 @@
         <h3>Freiwillige Übungen</h3>
         <ul class="ueb">${A.freiwillig.map(u => `<li><span class="size">${esc(u.g)}</span><a href="#/projekt/${u.id}">${esc(u.t)}</a><span data-st="${u.id}"></span> <span class="qs">${u.q}</span></li>`).join('')}</ul>
       </section>
+      <section class="block" id="eigene">
+        <div class="row-between"><h2>Eigene Projekte der Gruppe <small>${eigene.length}</small></h2>${newBtn()}</div>
+        <p class="hint">Projekte, die jemand aus der Gruppe hier auf der Webseite angelegt hat. Federführend ist, wer das Projekt angelegt hat; der KI-Agent bearbeitet sie wie die übrigen Projekte (${AGENT_ZEIT}).</p>
+        ${eigene.length ? `<ol class="timeline">${eigene.map(p => `<li class="${COLORS[p.person] || ''}">
+          <time>${p.due ? esc(p.due.slice(0, 6)) : '–'}</time>
+          <a href="#/projekt/${p.id}"><b>${esc(p.id)}</b> ${esc(p.titel)}</a>
+          <span class="who"><span data-st="${p.id}"></span>${PERS[p.person] ? personDot(p.person) + esc(PERS[p.person].name) : '<span class="muted">ohne Person</span>'}</span></li>`).join('')}</ol>`
+          : `<p class="muted">${Ablage.status.data ? 'Noch keine eigenen Projekte.' : 'Wird geladen …'}</p>`}
+      </section>
       <section class="block">
         <h2>Aufgabenblätter der Figuren</h2>
         <p class="hint">${A.ruht}</p>
@@ -175,10 +220,10 @@
         <p class="src-note">Quelle: ${qLink(S.firmenbriefing.file, 'Abschnitt 19, S. ' + lage.page)}</p>
       </section>` : ''}`;
   }
-  const dueText = p => p.pruefung ? 'Abgabe bis ' + esc(p.due) + ', 18:00 Uhr' : p.ruht ? 'ruht bis auf Weiteres' : p.freiwillig ? 'freiwillig bis ' + esc(p.due.slice(0, 6)) : 'bis ' + esc(p.due);
+  const dueText = p => p.eigen && !p.due ? 'ohne feste Frist' : p.pruefung ? 'Abgabe bis ' + esc(p.due) + ', 18:00 Uhr' : p.ruht ? 'ruht bis auf Weiteres' : p.freiwillig ? 'freiwillig bis ' + esc(p.due.slice(0, 6)) : 'bis ' + esc(p.due);
   const toDate = d => { const [t, m, j] = d.split('.'); return new Date(+j, +m - 1, +t).getTime(); };
   const today = () => new Date().setHours(0, 0, 0, 0);
-  const overdue = p => !p.ruht && !p.freiwillig && toDate(p.due) < today() && Ablage.status.get(p.id).status !== 'fertig';
+  const overdue = p => !!p.due && !p.ruht && !p.freiwillig && toDate(p.due) < today() && Ablage.status.get(p.id).status !== 'fertig';
   function qLink(fileId, loc) {
     const f = FILES[fileId]; if (!f) return '';
     const lab = (f.name.startsWith('Firmenbriefing') ? 'Firmenbriefing' : f.name.replace(/\.[^.]+$/, '').replace(/_/g, ' ')) + (loc ? ', ' + loc : '');
@@ -370,16 +415,16 @@
     const list = S.projekte.filter(p => !nr || p.person === nr);
     const groups = new Map();
     list.forEach(p => {
-      const k = by === 'person' ? p.person : by === 'frist' ? (p.ruht ? 'ruht' : p.due) : by === 'status' ? Ablage.status.get(p.id).status : p.kette;
+      const k = by === 'person' ? p.person : by === 'frist' ? (p.ruht ? 'ruht' : p.due || 'ohne') : by === 'status' ? Ablage.status.get(p.id).status : p.kette;
       if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p);
     });
     // Frist "TT.MM.JJJJ" → "JJJJMMTT" zum Sortieren; ruhende Projekte ans Ende
-    const dkey = k => k === 'ruht' ? '99999999' : k.split('.').reverse().join('');
+    const dkey = k => k === 'ruht' ? '99999999' : k === 'ohne' ? '99999998' : k.split('.').reverse().join('');
     const order = by === 'status' ? Object.keys(ST) : by === 'person' ? [...groups.keys()].sort((a, b) => (a || 99) - (b || 99)) : by === 'frist' ? [...groups.keys()].sort((a, b) => dkey(a).localeCompare(dkey(b))) : [...groups.keys()];
     const link = (nach, w) => '#/projekte/?' + new URLSearchParams({ nach, wer: w }).toString();
     main.innerHTML = `
-      <header class="page-head"><h1>Projekte</h1>
-        <p class="lead">Jede Aufgabe ist ein Projekt mit Zusammenfassung, Fristen und allen zugehörigen Dateien. Jede Aussage verweist auf die Stelle, aus der sie stammt.</p></header>
+      <header class="page-head"><div class="row-between"><h1>Projekte</h1>${newBtn()}</div>
+        <p class="lead">Jede Aufgabe ist ein Projekt mit Zusammenfassung, Fristen und allen zugehörigen Dateien. Jede Aussage verweist auf die Stelle, aus der sie stammt. Eigene Projekte der Gruppe kann jede angemeldete Person anlegen.</p></header>
       <div class="proj-tools">
         <div class="seg" role="group" aria-label="Gruppieren nach">
           <a href="${link('kette', wer)}" aria-pressed="${by === 'kette'}">nach Vorgang</a><a href="${link('person', wer)}" aria-pressed="${by === 'person'}">nach Person</a><a href="${link('frist', wer)}" aria-pressed="${by === 'frist'}">nach Frist</a><a href="${link('status', wer)}" aria-pressed="${by === 'status'}">nach Status</a></div>
@@ -392,13 +437,15 @@
         <span class="count">${list.length} von ${S.projekte.length} Projekten</span>
       </div>
       ${!me && !nr && Ablage.auth.enabled() ? '<p class="hint">Angemeldet erscheint hier zusätzlich „Nur meine“.</p>' : ''}
-      ${by === 'status' ? '<div class="board">' : ''}${order.map(k => `<section class="block"><h2>${by === 'status' ? esc(ST[k].label({ runde: 1 })) + ` <small>${(groups.get(k) || []).length}</small>` : by === 'person' ? (PERS[k] ? personDot(k) + esc(PERS[k].name) : 'Noch nicht zugeteilt') : by === 'frist' ? (k === 'ruht' ? 'Ruht bis auf Weiteres' : 'Fällig bis ' + esc(k)) : esc(k)}
+      ${by === 'status' ? '<div class="board">' : ''}${order.map(k => `<section class="block"><h2>${by === 'status' ? esc(ST[k].label({ runde: 1 })) + ` <small>${(groups.get(k) || []).length}</small>` : by === 'person' ? (PERS[k] ? personDot(k) + esc(PERS[k].name) : 'Noch nicht zugeteilt') : by === 'frist' ? (k === 'ruht' ? 'Ruht bis auf Weiteres' : k === 'ohne' ? 'Ohne feste Frist' : 'Fällig bis ' + esc(k)) : esc(k)}
         ${by === 'kette' && S.ketten[k] ? `<small>${esc(S.ketten[k])}</small>` : ''}</h2>${projList(groups.get(k) || [])}</section>`).join('')}${by === 'status' ? '</div>' : ''}`;
     $('#pf').onchange = e => { location.hash = link(by, me && +e.target.value === me.person ? 'meine' : e.target.value); };
   }
 
   async function projekt(id) {
-    const p = PROJ[id]; if (!p) return projekte();
+    const p = PROJ[id];
+    if (!p && /^G\d+$/.test(id || '') && !Ablage.status.data) { main.innerHTML = '<p class="hint">Projekt wird geladen …</p>'; return; }
+    if (!p) return projekte();
     const fs = S.dateien.filter(f => f.projects.includes(id));
     const folders = [...new Set(fs.map(f => f.path.split('/').slice(0, -1).join('/')))];
     main.innerHTML = `
@@ -416,18 +463,23 @@
       </header>
       ${p.ruht ? `<p class="ruht-note"><b>Ruht bis auf Weiteres.</b> ${S.firma.ansteht.ruht}</p>` : ''}
       <section class="block status-panel" id="st-panel" data-id="${p.id}"><p class="hint">Status wird geladen …</p></section>
-      <section class="block summary">
+      ${p.eigen ? `<section class="block summary">
+        <div class="row-between"><h2>Worum es geht</h2>${canEditCustom(p) ? '<span class="btnrow"><a class="btn" href="#/projekt/' + p.id + '/bearbeiten">Angaben bearbeiten</a></span>' : ''}</div>
+        <p class="hint">Eigenes Projekt der Gruppe, angelegt${p.angelegt.von ? ' von ' + esc(p.angelegt.von) : ''}${p.angelegt.am ? ' am ' + fmtDT(p.angelegt.am) : ''}. Die Angaben stammen von der Gruppe, nicht aus den Unterlagen; Änderungen stehen unten im Verlauf.</p>
+        <p class="claim">${p.worum || '<span class="muted">Noch keine Beschreibung.</span>'}</p>
+        ${p.abgabe.length ? `<h3>Was herauskommen soll</h3><ul class="claims">${p.abgabe.map(li).join('')}</ul>` : ''}
+      </section>` : `<section class="block summary">
         <h2>Zusammenfassung</h2>
         <p class="hint">Aus den Unterlagen zusammengestellt. Die Markierung hinter jeder Aussage zeigt, aus welcher Datei und Stelle sie stammt.</p>
         <h3>Worum es geht</h3><p class="claim">${p.worum}</p>
         <h3>Was die Unterlagen sagen</h3><ul class="claims">${p.fakten.map(li).join('')}</ul>
         <h3>Abgabe und Fristen</h3><ul class="claims">${p.abgabe.map(li).join('')}</ul>
         <h3>Beteiligte und Übergaben</h3><ul class="claims">${p.beteiligte.map(li).join('')}</ul>
-      </section>
+      </section>`}
       <section class="block">
         <div class="row-between"><h2>Dateien zum Projekt <small>${fs.length}</small></h2>${fs.length ? '<button class="btn" id="zip-proj">Alle als ZIP</button>' : ''}</div>
-        ${fs.length ? folders.map(d => `<h4 class="folderpath">${esc(d)}</h4>${fileTable(fs.filter(f => f.path.startsWith(d + '/') && !f.path.slice(d.length + 1).includes('/')), false)}`).join('') : '<p class="hint">Die Unterlagen zu dieser Übung liegen im Kursteam und sind nicht Teil des Pakets.</p>'}
-        <p class="src-note">Zuordnung nach Spalte „gebraucht für“ in ${qLink(S.allgemein['00_Inhaltsverzeichnis'].file, 'Dateien')} und dem Aufgabenblatt.</p>
+        ${fs.length ? folders.map(d => `<h4 class="folderpath">${esc(d)}</h4>${fileTable(fs.filter(f => f.path.startsWith(d + '/') && !f.path.slice(d.length + 1).includes('/')), false)}`).join('') : p.eigen ? `<p class="hint">Eigene Projekte haben keine fest zugeordneten Dateien aus dem Paket. Nennen Sie benötigte Unterlagen in der Beschreibung (mit Dokumentnummer) oder legen Sie Dateien in der Datenablage im Ordner „${esc(projFolder(p))}“ ab.</p>` : '<p class="hint">Die Unterlagen zu dieser Übung liegen im Kursteam und sind nicht Teil des Pakets.</p>'}
+        ${p.eigen ? '' : `<p class="src-note">Zuordnung nach Spalte „gebraucht für“ in ${qLink(S.allgemein['00_Inhaltsverzeichnis'].file, 'Dateien')} und dem Aufgabenblatt.</p>`}
       </section>
       <section class="block" id="proj-ablage"><h2>In der Datenablage abgelegt</h2><p class="hint">Wird geladen …</p></section>
       ${p.aufgabenblatt ? `<section class="block"><details class="acc"><summary>Aufgabenblatt im Wortlaut</summary>
@@ -450,6 +502,105 @@
           <td class="act"><button class="btn small" data-dl-ablage="${esc(h.person)}|${esc(h.path)}">Herunterladen</button></td></tr>`; }).join('')}</tbody></table>`
         : `<p class="hint">Noch nichts abgelegt. Dateien, die eine Person in ihrer Datenablage im Ordner „${esc(projFolder(p))}“ ablegt, erscheinen hier.</p>`);
     } catch (e) { box.innerHTML = `<h2>In der Datenablage abgelegt</h2><p class="hint">${esc(e.message)}</p>`; }
+  }
+
+  // ------------------------------------------------------------------ Eigenes Projekt anlegen oder bearbeiten
+  // Die Angaben liegen in status.json unter projekte.<G..>.eigen; jede Änderung kommt in den Verlauf.
+  function projektForm(p, wantId) {
+    const me = Ablage.auth.user(), admin = !!(me && me.role === 'admin');
+    if (wantId && Ablage.status.data === null) { main.innerHTML = '<p class="hint">Projekt wird geladen …</p>'; return; }
+    if (wantId && !(p && p.eigen)) { location.hash = '#/projekt/' + wantId; return; }
+    const edit = !!p;
+    const head = `<header class="page-head"><p class="folder"><a href="#/projekte">Projekte</a> / ${esc(EIGEN_KETTE)}</p>
+      <h1>${edit ? `<span class="pid">${esc(p.id)}</span> Angaben bearbeiten` : 'Neues Projekt anlegen'}</h1></header>`;
+    if (!me) { main.innerHTML = head + `<p class="hint">Zum ${edit ? 'Bearbeiten' : 'Anlegen'} bitte <button type="button" class="link" data-login>anmelden</button>.</p>`; return; }
+    if (edit ? !canEditCustom(p) : !canCreate()) {
+      main.innerHTML = head + `<p class="hint">${edit ? `Bearbeiten kann nur ${PERS[p.person] ? esc(PERS[p.person].name) : 'die federführende Person'} (oder das Admin-Konto).` : 'Ihr Konto ist keiner Person zugeordnet. Das Admin-Konto kann das unter „Benutzer verwalten“ ändern.'}</p>`; return;
+    }
+    const e = edit ? p.roh : {};
+    const lead = edit ? p.person : admin ? null : me.person;
+    const st = edit ? Ablage.status.get(p.id) : null;
+    const canDelete = edit && st.status === 'offen' && !st.runde && !st.ergebnis.length;
+    main.innerHTML = head + `
+      <section class="block"><form class="fb-form pf-form" id="pf-form">
+        <p class="hint">${edit ? 'Was Sie hier ändern, steht mit Ihrem Namen im Verlauf des Projekts.' : `Federführend ist, wer das Projekt anlegt${admin ? ' (als Admin wählen Sie die Person)' : ''}: nur diese Person (und das Admin-Konto) kann es später bearbeiten, Verbesserungen eintragen und abhaken. Der KI-Agent bearbeitet es beim nächsten Lauf (${AGENT_ZEIT}) und legt das Ergebnis in der Ablage dieser Person ab.`}</p>
+        <label for="pf-titel">Titel</label>
+        <input id="pf-titel" required maxlength="100" value="${esc(e.titel || '')}" placeholder="Zum Beispiel: Wartungsplan 2027 für die Lüftungsanlagen">
+        <label for="pf-worum">Worum es geht (Auftrag für die Gruppe und die KI)</label>
+        <textarea id="pf-worum" rows="6" required maxlength="4000" placeholder="Was soll geklärt oder erstellt werden? Welche Unterlagen gehören dazu (mit Dokumentnummer, z. B. 04.03.01.018)?">${esc(e.worum || '')}</textarea>
+        <label for="pf-abgabe">Was herauskommen soll <small class="muted">(optional, ein Punkt je Zeile)</small></label>
+        <textarea id="pf-abgabe" rows="4" maxlength="3000" placeholder="Zum Beispiel: Tabelle mit allen Anlagen und Terminen&#10;Kurze Begründung je Termin mit Quelle">${esc(e.abgabe || '')}</textarea>
+        <div class="pf-row">
+          <label>Fertig bis <small class="muted">(optional)</small><input type="date" id="pf-due" value="${esc(deToIso(e.due))}"></label>
+          <label>Aufwand <small class="muted">(optional)</small><input id="pf-aufwand" maxlength="80" value="${esc(e.aufwand || '')}" placeholder="z. B. rund 2 Stunden"></label>
+          ${admin ? `<label>Federführend<select id="pf-person" required><option value="">bitte wählen</option>${S.personen.map(x => `<option value="${x.nr}" ${x.nr === lead ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>`
+            : `<span class="pf-lead"><span class="muted small">Federführend</span><br>${personLink(lead)}</span>`}
+        </div>
+        <fieldset class="pf-bet"><legend>Beteiligt <small class="muted">(optional)</small></legend>
+          ${S.personen.map(x => `<label><input type="checkbox" name="pf-bet" value="${x.nr}" ${(e.beteiligt || []).map(Number).includes(x.nr) ? 'checked' : ''}> ${personDot(x.nr)}${esc(x.name)}</label>`).join('')}</fieldset>
+        <div class="btnrow"><button class="btn primary">${edit ? 'Änderungen speichern' : 'Projekt anlegen'}</button>
+          <a class="btn" href="${edit ? '#/projekt/' + p.id : '#/projekte'}">Abbrechen</a>
+          ${canDelete ? '<button type="button" class="btn danger" id="pf-del">Projekt löschen</button>' : ''}</div>
+        ${edit && !canDelete ? '<p class="hint small">Löschen geht nur, solange der KI-Agent das Projekt noch nicht bearbeitet hat.</p>' : ''}
+      </form></section>`;
+    $('#pf-titel').focus();
+    const form = $('#pf-form');
+    const workerHint = err => err.status === 403 && !admin
+      ? 'Der Login-Dienst lässt das noch nicht zu. Das Admin-Konto muss den Worker einmal neu einfügen und deployen (worker/EINRICHTEN.md). (' + err.message + ')' : err.message;
+    form.onsubmit = async ev => {
+      ev.preventDefault();
+      const val = id => $(id).value.trim();
+      const person = admin ? +$('#pf-person').value || null : lead;
+      if (!val('#pf-titel')) return toast('Bitte einen Titel angeben.');
+      if (!val('#pf-worum')) return toast('Bitte kurz beschreiben, worum es geht.');
+      if (!person) return toast('Bitte die federführende Person wählen.');
+      const neu = {
+        titel: val('#pf-titel').replace(/\s+/g, ' ').slice(0, 100), worum: val('#pf-worum').slice(0, 4000), abgabe: val('#pf-abgabe').slice(0, 3000),
+        due: isoToDe($('#pf-due').value), aufwand: val('#pf-aufwand').slice(0, 80),
+        beteiligt: $$('input[name="pf-bet"]:checked').map(x => +x.value).filter(n => n !== person)
+      };
+      form.classList.add('busy');
+      const now = new Date().toISOString();
+      try {
+        if (!edit) {
+          const id = await Ablage.status.mutate(data => {
+            const used = Object.keys(data.projekte).filter(k => /^G\d+$/.test(k)).map(k => +k.slice(1));
+            const nid = 'G' + String(Math.max(0, ...used) + 1).padStart(2, '0');
+            data.projekte[nid] = { person, status: 'offen', runde: 0, ergebnis: [], hinweis: '', feedback: [],
+              verlauf: [{ datum: now, von: me.name, art: 'neu', text: 'Projekt auf der Webseite angelegt' }],
+              eigen: Object.assign(neu, { von: me.name, am: now, ordner: `${nid}_${slug(neu.titel.split(':')[0])}` }) };
+            return nid;
+          }, `Status neu: Projekt „${neu.titel.slice(0, 60)}“ angelegt`);
+          syncAssign();
+          // Projektordner in der Ablage der federführenden Person; schlägt das fehl, legt ihn der Agent an
+          try { await Ablage.github.mkdir('Person_' + person, projFolder(PROJ[id])); } catch (err) { /* nicht nötig */ }
+          toast(`Projekt ${id} angelegt.`);
+          location.hash = '#/projekt/' + id;
+        } else {
+          const NAMES = { titel: 'Titel', worum: 'Beschreibung', abgabe: 'Was herauskommen soll', due: 'Frist', aufwand: 'Aufwand', beteiligt: 'Beteiligte' };
+          const changed = Object.keys(NAMES).filter(k => JSON.stringify(neu[k] || (k === 'beteiligt' ? [] : '')) !== JSON.stringify(e[k] || (k === 'beteiligt' ? [] : '')));
+          const moved = person !== p.person;
+          if (!changed.length && !moved) { location.hash = '#/projekt/' + p.id; return; }
+          const what = changed.map(k => NAMES[k]).concat(moved ? ['Federführung an ' + PERS[person].name] : []).join(', ');
+          await Ablage.status.update(p.id, x => {
+            x.eigen = Object.assign({}, x.eigen, neu);
+            x.person = person;
+            x.verlauf.push({ datum: now, von: me.name, art: 'geaendert', text: 'Angaben geändert: ' + what });
+          }, `Status ${p.id}: ${p.id} Angaben geändert (${what.slice(0, 60)})`);
+          syncAssign(); toast('Gespeichert.'); location.hash = '#/projekt/' + p.id;
+        }
+      } catch (err) { toast(workerHint(err), 8000); }
+      form.classList.remove('busy');
+    };
+    const del = $('#pf-del');
+    if (del) del.onclick = async () => {
+      if (!await ask('Projekt löschen', [], 'Löschen', `Projekt ${p.id} „${p.titel}“ wirklich löschen? Hinweise und Verlauf gehen dabei verloren; Dateien in der Ablage bleiben.`)) return;
+      form.classList.add('busy');
+      try {
+        await Ablage.status.mutate(data => { delete data.projekte[p.id]; }, `Status ${p.id}: Projekt ${p.id} gelöscht`);
+        syncAssign(); toast(`Projekt ${p.id} gelöscht.`); location.hash = '#/projekte';
+      } catch (err) { toast(workerHint(err), 8000); form.classList.remove('busy'); }
+    };
   }
 
   // ------------------------------------------------------------------ Statuspanel je Projekt
