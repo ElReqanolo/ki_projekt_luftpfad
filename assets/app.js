@@ -151,7 +151,10 @@
         <ol class="timeline">${A.pruefung.map(t => ({ ...t, person: (PROJ[t.id] || {}).person })).map(t => `<li class="${COLORS[t.person] || ''}">
           <time>${esc((PROJ[t.id] || {}).due ? PROJ[t.id].due.slice(0, 6) : '')}</time>
           <a href="#/projekt/${t.id}"><b>${esc(t.t.split(',')[0])}</b> ${esc(t.t.split(', ').slice(1).join(', '))}</a>
-          <span class="who"><span data-st="${t.id}"></span>${t.person ? personDot(t.person) + esc(PERS[t.person].name) : '<span class="muted">noch nicht zugeteilt</span>'}</span></li>`).join('')}</ol>` : ''}
+          <span class="who"><span data-st="${t.id}"></span>${t.person ? personDot(t.person) + esc(PERS[t.person].name) : '<span class="muted">noch nicht zugeteilt</span>'}</span></li>`).join('')}${(f => f ? `<li class="fo-alle">
+          <time>${esc(f.due.slice(0, 6))}</time>
+          <a href="#/projekt/${f.id}"><b>Präsentation</b> ${esc(f.titel)}</a>
+          <span class="who"><span data-st="${f.id}"></span>alle fünf, jede Person ihren Teil</span></li>` : '')(PROJ['PL-FOLIEN'])}</ol>` : ''}
         <h3>Was erwartet ist</h3>
         <ul class="claims">${A.erwartet.map(li).join('')}</ul>
         <h3>Freiwillige Übungen</h3>

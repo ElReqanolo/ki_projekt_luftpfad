@@ -151,6 +151,7 @@ a.q:hover { background: var(--navy); color: #fff; }
 .timeline b { margin-right: .35em; color: var(--c); }
 .timeline .who { color: var(--muted); font-size: .9rem; display: inline-flex; gap: .35em; align-items: center; white-space: nowrap; }
 .timeline .who .dot { background: var(--c); }
+.timeline li.fo-alle { --c: var(--ink); }
 
 /* ----- Seitenköpfe */
 .page-head { border-bottom: 1px solid var(--rule); padding-bottom: 1.2rem; position: relative; }
