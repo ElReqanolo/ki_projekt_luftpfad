@@ -553,7 +553,26 @@ pre.text mark { background: #ffe27a; color: #0d2b48; box-shadow: 0 0 0 2px #ffe2
 .nowrap { white-space: nowrap; }
 .warn-note { background: var(--danger-bg); color: var(--danger); padding: .5rem .7rem; border-radius: 4px; }
 /* Editor */
-.fo-edit { display: grid; grid-template-columns: minmax(340px, 1fr) minmax(380px, 1.25fr); gap: 1.2rem; align-items: start; }
+.fo-panel { position: relative; }
+.fo-edit { display: grid; grid-template-columns: minmax(420px, 1.6fr) minmax(320px, 1fr); gap: 1.2rem; align-items: start; }
+.fo-form-h { margin: 0 0 .6rem; font-size: 1rem; }
+/* Direkt auf der Folie schreiben */
+.fo-ed { cursor: text; outline: .1cqw dashed transparent; outline-offset: .1cqw; border-radius: .2cqw; transition: outline-color .15s, background-color .15s; }
+.fo-ml { white-space: pre-wrap; }
+.fo-slide:hover .fo-ed { outline-color: rgba(63, 167, 201, .7); }
+.fo-ed:focus { outline: .2cqw solid #3FA7C9; background: rgba(63, 167, 201, .12); }
+.fo-dunkel .fo-ed:focus, .fo-ed[style*="color:#FFFFFF"]:focus { background: rgba(255, 255, 255, .14); }
+.fo-ed:empty { display: inline-block; min-width: 3em; }
+.fo-ed:empty::before { content: attr(data-ph); opacity: .5; font-style: italic; font-weight: 400; }
+.fo-wahl { cursor: pointer; text-decoration: underline dotted; text-underline-offset: .2cqw; border-radius: .2cqw; }
+.fo-wahl:hover, .fo-wahl:focus { outline: .2cqw solid #3FA7C9; outline-offset: .1cqw; }
+.fo-menu { position: absolute; z-index: 30; display: flex; flex-direction: column; min-width: 14rem; background: var(--panel); border: 1.5px solid var(--rule); border-radius: 6px; box-shadow: var(--shadow); padding: .25rem; }
+.fo-menu button { font: inherit; text-align: left; background: none; border: 0; padding: .45rem .6rem; border-radius: 4px; color: var(--ink); cursor: pointer; }
+.fo-menu button:hover, .fo-menu button:focus { background: var(--rule); outline: none; }
+.fo-menu button[aria-checked="true"] { font-weight: 700; }
+.fo-klick { cursor: pointer; }
+.fo-klick:hover .fo-slide, .fo-klick:focus .fo-slide { box-shadow: 0 0 0 2px #3FA7C9, var(--shadow); }
+.fo-klick:focus { outline: none; }
 .fo-prev { position: sticky; top: .8rem; max-height: calc(100vh - 1.6rem); overflow: auto; display: flex; flex-direction: column; gap: .8rem; }
 .fo-prev-in { display: flex; flex-direction: column; gap: .8rem; }
 .fo-form fieldset { border: 1.5px solid var(--rule); border-radius: var(--radius); padding: .8rem 1rem 1rem; margin: 0 0 1rem; display: flex; flex-direction: column; gap: .55rem; }

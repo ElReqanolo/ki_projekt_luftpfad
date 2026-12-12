@@ -1023,7 +1023,7 @@
     return FO.laden;
   }
   const foNamen = () => Object.fromEntries(Object.values(FO.teile).map(t => [t.k, PERS[t.person] ? PERS[t.person].name : 'Person ' + t.k]));
-  const foDeck = over => Folien.deck({ teile: Object.values(FO.teile).map(t => over && over.k === t.k ? over.daten : t.daten), namen: foNamen() });
+  const foDeck = (over, edit) => Folien.deck({ teile: Object.values(FO.teile).map(t => over && over.k === t.k ? over.daten : t.daten), namen: foNamen(), edit });
   const foCanEdit = t => { const me = Ablage.auth.user(); return Ablage.auth.enabled() ? !!(me && (me.role === 'admin' || me.person === t.person)) : !!Ablage.token(); };
   // Hochgeladene Bilder (Bildschirmfotos) als Objekt-Adresse; nach dem Laden wird neu gezeichnet
   function foBild(pfad, redraw) {
@@ -1102,6 +1102,13 @@
     redraw();
     $('#fo-pptx', el).onclick = e => foPptx(e.currentTarget);
     $$('[data-fo-edit]', el).forEach(b => { b.onclick = () => foEditor(el, p, FO.teile[b.dataset.foEdit]); });
+    // Klick auf eine Folie des eigenen Teils öffnet sie zum Bearbeiten
+    const grid = $('#fo-grid', el);
+    const ownFig = x => { const f = x.closest && x.closest('.fo-fig[data-teil]'); return f && f.dataset.teil && foCanEdit(FO.teile[f.dataset.teil]) ? f : null; };
+    grid.onclick = e => { const f = ownFig(e.target); if (f) foEditor(el, p, FO.teile[f.dataset.teil], +$('.fo-slide', f).dataset.nr); };
+    grid.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && ownFig(e.target)) { e.preventDefault(); e.target.click(); } };
+    const markOwn = () => $$('.fo-fig[data-teil]', grid).forEach(f => { if (ownFig(f)) { f.classList.add('fo-klick'); f.tabIndex = 0; f.title = 'Klicken, um diese Folie direkt zu bearbeiten'; } });
+    markOwn(); new MutationObserver(markOwn).observe(grid, { childList: true });
     const reload = async () => { await foLoad(true); foPanel(el, p); };
     $$('[data-fo-fertig]', el).forEach(cb => {
       cb.onchange = async () => {
@@ -1152,7 +1159,7 @@
     p.zusatz = (p.zusatz || []).filter(z => z && (String(z.titel || '').trim() || String(z.text || '').trim()));
     return d;
   }
-  function foEditor(panel, proj, t) {
+  function foEditor(panel, proj, t, startNr) {
     const orig = foNorm(JSON.parse(JSON.stringify(t.daten)));
     const d = JSON.parse(JSON.stringify(orig));
     let neuesBild = null; // {file, url, w, h}
@@ -1170,9 +1177,11 @@
     const name = foNamen()[t.k];
     panel.innerHTML = `
       <div class="row-between"><h2>Teil ${t.k} bearbeiten <small>${esc(name)}</small></h2><button class="btn" type="button" id="fo-close">Zurück ohne Speichern</button></div>
-      <p class="hint">Links ändern, rechts sehen Sie die Folien so, wie sie in der PowerPoint erscheinen. Zu jeder Zahl und Aussage aus einer Unterlage gehört die Dokumentnummer mit Seite, Abschnitt oder Tabellenblatt direkt auf die Folie (Prüfungsblatt S. 3). Beim Speichern fragt die Seite, was Sie geändert haben.</p>
+      <p class="hint">Klicken Sie direkt in einen Text auf der Folie und schreiben Sie los; das Urteil wählen Sie mit einem Klick auf „Urteil“. Rechts stehen alle Felder noch einmal als Formular, dort auch Zeilen im Rechenweg, Kacheln, Zusatzkästen, das Bild und die Notizen für den Vortrag. Zu jeder Zahl und Aussage aus einer Unterlage gehört die Dokumentnummer mit Seite, Abschnitt oder Tabellenblatt direkt auf die Folie (Prüfungsblatt S. 3). Beim Speichern fragt die Seite, was Sie geändert haben, und trägt es ins Änderungsprotokoll ein.</p>
       <div class="fo-edit">
+        <div class="fo-prev"><div class="fo-prev-in" id="fo-prev"></div><ul class="fo-todo" id="fo-probleme"></ul></div>
         <form class="fo-form" id="fo-form" autocomplete="off">
+          <h3 class="fo-form-h">Alle Felder als Formular</h3>
           <fieldset><legend>Folie ${t.k * 2}: Ergebnis</legend>
             ${inp('ergebnis.titel', 'Titel', L.titel)}${inp('ergebnis.untertitel', 'Untertitel (die Frage des Teils)', L.untertitel)}
             <div class="fo-2">${inp('ergebnis.wert', 'Die Zahl', L.wert)}${inp('ergebnis.wertQuelle', 'Quelle zur Zahl', L.wertQuelle)}</div>
@@ -1203,18 +1212,28 @@
           <fieldset><legend>Folie 12: Ihre Zeile in der Tabelle zum KI-Einsatz</legend>
             ${inp('kiZeile.werkzeug', 'Werkzeug', L.werkzeug)}${inp('kiZeile.wofuer', 'Wofür', L.wofuer, { rows: 2 })}${inp('kiZeile.wieGeprueft', 'Wie geprüft', L.wieGeprueft, { rows: 3 })}
           </fieldset>
-          <div class="fo-save"><span id="fo-state" class="muted small"></span><button class="btn primary" type="submit">Speichern …</button></div>
         </form>
-        <div class="fo-prev"><div class="fo-prev-in" id="fo-prev"></div><ul class="fo-todo" id="fo-probleme"></ul></div>
-      </div>`;
+      </div>
+      <div class="fo-save"><span id="fo-state" class="muted small"></span><button class="btn primary" type="submit" form="fo-form">Speichern …</button></div>`;
     panel.scrollIntoView({ block: 'start' });
     const form = $('#fo-form', panel), prev = $('#fo-prev', panel);
-    const view = () => {
-      const w = foNorm(JSON.parse(JSON.stringify(d)));
-      if (neuesBild) w.pruefung.bild = { pfad: '__neu__', w: neuesBild.w, h: neuesBild.h, alt: neuesBild.alt };
-      const all = foDeck({ k: t.k, daten: w });
+    // Stand zum Speichern (leere Zeilen fallen weg)
+    const werte = () => foNorm(JSON.parse(JSON.stringify(d)));
+    // Folien neu zeichnen; Zeilen, Kacheln und Zusätze behalten ihre Nummer im Formular (_i), damit Klicks auf der Folie das richtige Feld treffen
+    const render = () => {
+      const v = JSON.parse(JSON.stringify(d));
+      v.ergebnis.rechenweg.forEach((r, i) => { r._i = i; }); v.ergebnis.kacheln.forEach((k, i) => { k._i = i; }); v.pruefung.zusatz.forEach((z, i) => { z._i = i; });
+      foNorm(v);
+      v.ergebnis.rechenweg = d.ergebnis.rechenweg.map((r, i) => Object.assign({ _i: i }, r)).filter(r => String(r.schritt || '').trim() || String(r.rechnung || '').trim() || String(r.quelle || '').trim());
+      if (neuesBild) v.pruefung.bild = { pfad: '__neu__', w: neuesBild.w, h: neuesBild.h, alt: neuesBild.alt };
+      const all = foDeck({ k: t.k, daten: v }, t.k);
       const mine = all.filter(s => s.teil === t.k).concat(all.filter(s => s.typ === 'ki'));
       prev.innerHTML = foSlidesHtml(mine, view, 'gross', p => (p === '__neu__' ? (neuesBild ? neuesBild.url : '') : foBild(p, view)));
+    };
+    const view = () => { render(); return status(); };
+    const status = () => {
+      const w = werte();
+      if (neuesBild) w.pruefung.bild = { pfad: '__neu__', w: neuesBild.w, h: neuesBild.h, alt: neuesBild.alt };
       foCheck(prev);
       const pr = Folien.pruefen(w);
       $('#fo-probleme', panel).innerHTML = pr.map(x => `<li>${esc(x)}</li>`).join('');
@@ -1224,7 +1243,67 @@
       });
       const changed = foChanges(orig, w);
       $('#fo-state', panel).textContent = changed.length ? `Geändert: ${changed.map(c => c[1]).join(', ')}` : 'Noch nichts geändert.';
+      if (neuesBild) w.pruefung.bild = null;
       return w;
+    };
+    // ---- Direkt auf der Folie schreiben
+    const plain = (x, ml) => { const v = x.innerText.replace(/\u00a0/g, ' ').replace(/\r/g, ''); return ml ? v.replace(/\n$/, '') : v.replace(/\n+/g, ' '); };
+    const syncForm = (path, v) => { const f = form.querySelector(`[data-p="${path}"]`); if (f && f !== document.activeElement) { if (f.type === 'checkbox') f.checked = !!v; else f.value = v; } };
+    let stTimer;
+    prev.addEventListener('input', e => {
+      const x = e.target.closest && e.target.closest('.fo-ed'); if (!x) return;
+      const v = plain(x, x.classList.contains('fo-ml'));
+      setP(d, x.dataset.f, v); syncForm(x.dataset.f, v);
+      x.classList.toggle('fo-leer', !v);
+      if (!v && x.innerHTML) x.innerHTML = '';
+      clearTimeout(stTimer); stTimer = setTimeout(status, 150);
+    });
+    prev.addEventListener('keydown', e => {
+      const x = e.target.closest && e.target.closest('.fo-ed');
+      if (x) {
+        if (e.key === 'Escape') { e.preventDefault(); x.blur(); }
+        else if (e.key === 'Enter') { e.preventDefault(); if (x.classList.contains('fo-ml') && !e.ctrlKey && !e.metaKey) document.execCommand('insertText', false, '\n'); else x.blur(); }
+        return;
+      }
+      const wv = e.target.closest && e.target.closest('.fo-wahl');
+      if (wv && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); wahl(wv); }
+    });
+    prev.addEventListener('paste', e => {
+      const x = e.target.closest && e.target.closest('.fo-ed'); if (!x) return;
+      e.preventDefault();
+      let v = (e.clipboardData || window.clipboardData).getData('text/plain') || '';
+      if (!x.classList.contains('fo-ml')) v = v.replace(/\s*\n\s*/g, ' ');
+      document.execCommand('insertText', false, v);
+    });
+    prev.addEventListener('drop', e => { if (e.target.closest && e.target.closest('.fo-ed')) e.preventDefault(); });
+    // Nach dem Verlassen eines Feldes neu zeichnen (Zeilenumbrüche, leere Felder), außer es geht direkt im nächsten Feld weiter
+    prev.addEventListener('focusout', e => {
+      if (!(e.target.closest && e.target.closest('.fo-ed'))) return;
+      const n = e.relatedTarget;
+      if (n && n.closest && (n.closest('.fo-ed') || n.closest('.fo-menu'))) return;
+      setTimeout(() => { if (!prev.contains(document.activeElement) || !document.activeElement.closest('.fo-ed')) view(); }, 0);
+    });
+    prev.addEventListener('click', e => { const wv = e.target.closest && e.target.closest('.fo-wahl'); if (wv) wahl(wv); });
+    // Urteil auf der Folie wählen
+    const wahl = anchor => {
+      $$('.fo-menu', panel).forEach(m => m.remove());
+      const path = anchor.dataset.wahl, cur = getP(d, path) || '';
+      const m = document.createElement('div');
+      m.className = 'fo-menu'; m.setAttribute('role', 'menu');
+      m.innerHTML = [['', 'noch offen']].concat(Object.entries(Folien.URTEILE).map(([k, u]) => [k, u.label])).map(([k, l]) => `<button type="button" role="menuitemradio" aria-checked="${k === cur}" data-v="${k}">${esc(l)}</button>`).join('');
+      const r = anchor.getBoundingClientRect(), pr = panel.getBoundingClientRect();
+      m.style.left = (r.left - pr.left) + 'px'; m.style.top = (r.bottom - pr.top + 4) + 'px';
+      panel.appendChild(m);
+      const zu = () => { m.remove(); document.removeEventListener('mousedown', aussen, true); };
+      const aussen = ev => { if (!m.contains(ev.target)) zu(); };
+      document.addEventListener('mousedown', aussen, true);
+      m.onkeydown = ev => { if (ev.key === 'Escape') { zu(); anchor.focus(); } };
+      m.onclick = ev => {
+        const b = ev.target.closest('button'); if (!b) return;
+        setP(d, path, b.dataset.v); syncForm(path, b.dataset.v); zu(); view();
+        const nw = prev.querySelector(`[data-wahl="${path}"]`); if (nw) nw.focus();
+      };
+      (m.querySelector('[aria-checked="true"]') || m.firstElementChild).focus();
     };
     const showBild = () => {
       const b = neuesBild || d.pruefung.bild;
@@ -1289,6 +1368,7 @@
       panel.classList.remove('busy');
     };
     showBild(); view();
+    if (startNr) { const s = prev.querySelector(`.fo-slide[data-nr="${startNr}"]`); if (s) s.scrollIntoView({ block: 'nearest' }); }
   }
   function foChanges(a, b) {
     return FO_FELDER.filter(([path]) => JSON.stringify(getP(a, path) == null ? '' : getP(a, path)) !== JSON.stringify(getP(b, path) == null ? '' : getP(b, path)));

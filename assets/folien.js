@@ -44,6 +44,11 @@
   const img = (x, y, w, h, src, alt) => ({ k: 'img', x, y, w, h, src, alt: alt || '' });
   const card = (x, y, w, h, o) => shape('roundRect', x, y, w, h, Object.assign({ adj: 2807, fill: C.weiss, line: C.linie, shadow: true }, o || {}));
   const leer = s => !String(s == null ? '' : s).trim();
+  // Direkt auf der Folie bearbeiten: ed ist true für den Teil, der gerade bearbeitet wird.
+  // f() hängt an einen Textlauf den Pfad seines Feldes; die HTML-Vorschau macht ihn dann editierbar.
+  const fld = (ed, path, ph, ml) => (ed ? { f: path, ph: ph || '', ml: !!ml } : {});
+  // Mehrzeiliges Feld: in der Folie je Zeile ein Absatz, beim Bearbeiten ein Lauf mit Zeilenumbrüchen
+  const mehr = (ed, path, ph, v, ro, po) => (ed ? [P(R(v, Object.assign({}, ro, fld(ed, path, ph, true))), po)] : lines(v).map(l => P(R(l, ro), po)));
 
   // Bild in einen Rahmen einpassen (Seitenverhältnis bleibt)
   function fit(x, y, w, h, iw, ih) {
@@ -53,10 +58,10 @@
   }
 
   // Kopf einer Inhaltsfolie: Titel, Untertitel, Namensschild der Person (Pflicht laut Prüfungsblatt)
-  function kopf(titel, untertitel, wer) {
+  function kopf(titel, untertitel, wer, ed, pre) {
     const els = [
-      text(0.6, 0.4, 9.0, 0.75, [P(R(titel, { sz: 32, b: true, c: C.dunkel }))], { ph: 'title', anchor: 'ctr', name: 'Titel' }),
-      text(0.6, 1.12, 12.13, 0.42, [P(R(untertitel, { sz: 15, c: C.grau }))], { ph: 'body', name: 'Untertitel' })
+      text(0.6, 0.4, 9.0, 0.75, [P(R(titel, Object.assign({ sz: 32, b: true, c: C.dunkel }, fld(ed, pre + '.titel', 'Titel'))))], { ph: 'title', anchor: 'ctr', name: 'Titel' }),
+      text(0.6, 1.12, 12.13, 0.42, [P(R(untertitel, Object.assign({ sz: 15, c: C.grau }, fld(ed, pre + '.untertitel', 'Untertitel'))))], { ph: 'body', name: 'Untertitel' })
     ];
     if (wer) {
       els.push(shape('roundRect', 9.7, 0.56, 2.35, 0.42, { adj: 50000, fill: C.hell, name: 'Namensschild' }));
@@ -88,33 +93,34 @@
     return { layout: 'titel', els, titel: RAHMEN.titel };
   }
 
-  function ergebnisFolie(t, wer) {
+  function ergebnisFolie(t, wer, ed) {
     const e = t.ergebnis || {};
-    const els = kopf(e.titel, e.untertitel, wer);
+    const F = (path, ph, o) => Object.assign({}, o, fld(ed, path, ph));
+    const els = kopf(e.titel, e.untertitel, wer, ed, 'ergebnis');
     // Ergebniskarte
     els.push(shape('roundRect', 0.6, 1.75, 3.95, 2.45, { adj: 3500, fill: C.dunkel, shadow: true, name: 'Ergebnis' }));
     els.push(text(0.85, 1.9, 3.45, 2.2, [
       P(R('ERGEBNIS', { sz: 10, b: true, c: C.hellblau, spc: 200 }), { after: 2 }),
-      P(R(e.wert, { sz: 40, b: true, c: C.weiss }), { after: 2 }),
-      ...lines(e.wertText).map(l => P(R(l, { sz: 13, c: C.weiss }), { after: 6 })),
-      P(R(e.wertQuelle, { sz: 10, b: true, c: C.hellblau }))
+      P(R(e.wert, F('ergebnis.wert', 'Zahl', { sz: 40, b: true, c: C.weiss })), { after: 2 }),
+      ...mehr(ed, 'ergebnis.wertText', 'Was die Zahl bedeutet', e.wertText, { sz: 13, c: C.weiss }, { after: 6 }),
+      P(R(e.wertQuelle, F('ergebnis.wertQuelle', 'Quelle zur Zahl', { sz: 10, b: true, c: C.hellblau })))
     ], { name: 'Ergebnistext' }));
     // Kacheln
     (e.kacheln || []).slice(0, LIMIT.kacheln).forEach((k, i) => {
-      const x = 0.6 + i * 2.025;
+      const x = 0.6 + i * 2.025, j = k._i != null ? k._i : i;
       els.push(shape('roundRect', x, 4.35, 1.925, 1.2, { adj: 4000, fill: C.hell, name: 'Kachel ' + (i + 1) }));
-      els.push(text(x + 0.17, 4.45, 1.6, 1.05, [P(R(k.wert, { sz: 22, b: true, c: C.dunkel }), { after: 3 }), ...lines(k.text).map(l => P(R(l, { sz: 10.5, c: C.grau })))], { name: 'Kacheltext ' + (i + 1) }));
+      els.push(text(x + 0.17, 4.45, 1.6, 1.05, [P(R(k.wert, F(`ergebnis.kacheln.${j}.wert`, 'Wert', { sz: 22, b: true, c: C.dunkel })), { after: 3 }), ...mehr(ed, `ergebnis.kacheln.${j}.text`, 'Text', k.text, { sz: 10.5, c: C.grau })], { name: 'Kacheltext ' + (i + 1) }));
     });
     // Rechenweg
     els.push(text(4.85, 1.72, 7.88, 0.3, [P(R('RECHENWEG', { sz: 10, b: true, c: C.blau, spc: 200 }))], { anchor: 'ctr', name: 'Rechenweg Kopf' }));
     const head = ['Schritt', 'Rechnung', 'Quelle'].map(h => ({ paras: [P(R(h, { sz: 11, b: true, c: C.weiss }))], fill: C.dunkel }));
     const rows = [{ h: 0.34, cells: head }].concat((e.rechenweg || []).slice(0, LIMIT.zeilen).map((r, i) => {
-      const f = !!r.fett, fill = f ? C.hell : i % 2 ? C.fast : C.weiss;
+      const f = !!r.fett, fill = f ? C.hell : i % 2 ? C.fast : C.weiss, z = 'ergebnis.rechenweg.' + (r._i != null ? r._i : i);
       return {
         h: 0.36, cells: [
-          { paras: [P(R(r.schritt, { sz: 11.5, b: f, c: C.text }))], fill },
-          { paras: [P(R(r.rechnung, { sz: 11.5, b: true, c: f ? C.dunkel : C.text }))], fill },
-          { paras: [P(R(r.quelle, { sz: 10, c: C.grau }))], fill }
+          { paras: [P(R(r.schritt, F(z + '.schritt', 'Schritt', { sz: 11.5, b: f, c: C.text })))], fill },
+          { paras: [P(R(r.rechnung, F(z + '.rechnung', 'Rechnung', { sz: 11.5, b: true, c: f ? C.dunkel : C.text })))], fill },
+          { paras: [P(R(r.quelle, F(z + '.quelle', 'Quelle', { sz: 10, c: C.grau })))], fill }
         ]
       };
     }));
@@ -122,31 +128,32 @@
     // Befund
     els.push(shape('roundRect', 0.6, 5.72, 12.13, 1.18, { adj: 6000, fill: C.hell, name: 'Befund' }));
     els.push(text(0.85, 5.8, 11.65, 1.04, [
-      P([R('Befund  ', { sz: 14, b: true, c: C.dunkel }), R(e.befund, { sz: 13, c: C.text })], { after: 3 }),
-      P(R(e.befundQuelle, { sz: 10, b: true, c: C.blau }))
+      P([R('Befund  ', { sz: 14, b: true, c: C.dunkel }), R(e.befund, F('ergebnis.befund', 'Befund in einem Satz', { sz: 13, c: C.text }))], { after: 3 }),
+      P(R(e.befundQuelle, F('ergebnis.befundQuelle', 'Quelle zum Befund', { sz: 10, b: true, c: C.blau })))
     ], { anchor: 'ctr', name: 'Befundtext' }));
     return { layout: 'inhalt', els, titel: e.titel };
   }
 
-  function pruefungFolie(t, wer, name) {
+  function pruefungFolie(t, wer, name, ed) {
     const p = t.pruefung || {};
-    const els = kopf(p.titel, p.untertitel, wer);
+    const F = (path, ph, o) => Object.assign({}, o, fld(ed, path, ph));
+    const els = kopf(p.titel, p.untertitel, wer, ed, 'pruefung');
     const u = URTEILE[p.urteil];
     // Antwort der KI
     els.push(card(0.6, 1.72, 5.9, 2.8, { name: 'Antwort der KI' }));
     els.push(shape('ellipse', 0.85, 1.92, 0.55, 0.55, { fill: C.hell, name: 'Kreis KI' }));
     els.push(img(0.97, 2.04, 0.31, 0.31, 'ki', 'Antwort der KI'));
     els.push(text(1.55, 1.92, 4.7, 0.55, [P(R('Antwort der KI', { sz: 18, b: true, c: C.dunkel }))], { anchor: 'ctr' }));
-    els.push(text(0.85, 2.65, 5.4, 1.75, lines(p.kiAntwort).map(l => P(R(l, { sz: 14, i: true, c: C.text }), { after: 6 })), { name: 'Antwort' }));
+    els.push(text(0.85, 2.65, 5.4, 1.75, mehr(ed, 'pruefung.kiAntwort', 'Antwort der KI, wörtlich', p.kiAntwort, { sz: 14, i: true, c: C.text }, { after: 6 }), { name: 'Antwort' }));
     // Prüfung an der Unterlage
     els.push(card(6.83, 1.72, 5.9, 2.8, { name: 'Geprüft' }));
     els.push(shape('ellipse', 7.08, 1.92, 0.55, 0.55, { fill: u ? u.farbe : C.grau, name: 'Kreis Urteil' }));
     els.push(img(7.2, 2.04, 0.31, 0.31, 'geprueft', 'Geprüft'));
     els.push(text(7.78, 1.92, 4.7, 0.55, [P(R('Geprüft an der Unterlage', { sz: 18, b: true, c: C.dunkel }))], { anchor: 'ctr' }));
     els.push(text(7.08, 2.65, 5.4, 1.75, [
-      P([R('Stelle  ', { sz: 12, b: true, c: C.dunkel }), R(p.stelle, { sz: 12, b: true, c: C.blau })], { after: 6 }),
-      P([R('Urteil  ', { sz: 15, b: true, c: C.dunkel }), u ? R(u.label, { sz: 15, b: true, c: u.farbe }) : R('fehlt noch, trägt ' + name + ' ein', { sz: 13, i: true, c: C.rot })], { after: 6 }),
-      ...lines(p.urteilText).filter(l => l.trim()).map(l => P(R(l, { sz: 12.5, c: C.text }), { after: 4 }))
+      P([R('Stelle  ', { sz: 12, b: true, c: C.dunkel }), R(p.stelle, F('pruefung.stelle', 'Dokumentnummer, Seite, Abschnitt', { sz: 12, b: true, c: C.blau }))], { after: 6 }),
+      P([R('Urteil  ', { sz: 15, b: true, c: C.dunkel }), u ? R(u.label, Object.assign({ sz: 15, b: true, c: u.farbe }, ed ? { wahl: 'pruefung.urteil' } : {})) : R(ed ? 'hier wählen' : 'fehlt noch, trägt ' + name + ' ein', Object.assign({ sz: 13, i: true, c: C.rot }, ed ? { wahl: 'pruefung.urteil' } : {}))], { after: 6 }),
+      ...(ed ? mehr(ed, 'pruefung.urteilText', 'Begründung: wie geprüft', p.urteilText, { sz: 12.5, c: C.text }, { after: 4 }) : lines(p.urteilText).filter(l => l.trim()).map(l => P(R(l, { sz: 12.5, c: C.text }), { after: 4 })))
     ], { name: 'Urteil' }));
     // Zusatz (z. B. wo gesucht, Entscheidung, Ort im Haus) und optional ein Bild
     const z = (p.zusatz || []).filter(x => !leer(x.titel) || !leer(x.text)).slice(0, LIMIT.zusatz);
@@ -154,7 +161,7 @@
     if (z.length || bild) {
       els.push(shape('roundRect', 0.6, 4.75, 12.13, 2.1, { adj: 5500, fill: C.hell, name: 'Zusatz' }));
       const tw = bild ? 7.9 : 11.65;
-      if (z.length) els.push(text(0.85, 4.9, tw, 1.8, z.map(x => P([R(x.titel ? x.titel + '  ' : '', { sz: 13.5, b: true, c: C.dunkel }), R(x.text, { sz: 13, c: C.text })], { after: 8 })), { anchor: 'ctr', name: 'Zusatztext' }));
+      if (z.length) els.push(text(0.85, 4.9, tw, 1.8, z.map((x, i) => { const j = 'pruefung.zusatz.' + (x._i != null ? x._i : i); return P(ed ? [R(x.titel, F(j + '.titel', 'Überschrift', { sz: 13.5, b: true, c: C.dunkel })), R('  ', { sz: 13.5 }), R(x.text, F(j + '.text', 'Text', { sz: 13, c: C.text }))] : [R(x.titel ? x.titel + '  ' : '', { sz: 13.5, b: true, c: C.dunkel }), R(x.text, { sz: 13, c: C.text })], { after: 8 }); }), { anchor: 'ctr', name: 'Zusatztext' }));
       if (bild) { const f = fit(8.95, 4.88, 3.6, 1.84, p.bild.w, p.bild.h); els.push(img(f.x, f.y, f.w, f.h, 'bild:' + p.bild.pfad, p.bild.alt || 'Bild')); }
     }
     return { layout: 'inhalt', els, titel: p.titel };
@@ -164,25 +171,26 @@
     const els = kopf('Wie wir KI eingesetzt haben', 'Werkzeug, Zweck und Art der Prüfung je Person, nach der Vorlage im Prüfungsblatt', null);
     const head = ['Wer', 'Werkzeug', 'Wofür', 'Wie geprüft'].map(h => ({ paras: [P(R(h, { sz: 12, b: true, c: C.weiss }))], fill: C.dunkel }));
     const rows = [{ h: 0.4, cells: head }].concat(d.teile.map((t, i) => {
-      const z = t.kiZeile || {}, fill = i % 2 ? C.fast : C.weiss, w = d.wer[i];
-      const cell = s => ({ paras: [P(R(s, { sz: 10.5, c: C.text }))], fill });
-      return { h: 0.7, cells: [{ paras: [P(R(w.name, { sz: 11, b: true, c: C.dunkel })), P(R('Teil ' + w.teil, { sz: 10.5, c: C.grau }))], fill }, cell(z.werkzeug), cell(z.wofuer), cell(z.wieGeprueft)] };
+      const z = t.kiZeile || {}, fill = i % 2 ? C.fast : C.weiss, w = d.wer[i], ed = +t.teil === d.edit;
+      const cell = (k, ph) => ({ paras: [P(R(z[k], Object.assign({ sz: 10.5, c: C.text }, fld(ed, 'kiZeile.' + k, ph))))], fill });
+      return { h: 0.7, cells: [{ paras: [P(R(w.name, { sz: 11, b: true, c: C.dunkel })), P(R('Teil ' + w.teil, { sz: 10.5, c: C.grau }))], fill }, cell('werkzeug', 'Werkzeug'), cell('wofuer', 'Wofür'), cell('wieGeprueft', 'Wie geprüft')] };
     }));
     els.push({ k: 'table', x: 0.6, y: 1.72, w: 12.13, h: 5.15, cols: [1.95, 2.45, 3.6, 4.13], rows, name: 'KI-Einsatz' });
     return { layout: 'inhalt', els, titel: 'Wie wir KI eingesetzt haben' };
   }
 
   // Aus den fünf Teil-Dateien die 12 Folien bauen: Titel, je Teil Ergebnis und Prüfung, KI-Tabelle
-  // d = { teile: [t1..t5], namen: {teil: 'Name'} }
+  // d = { teile: [t1..t5], namen: {teil: 'Name'}, edit: Nummer des Teils, der direkt auf der Folie bearbeitet wird (nur Vorschau) }
   function deck(d) {
     const teile = [1, 2, 3, 4, 5].map(n => d.teile.find(t => t && +t.teil === n) || leererTeil(n));
     const wer = teile.map(t => ({ teil: t.teil, name: (d.namen && d.namen[t.teil]) || 'Person ' + t.teil }));
     const slides = [Object.assign(titelFolie({ wer }), { typ: 'titel', notiz: d.titelNotiz || '' })];
     teile.forEach((t, i) => {
-      slides.push(Object.assign(ergebnisFolie(t, wer[i]), { typ: 'ergebnis', teil: t.teil, notiz: (t.ergebnis || {}).notiz || '' }));
-      slides.push(Object.assign(pruefungFolie(t, wer[i], wer[i].name), { typ: 'pruefung', teil: t.teil, notiz: (t.pruefung || {}).notiz || '' }));
+      const ed = d.edit != null && +t.teil === +d.edit;
+      slides.push(Object.assign(ergebnisFolie(t, wer[i], ed), { typ: 'ergebnis', teil: t.teil, notiz: (t.ergebnis || {}).notiz || '' }));
+      slides.push(Object.assign(pruefungFolie(t, wer[i], wer[i].name, ed), { typ: 'pruefung', teil: t.teil, notiz: (t.pruefung || {}).notiz || '' }));
     });
-    slides.push(Object.assign(kiFolie({ teile, wer }), { typ: 'ki', notiz: '' }));
+    slides.push(Object.assign(kiFolie({ teile, wer, edit: d.edit == null ? null : +d.edit }), { typ: 'ki', notiz: '' }));
     slides.forEach((s, i) => { s.nr = i + 1; if (s.layout === 'inhalt') s.els = s.els.concat(rahmenHtml(s.nr)); });
     return slides;
   }
@@ -231,8 +239,11 @@
   const pt = p => cq(p / 72);
   const pct = (v, of) => (v / of * 100).toFixed(4) + '%';
   function runHtml(r) {
+    const st = `font-size:${pt(r.sz || 14)};color:#${r.c || C.text};${r.b ? 'font-weight:700;' : ''}${r.i ? 'font-style:italic;' : ''}${r.spc ? `letter-spacing:${pt(r.spc / 100)};` : ''}`;
+    if (r.f) return `<span class="fo-ed${r.ml ? ' fo-ml' : ''}" contenteditable="true" spellcheck="true" role="textbox"${r.ml ? ' aria-multiline="true"' : ''} aria-label="${esc(r.ph)}" data-f="${esc(r.f)}" data-ph="${esc(r.ph)}" style="${st}">${esc(r.t)}</span>`;
+    if (r.wahl) return `<span class="fo-wahl" role="button" tabindex="0" data-wahl="${esc(r.wahl)}" title="Urteil wählen" style="${st}">${esc(r.t)} ▾</span>`;
     if (!r.t) return '';
-    return `<span style="font-size:${pt(r.sz || 14)};color:#${r.c || C.text};${r.b ? 'font-weight:700;' : ''}${r.i ? 'font-style:italic;' : ''}${r.spc ? `letter-spacing:${pt(r.spc / 100)};` : ''}">${esc(r.t)}</span>`;
+    return `<span style="${st}">${esc(r.t)}</span>`;
   }
   function parasHtml(paras) {
     return paras.map(p => {
