@@ -107,7 +107,9 @@
     document.body.classList.remove('nav-open'); $('.menu-btn').setAttribute('aria-expanded', 'false');
     const nav = view === 'person' ? 'person-' + a : view === 'projekt' ? 'projekte' : view === 'datei' ? 'dateien' : (view || 'home');
     $$('.nav a[data-nav]').forEach(x => x.toggleAttribute('aria-current', x.dataset.nav === nav));
-    const views = { '': home, firma, gebaeude, projekte, projekt: () => projekt(a), dateien, datei: () => datei(a, b), person: () => person(a, b), suche: () => suche(decodeURIComponent(a || '')), admin, notizen: () => notizen(a, b) };
+    const views = { '': home, firma, gebaeude, projekte, projekt: () => projekt(a), dateien, datei: () => datei(a, b), person: () => person(a, b), suche: () => suche(decodeURIComponent(a || '')), admin, notizen: () => notizen(a, b), folien: foVollbild };
+    const fp = $('#fo-page'); if (fp && view !== 'folien') fp.remove();
+    document.body.classList.toggle('fo-vollbild', view === 'folien');
     (views[view || ''] || home)();
     paintStatus();
     window.scrollTo(0, 0);
@@ -401,7 +403,7 @@
         <p class="folder"><a href="#/projekte">Projekte</a> / ${esc(p.kette)}</p>
         <h1><span class="pid">${esc(p.id)}</span> ${esc(p.titel)}</h1>
         <dl class="contact">
-          <div><dt>${p.zuteilbar ? 'Bearbeitet von' : 'Federführend'}</dt><dd>${personLink(p.person)}${p.zuteilbar ? ' <span id="assign"></span>' : ''}</dd></div>
+          <div><dt>${p.zuteilbar ? 'Bearbeitet von' : 'Federführend'}</dt><dd>${p.gemeinsam ? 'Alle fünf, jede Person ihren Teil' : personLink(p.person)}${p.zuteilbar ? ' <span id="assign"></span>' : ''}</dd></div>
           <div><dt>Beteiligt</dt><dd>${(p.persons || []).filter(n => n !== p.person).map(personLink).join(' ') || '–'}</dd></div>
           <div><dt>Fertig bis</dt><dd data-due="${p.id}">${dueText(p)}</dd></div>
           <div><dt>Aufwand</dt><dd>${esc(p.aufwand)}</dd></div>
@@ -479,6 +481,7 @@
   }
   function statusPanel(el, p) {
     if (!el || !p) return;
+    if (p.praesentation) return foPanel(el, p);
     const o = Ablage.status.get(p.id);
     const me = Ablage.auth.user();
     const isLead = me && (me.role === 'admin' || me.person === p.person);
@@ -989,6 +992,335 @@
     drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); uploadFiles(e.dataTransfer.files); };
     el.addEventListener('ablage-changed', refresh);
     refresh();
+  }
+
+  // ------------------------------------------------------------------ Gemeinsame Präsentation (PL-FOLIEN)
+  // Jede Person hat eine Datei ablage/Person_N/PL-FOLIEN_Praesentation/Folien_Teil_<k>.json mit ihren zwei Folien,
+  // ihrer Zeile auf der letzten Folie, ihren Verbesserungen für die KI und dem Änderungsprotokoll.
+  // Damit gelten die Rechte des Login-Dienstes: Jede Person ändert nur ihren Teil, das Admin-Konto alles.
+  const FO = { teile: null, bilder: {}, laden: null };
+  const FO_DIR = 'PL-FOLIEN_Praesentation';
+  const foOwner = k => +((Ablage.status.data && Ablage.status.get('PL' + k).person) || 0) || null;
+  async function foLoad(force) {
+    if (FO.laden && !force) return FO.laden;
+    FO.laden = (async () => {
+      const all = await Ablage.github.listAll();
+      const teile = {};
+      for (let k = 1; k <= 5; k++) {
+        const hits = all.filter(x => x.path === `${FO_DIR}/Folien_Teil_${k}.json`);
+        const own = foOwner(k);
+        const hit = hits.find(h => h.person === 'Person_' + own) || hits[0];
+        const person = hit ? +hit.person.split('_')[1] : own;
+        const pfad = `${Ablage.config.ablagePfad}/Person_${person || own}/${FO_DIR}/Folien_Teil_${k}.json`;
+        let daten = null;
+        if (hit) { try { daten = await Ablage.repoJson.read(pfad); } catch (e) { daten = null; } }
+        teile[k] = { k, person, pfad, neu: !daten, daten: daten || Folien.leererTeil(k) };
+      }
+      FO.teile = teile;
+      return teile;
+    })();
+    FO.laden.catch(() => { FO.laden = null; });
+    return FO.laden;
+  }
+  const foNamen = () => Object.fromEntries(Object.values(FO.teile).map(t => [t.k, PERS[t.person] ? PERS[t.person].name : 'Person ' + t.k]));
+  const foDeck = over => Folien.deck({ teile: Object.values(FO.teile).map(t => over && over.k === t.k ? over.daten : t.daten), namen: foNamen() });
+  const foCanEdit = t => { const me = Ablage.auth.user(); return Ablage.auth.enabled() ? !!(me && (me.role === 'admin' || me.person === t.person)) : !!Ablage.token(); };
+  // Hochgeladene Bilder (Bildschirmfotos) als Objekt-Adresse; nach dem Laden wird neu gezeichnet
+  function foBild(pfad, redraw) {
+    if (FO.bilder[pfad]) return FO.bilder[pfad] === 'laedt' ? '' : FO.bilder[pfad];
+    FO.bilder[pfad] = 'laedt';
+    Ablage.readRepo(pfad).then(b => { FO.bilder[pfad] = URL.createObjectURL(b); if (redraw) redraw(); }).catch(() => { FO.bilder[pfad] = ''; });
+    return '';
+  }
+  function foSlidesHtml(slides, redraw, cls, imgFn) {
+    return slides.map(s => `<figure class="fo-fig ${cls || ''}" data-teil="${s.teil || ''}">${Folien.html(s, { img: imgFn || (p => foBild(p, redraw)) })}
+      <figcaption><span>Folie ${s.nr}${s.teil ? ` · Teil ${s.teil} · ${esc(foNamen()[s.teil])}` : s.typ === 'titel' ? ' · Titel' : ' · alle fünf'}</span><span class="fo-warn" hidden></span></figcaption></figure>`).join('');
+  }
+  function foCheck(box) {
+    $$('.fo-fig', box).forEach(f => {
+      const bad = Folien.ueberlauf($('.fo-slide', f));
+      const w = $('.fo-warn', f); if (!w) return;
+      w.hidden = !bad.length; w.textContent = bad.length ? `Text zu lang: ${bad.join(', ')}` : '';
+    });
+  }
+  async function foPptx(btn) {
+    btn.disabled = true; toast('PowerPoint wird erstellt …', 60000);
+    try {
+      const slides = foDeck();
+      const blob = await Folien.pptx(slides, {
+        load: async p => { const r = await fetch('assets/praesentation/' + p); if (!r.ok) throw new Error(p + ' fehlt'); return new Uint8Array(await r.arrayBuffer()); },
+        bild: async p => ({ data: new Uint8Array(await (await Ablage.readRepo(p)).arrayBuffer()), ext: p.split('.').pop() }),
+        zip: makeZip
+      });
+      download(new Blob([blob], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' }), Folien.RAHMEN.dateiname + '.pptx');
+      toast('PowerPoint heruntergeladen.');
+    } catch (e) { toast('PowerPoint nicht erstellt: ' + e.message, 7000); }
+    btn.disabled = false;
+  }
+
+  async function foPanel(el, p) {
+    el.classList.add('fo-panel');
+    if (!FO.teile) el.innerHTML = '<h2>Gemeinsame Präsentation</h2><p class="hint">Folien werden geladen …</p>';
+    try { await foLoad(); } catch (e) { el.innerHTML = `<h2>Gemeinsame Präsentation</h2><p class="hint">Folien nicht geladen: ${esc(e.message)}</p>`; return; }
+    if (!document.body.contains(el)) return;
+    const o = Ablage.status.get(p.id), me = Ablage.auth.user();
+    const teile = Object.values(FO.teile);
+    const log = teile.flatMap(t => (t.daten.protokoll || []).map(x => Object.assign({ teil: t.k }, x))).sort((a, b) => String(b.datum).localeCompare(String(a.datum)));
+    const redraw = () => { const g = $('#fo-grid', el); if (g) { g.innerHTML = foSlidesHtml(foDeck(), redraw); foCheck(g); } };
+    el.innerHTML = `
+      <div class="row-between"><h2>Gemeinsame Präsentation <small>12 Folien</small></h2>${stBadge(o)}</div>
+      <p>Die Präsentation für die Abgabe am 17.12.2026 baut auf den abgenommenen Ergebnissen PL1 bis PL5 auf: Titelfolie, je Teil eine Folie mit Zahl, Rechenweg und Befund und eine Folie mit der geprüften Antwort der KI, am Ende die Tabelle zum KI-Einsatz. Jede Person bearbeitet ihren Teil; vor dem Speichern fragt die Seite, was geändert wurde, und schreibt es ins Änderungsprotokoll unten. Der KI-Agent überarbeitet die Folien ${AGENT_ZEIT} nach den Verbesserungen, die Sie unten eintragen.</p>
+      ${o.hinweis ? `<p class="ki-note">${esc(o.hinweis)}</p>` : ''}
+      <div class="btnrow"><button class="btn primary" type="button" id="fo-pptx">PowerPoint herunterladen (${Folien.RAHMEN.dateiname}.pptx)</button>
+        <a class="btn" href="#/folien">Vollbild und PDF</a></div>
+      <p class="hint small">Abgabe laut Prüfungsblatt: dieselbe Fassung als ${Folien.RAHMEN.dateiname}.pptx und ${Folien.RAHMEN.dateiname}.pdf im Ordner 91_Abgabe/Luftpfad_Anlagentechnik/. Das PDF am besten in PowerPoint mit „Speichern unter › PDF“ erzeugen, sonst über „Vollbild und PDF“.</p>
+      <h3>Die fünf Teile</h3>
+      <div class="fo-teile">${teile.map(t => {
+        const d = t.daten, probleme = Folien.pruefen(d), offen = (d.verbesserungen || []).filter(v => !v.erledigt), can = foCanEdit(t);
+        return `<article class="fo-teil ${COLORS[t.person] || ''}" id="fo-teil-${t.k}">
+          <header><h4>Teil ${t.k}: ${esc(Folien.TEILE[t.k])}</h4>${personLink(t.person)}
+            ${d.fertig ? '<span class="badge st-done">✓ Teil fertig</span>' : '<span class="badge st-offen">in Arbeit</span>'}</header>
+          ${probleme.length || (d.offen || []).length ? `<details class="acc"><summary>Noch zu tun (${probleme.length + (d.offen || []).length})</summary><ul class="fo-todo">${(d.offen || []).map(x => `<li>${esc(x)}</li>`).join('')}${probleme.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : '<p class="fo-ok">Alle Pflichtangaben laut Prüfungsblatt sind da.</p>'}
+          <div class="btnrow">${can ? `<button class="btn small primary" type="button" data-fo-edit="${t.k}">Folien bearbeiten</button>` : ''}
+            ${can ? `<label class="fo-done"><input type="checkbox" data-fo-fertig="${t.k}" ${d.fertig ? 'checked' : ''}> Mein Teil ist fertig</label>` : ''}</div>
+          <div class="fo-verb">
+            <h5>Verbesserungen für die KI ${offen.length ? `<span class="badge st-check">${offen.length} offen</span>` : ''}</h5>
+            ${(d.verbesserungen || []).length ? `<ul class="feedback">${d.verbesserungen.slice().reverse().map(v => `<li class="${v.erledigt ? 'fb-done' : 'fb-open'}"><div class="fb-head"><b>${esc(v.von)}</b> <span class="muted small">${fmtDT(v.datum)}</span><span class="badge ${v.erledigt ? 'st-done' : 'st-check'}">${v.erledigt ? 'eingearbeitet' : 'offen'}</span></div><p>${esc(v.text).replace(/\n/g, '<br>')}</p>${v.antwort ? `<p class="fb-answer"><b>Antwort der KI:</b> ${esc(v.antwort)}</p>` : ''}</li>`).join('')}</ul>` : ''}
+            ${can ? `<form class="fb-form" data-fo-verb="${t.k}"><label for="fo-v-${t.k}" class="vh">Verbesserung für Teil ${t.k}</label>
+              <textarea id="fo-v-${t.k}" rows="3" placeholder="Was soll die KI an den Folien von Teil ${t.k} verbessern? Zum Beispiel: Rechenweg kürzer, Urteil anders formulieren …"></textarea>
+              <div class="fb-row"><span class="muted small">Eingetragen als <b>${esc(me ? me.name : 'Token')}</b></span><button class="btn small">An die KI geben</button></div></form>`
+              : `<p class="hint small">${me ? `Verbesserungen für diesen Teil trägt ${esc(foNamen()[t.k])} ein.` : Ablage.auth.enabled() ? 'Zum Bearbeiten und für Verbesserungen bitte <button type="button" class="link" data-login>anmelden</button>.' : 'Zum Bearbeiten ein GitHub-Token in den <button type="button" class="link" data-settings-global>Ablage-Einstellungen</button> hinterlegen.'}</p>`}
+          </div></article>`;
+      }).join('')}</div>
+      <h3>Alle Folien</h3>
+      <p class="hint small">Ein rot gestrichelter Rahmen heißt: Der Text passt nicht in sein Feld und muss kürzer werden.</p>
+      <div class="fo-grid" id="fo-grid"></div>
+      <h3 id="fo-protokoll">Änderungsprotokoll <small>${log.length}</small></h3>
+      ${log.length ? `<div class="scroll"><table class="grid fo-log"><thead><tr><th>Wann</th><th>Wer</th><th>Teil</th><th>Was geändert</th></tr></thead><tbody>
+        ${log.map(x => `<tr><td class="nowrap">${fmtDT(x.datum)}</td><td>${esc(x.von)}</td><td>Teil ${x.teil}</td><td>${esc(x.was)}${(x.felder || []).length ? `<br><span class="muted small">Felder: ${esc(x.felder.join(', '))}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">Noch keine Änderungen.</p>'}
+      ${o.verlauf.length ? `<details class="acc"><summary>Verlauf des KI-Agenten (${o.verlauf.length})</summary><ol class="verlauf">${o.verlauf.slice().reverse().map(v => `<li><span class="muted small">${fmtDT(v.datum)}</span> <b>${esc(v.von || '')}</b> ${esc(v.text || v.art)}</li>`).join('')}</ol></details>` : ''}`;
+    redraw();
+    $('#fo-pptx', el).onclick = e => foPptx(e.currentTarget);
+    $$('[data-fo-edit]', el).forEach(b => { b.onclick = () => foEditor(el, p, FO.teile[b.dataset.foEdit]); });
+    const reload = async () => { await foLoad(true); foPanel(el, p); };
+    $$('[data-fo-fertig]', el).forEach(cb => {
+      cb.onchange = async () => {
+        const t = FO.teile[cb.dataset.foFertig], on = cb.checked, who = (Ablage.auth.user() || {}).name || 'Gruppe';
+        el.classList.add('busy');
+        try {
+          await Ablage.repoJson.update(t.pfad, d => { d.fertig = on; (d.protokoll = d.protokoll || []).push({ datum: new Date().toISOString(), von: who, was: on ? 'Teil als fertig markiert' : 'Markierung „fertig“ zurückgenommen', felder: [] }); },
+            `Ablage Person_${t.person}: Folien Teil ${t.k} ${on ? 'fertig' : 'wieder in Arbeit'}`, t.daten);
+          toast(on ? 'Teil als fertig markiert.' : 'Wieder in Arbeit.');
+        } catch (e) { toast(e.message, 6000); }
+        el.classList.remove('busy'); reload();
+      };
+    });
+    $$('[data-fo-verb]', el).forEach(f => {
+      f.onsubmit = async e => {
+        e.preventDefault();
+        const t = FO.teile[f.dataset.foVerb], text = $('textarea', f).value.trim(), who = (Ablage.auth.user() || {}).name || Ablage.LS.get('name', '') || 'Gruppe';
+        if (!text) { toast('Bitte zuerst eintragen, was verbessert werden soll.'); return; }
+        el.classList.add('busy');
+        try {
+          await Ablage.repoJson.update(t.pfad, d => {
+            const now = new Date().toISOString();
+            (d.verbesserungen = d.verbesserungen || []).push({ datum: now, von: who, text, erledigt: false });
+            (d.protokoll = d.protokoll || []).push({ datum: now, von: who, was: 'Verbesserung für die KI eingetragen: ' + (text.length > 140 ? text.slice(0, 140) + ' …' : text), felder: [] });
+          }, `Ablage Person_${t.person}: Verbesserung zu Folien Teil ${t.k}`, t.daten);
+          toast(`Gespeichert. Der KI-Agent arbeitet es ${AGENT_ZEIT} ein.`, 5000);
+        } catch (er) { toast(er.message, 6000); }
+        el.classList.remove('busy'); reload();
+      };
+    });
+  }
+
+  // ------------------------------------------------------------------ Folien eines Teils bearbeiten
+  // Einheiten, die beim Speichern einzeln verglichen und übernommen werden (Listen als Ganzes)
+  const FO_FELDER = [
+    ['ergebnis.titel', 'Titel (Ergebnisfolie)'], ['ergebnis.untertitel', 'Untertitel (Ergebnisfolie)'], ['ergebnis.wert', 'Zahl'], ['ergebnis.wertText', 'Text zur Zahl'],
+    ['ergebnis.wertQuelle', 'Quelle zur Zahl'], ['ergebnis.kacheln', 'Kacheln'], ['ergebnis.rechenweg', 'Rechenweg'], ['ergebnis.befund', 'Befund'], ['ergebnis.befundQuelle', 'Quelle zum Befund'],
+    ['ergebnis.notiz', 'Notizen Ergebnisfolie'], ['pruefung.titel', 'Titel (Prüffolie)'], ['pruefung.untertitel', 'Untertitel (Prüffolie)'], ['pruefung.kiAntwort', 'Antwort der KI'],
+    ['pruefung.stelle', 'Stelle in der Unterlage'], ['pruefung.urteil', 'Urteil'], ['pruefung.urteilText', 'Begründung des Urteils'], ['pruefung.zusatz', 'Zusatzkasten'], ['pruefung.bild', 'Bild'],
+    ['pruefung.notiz', 'Notizen Prüffolie'], ['kiZeile.werkzeug', 'KI-Tabelle: Werkzeug'], ['kiZeile.wofuer', 'KI-Tabelle: Wofür'], ['kiZeile.wieGeprueft', 'KI-Tabelle: Wie geprüft']
+  ];
+  const getP = (o, path) => path.split('.').reduce((x, k) => (x == null ? undefined : x[k]), o);
+  const setP = (o, path, v) => { const ks = path.split('.'), last = ks.pop(); const t = ks.reduce((x, k) => (x[k] = x[k] == null ? (/^\d+$/.test(k) ? [] : {}) : x[k]), o); t[last] = v; };
+  function foNorm(d) {
+    const e = d.ergebnis, p = d.pruefung;
+    e.kacheln = (e.kacheln || []).filter(k => k && (String(k.wert || '').trim() || String(k.text || '').trim()));
+    e.rechenweg = (e.rechenweg || []).filter(r => r && (String(r.schritt || '').trim() || String(r.rechnung || '').trim() || String(r.quelle || '').trim())).map(r => ({ schritt: r.schritt || '', rechnung: r.rechnung || '', quelle: r.quelle || '', fett: !!r.fett }));
+    p.zusatz = (p.zusatz || []).filter(z => z && (String(z.titel || '').trim() || String(z.text || '').trim()));
+    return d;
+  }
+  function foEditor(panel, proj, t) {
+    const orig = foNorm(JSON.parse(JSON.stringify(t.daten)));
+    const d = JSON.parse(JSON.stringify(orig));
+    let neuesBild = null; // {file, url, w, h}
+    const L = Folien.LIMIT;
+    const inp = (path, label, max, o = {}) => {
+      const v = getP(d, path) == null ? '' : getP(d, path);
+      const area = o.rows || String(v).length > 70;
+      return `<label class="fo-f ${o.cls || ''}"><span>${esc(label)}${max ? ` <small class="fo-cnt" data-max="${max}"></small>` : ''}</span>${area
+        ? `<textarea data-p="${path}" rows="${o.rows || 2}" ${max ? `data-max="${max}"` : ''}>${esc(v)}</textarea>`
+        : `<input data-p="${path}" value="${esc(v)}" ${max ? `data-max="${max}"` : ''}>`}${o.hint ? `<small>${esc(o.hint)}</small>` : ''}</label>`;
+    };
+    for (let i = 0; i < L.zeilen; i++) d.ergebnis.rechenweg[i] = d.ergebnis.rechenweg[i] || { schritt: '', rechnung: '', quelle: '', fett: false };
+    for (let i = 0; i < L.kacheln; i++) d.ergebnis.kacheln[i] = d.ergebnis.kacheln[i] || { wert: '', text: '' };
+    for (let i = 0; i < L.zusatz; i++) d.pruefung.zusatz[i] = d.pruefung.zusatz[i] || { titel: '', text: '' };
+    const name = foNamen()[t.k];
+    panel.innerHTML = `
+      <div class="row-between"><h2>Teil ${t.k} bearbeiten <small>${esc(name)}</small></h2><button class="btn" type="button" id="fo-close">Zurück ohne Speichern</button></div>
+      <p class="hint">Links ändern, rechts sehen Sie die Folien so, wie sie in der PowerPoint erscheinen. Zu jeder Zahl und Aussage aus einer Unterlage gehört die Dokumentnummer mit Seite, Abschnitt oder Tabellenblatt direkt auf die Folie (Prüfungsblatt S. 3). Beim Speichern fragt die Seite, was Sie geändert haben.</p>
+      <div class="fo-edit">
+        <form class="fo-form" id="fo-form" autocomplete="off">
+          <fieldset><legend>Folie ${t.k * 2}: Ergebnis</legend>
+            ${inp('ergebnis.titel', 'Titel', L.titel)}${inp('ergebnis.untertitel', 'Untertitel (die Frage des Teils)', L.untertitel)}
+            <div class="fo-2">${inp('ergebnis.wert', 'Die Zahl', L.wert)}${inp('ergebnis.wertQuelle', 'Quelle zur Zahl', L.wertQuelle)}</div>
+            ${inp('ergebnis.wertText', 'Was die Zahl bedeutet', L.wertText, { rows: 2 })}
+            <div class="fo-2">${[0, 1].map(i => `<div class="fo-box"><b>Kachel ${i + 1}</b>${inp(`ergebnis.kacheln.${i}.wert`, 'Wert', L.kWert)}${inp(`ergebnis.kacheln.${i}.text`, 'Text', L.kText, { rows: 2 })}</div>`).join('')}</div>
+            <div class="fo-rw"><b>Rechenweg</b> <small class="muted">höchstens ${L.zeilen} Zeilen; leere Zeilen fallen weg; „fett“ hebt das Ergebnis hervor</small>
+              <div class="fo-rw-h"><span>Schritt</span><span>Rechnung oder Wert</span><span>Quelle</span><span>fett</span></div>
+              ${d.ergebnis.rechenweg.map((r, i) => `<div class="fo-rw-r">
+                <input data-p="ergebnis.rechenweg.${i}.schritt" value="${esc(r.schritt)}" data-max="${L.schritt}" aria-label="Zeile ${i + 1} Schritt">
+                <input data-p="ergebnis.rechenweg.${i}.rechnung" value="${esc(r.rechnung)}" data-max="${L.rechnung}" aria-label="Zeile ${i + 1} Rechnung">
+                <input data-p="ergebnis.rechenweg.${i}.quelle" value="${esc(r.quelle)}" data-max="${L.quelle}" aria-label="Zeile ${i + 1} Quelle">
+                <input type="checkbox" data-p="ergebnis.rechenweg.${i}.fett" ${r.fett ? 'checked' : ''} aria-label="Zeile ${i + 1} fett"></div>`).join('')}</div>
+            ${inp('ergebnis.befund', 'Befund in einem Satz', L.befund, { rows: 3 })}${inp('ergebnis.befundQuelle', 'Quelle zum Befund', L.befundQuelle)}
+            ${inp('ergebnis.notiz', 'Notizen für den Vortrag (nur in der Referentenansicht)', L.notiz, { rows: 3 })}
+          </fieldset>
+          <fieldset><legend>Folie ${t.k * 2 + 1}: Antwort der KI geprüft</legend>
+            ${inp('pruefung.titel', 'Titel', L.titel)}${inp('pruefung.untertitel', 'Untertitel', L.untertitel)}
+            ${inp('pruefung.kiAntwort', 'Antwort der KI (wörtlich)', L.kiAntwort, { rows: 3 })}
+            ${inp('pruefung.stelle', 'Stelle in der Unterlage (Dokumentnummer, Seite, Abschnitt)', L.stelle)}
+            <label class="fo-f"><span>Urteil</span><select data-p="pruefung.urteil"><option value="">noch offen</option>${Object.entries(Folien.URTEILE).map(([k, u]) => `<option value="${k}" ${d.pruefung.urteil === k ? 'selected' : ''}>${esc(u.label)}</option>`).join('')}</select></label>
+            ${inp('pruefung.urteilText', 'Begründung des Urteils (wie geprüft)', L.urteilText, { rows: 3 })}
+            ${[0, 1, 2].map(i => `<div class="fo-box"><b>Zusatz ${i + 1}</b> <small class="muted">z. B. Wo gesucht, Entscheidung, Ort im Haus</small>${inp(`pruefung.zusatz.${i}.titel`, 'Überschrift', L.zTitel)}${inp(`pruefung.zusatz.${i}.text`, 'Text', L.zText, { rows: 2 })}</div>`).join('')}
+            <div class="fo-box"><b>Bild</b> <small class="muted">z. B. Bildschirmfoto aus dem 3D-Modell; PNG oder JPG, erscheint rechts im Zusatzkasten</small>
+              <div class="fo-bild" id="fo-bild"></div>
+              <label class="fo-f"><span>Bild wählen</span><input type="file" id="fo-bild-in" accept="image/png,image/jpeg"></label></div>
+            ${inp('pruefung.notiz', 'Notizen für den Vortrag', L.notiz, { rows: 3 })}
+          </fieldset>
+          <fieldset><legend>Folie 12: Ihre Zeile in der Tabelle zum KI-Einsatz</legend>
+            ${inp('kiZeile.werkzeug', 'Werkzeug', L.werkzeug)}${inp('kiZeile.wofuer', 'Wofür', L.wofuer, { rows: 2 })}${inp('kiZeile.wieGeprueft', 'Wie geprüft', L.wieGeprueft, { rows: 3 })}
+          </fieldset>
+          <div class="fo-save"><span id="fo-state" class="muted small"></span><button class="btn primary" type="submit">Speichern …</button></div>
+        </form>
+        <div class="fo-prev"><div class="fo-prev-in" id="fo-prev"></div><ul class="fo-todo" id="fo-probleme"></ul></div>
+      </div>`;
+    panel.scrollIntoView({ block: 'start' });
+    const form = $('#fo-form', panel), prev = $('#fo-prev', panel);
+    const view = () => {
+      const w = foNorm(JSON.parse(JSON.stringify(d)));
+      if (neuesBild) w.pruefung.bild = { pfad: '__neu__', w: neuesBild.w, h: neuesBild.h, alt: neuesBild.alt };
+      const all = foDeck({ k: t.k, daten: w });
+      const mine = all.filter(s => s.teil === t.k).concat(all.filter(s => s.typ === 'ki'));
+      prev.innerHTML = foSlidesHtml(mine, view, 'gross', p => (p === '__neu__' ? (neuesBild ? neuesBild.url : '') : foBild(p, view)));
+      foCheck(prev);
+      const pr = Folien.pruefen(w);
+      $('#fo-probleme', panel).innerHTML = pr.map(x => `<li>${esc(x)}</li>`).join('');
+      $$('input[data-max], textarea[data-max]', form).forEach(x => {
+        const n = x.value.length, max = +x.dataset.max, c = x.closest('label') && $('.fo-cnt', x.closest('label'));
+        x.classList.toggle('fo-lang', n > max); if (c) c.textContent = `${n}/${max}`;
+      });
+      const changed = foChanges(orig, w);
+      $('#fo-state', panel).textContent = changed.length ? `Geändert: ${changed.map(c => c[1]).join(', ')}` : 'Noch nichts geändert.';
+      return w;
+    };
+    const showBild = () => {
+      const b = neuesBild || d.pruefung.bild;
+      $('#fo-bild', panel).innerHTML = b ? `<span>${esc(neuesBild ? neuesBild.file.name : b.pfad.split('/').pop())}</span>
+        <label class="fo-f"><span>Beschreibung (für Screenreader)</span><input id="fo-bild-alt" value="${esc((neuesBild || b).alt || '')}"></label>
+        <button type="button" class="btn small" id="fo-bild-weg">Bild entfernen</button>` : '<span class="muted small">Kein Bild.</span>';
+      const alt = $('#fo-bild-alt', panel);
+      if (alt) alt.oninput = () => { if (neuesBild) neuesBild.alt = alt.value; else d.pruefung.bild.alt = alt.value; view(); };
+      const weg = $('#fo-bild-weg', panel);
+      if (weg) weg.onclick = () => { neuesBild = null; d.pruefung.bild = null; $('#fo-bild-in', panel).value = ''; showBild(); view(); };
+    };
+    let timer;
+    form.addEventListener('input', e => {
+      const x = e.target; if (!x.dataset.p) return;
+      setP(d, x.dataset.p, x.type === 'checkbox' ? x.checked : x.value);
+      clearTimeout(timer); timer = setTimeout(view, 120);
+    });
+    form.addEventListener('change', e => { const x = e.target; if (x.dataset.p) { setP(d, x.dataset.p, x.type === 'checkbox' ? x.checked : x.value); view(); } });
+    $('#fo-bild-in', panel).onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      if (!/^image\/(png|jpeg)$/.test(f.type)) { toast('Bitte ein PNG- oder JPG-Bild wählen.'); return; }
+      if (f.size > 8 * 1048576) { toast('Das Bild ist größer als 8 MB.'); return; }
+      const url = URL.createObjectURL(f), im = new Image();
+      im.onload = () => { neuesBild = { file: f, url, w: im.naturalWidth, h: im.naturalHeight, alt: (d.pruefung.bild && d.pruefung.bild.alt) || '' }; showBild(); view(); };
+      im.src = url;
+    };
+    $('#fo-close', panel).onclick = async () => {
+      if (foChanges(orig, view()).length || neuesBild) { if (!await ask('Änderungen verwerfen?', [], 'Verwerfen', 'Ihre Änderungen an den Folien sind noch nicht gespeichert.')) return; }
+      foPanel(panel, proj);
+    };
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const w = view();
+      const changes = foChanges(orig, w);
+      if (neuesBild && !changes.some(c => c[0] === 'pruefung.bild')) changes.push(['pruefung.bild', 'Bild']);
+      if (!changes.length) { toast('Es gibt nichts zu speichern.'); return; }
+      const lang = $$('.fo-warn', prev).filter(x => !x.hidden).length;
+      const was = await foWasDialog(changes.map(c => c[1]), lang);
+      if (!was) return;
+      if (was.length < 5) { toast('Bitte kurz beschreiben, was Sie geändert haben (mindestens 5 Zeichen).', 5000); return; }
+      const me = Ablage.auth.user(), who = me ? me.name : (Ablage.LS.get('name', '') || 'Gruppe');
+      panel.classList.add('busy');
+      try {
+        if (neuesBild) {
+          const z = n => String(n).padStart(2, '0'), d0 = new Date();
+          const fname = `${d0.getFullYear()}-${z(d0.getMonth() + 1)}-${z(d0.getDate())}_${z(d0.getHours())}${z(d0.getMinutes())}_${slug(neuesBild.file.name.replace(/\.[^.]+$/, '')) || 'bild'}.${neuesBild.file.type === 'image/png' ? 'png' : 'jpg'}`;
+          const person = `Person_${t.person}`, dir = `${FO_DIR}/bilder`;
+          const file = new File([neuesBild.file], fname, { type: neuesBild.file.type });
+          toast('Bild wird hochgeladen …', 60000);
+          await Ablage.github.upload(person, dir, file);
+          await Ablage.github.setMeta(person, { [`${dir}/${fname}`]: { herkunft: `Bild für Folie ${t.k * 2 + 1} der gemeinsamen Präsentation`, von: who, am: new Date().toLocaleDateString('de-DE') } });
+          w.pruefung.bild = { pfad: `${Ablage.config.ablagePfad}/${person}/${dir}/${fname}`, w: neuesBild.w, h: neuesBild.h, alt: neuesBild.alt || '' };
+        }
+        await Ablage.repoJson.update(t.pfad, fresh => {
+          for (const [path] of changes) setP(fresh, path, JSON.parse(JSON.stringify(getP(w, path) === undefined ? null : getP(w, path))));
+          (fresh.protokoll = fresh.protokoll || []).push({ datum: new Date().toISOString(), von: who, was, felder: changes.map(c => c[1]) });
+        }, `Ablage Person_${t.person}: Folien Teil ${t.k}: ${was.slice(0, 80)}`, t.daten);
+        toast('Gespeichert und im Änderungsprotokoll eingetragen.', 4000);
+        await foLoad(true);
+        foPanel(panel, proj);
+      } catch (er) { toast('Nicht gespeichert: ' + er.message, 7000); }
+      panel.classList.remove('busy');
+    };
+    showBild(); view();
+  }
+  function foChanges(a, b) {
+    return FO_FELDER.filter(([path]) => JSON.stringify(getP(a, path) == null ? '' : getP(a, path)) !== JSON.stringify(getP(b, path) == null ? '' : getP(b, path)));
+  }
+  // Pflichtfeld vor dem Hochladen: was wurde geändert (geht ins Änderungsprotokoll)
+  function foWasDialog(felder, lang) {
+    const d = $('#dlg'), me = Ablage.auth.user();
+    d.innerHTML = `<form method="dialog" class="dlg"><h2>Was haben Sie geändert?</h2>
+      <p>Ihre Angabe steht im Änderungsprotokoll der Präsentation, zusammen mit Ihrem Namen und der Uhrzeit.</p>
+      <p class="muted small">Geänderte Felder: ${esc(felder.join(', '))}</p>
+      ${lang ? `<p class="warn-note">Achtung: Auf ${lang} Folie${lang > 1 ? 'n' : ''} passt ein Text nicht in sein Feld. Sie können trotzdem speichern und später kürzen.</p>` : ''}
+      <label>Beschreibung der Änderung (Pflicht)<textarea name="was" rows="3" required minlength="5" placeholder="Zum Beispiel: Urteil eingetragen und Quelle zum Befund ergänzt."></textarea></label>
+      <p class="muted small">Eingetragen als <b>${esc(me ? me.name : Ablage.LS.get('name', '') || 'Gruppe')}</b></p>
+      <div class="btnrow"><button type="button" class="btn" data-cancel>Abbrechen</button><button value="ok" class="btn primary">Speichern und hochladen</button></div></form>`;
+    return new Promise(res => {
+      d.onclose = () => res(d.returnValue === 'ok' ? d.querySelector('[name="was"]').value.trim() : null);
+      d.returnValue = ''; d.showModal(); d.querySelector('textarea').focus();
+    });
+  }
+  // Vollbild: alle Folien untereinander, zum Durchklicken und zum Drucken als PDF
+  async function foVollbild() {
+    main.innerHTML = `<header class="page-head fo-nodruck"><p class="folder"><a href="#/projekt/PL-FOLIEN">PL-FOLIEN Gemeinsame Präsentation</a></p><h1>Präsentation</h1>
+      <p class="lead">Alle 12 Folien. „Drucken“ und als Ziel „Als PDF speichern“ wählen ergibt eine Folie je Seite im Format 16:9.</p>
+      <div class="btnrow"><button class="btn primary" id="fo-print" type="button">Drucken / als PDF speichern</button><button class="btn" id="fo-pptx2" type="button">PowerPoint herunterladen</button></div></header>
+      <div class="fo-voll" id="fo-voll"><p class="hint">Folien werden geladen …</p></div>`;
+    if (!$('#fo-page')) document.head.insertAdjacentHTML('beforeend', '<style id="fo-page">@page { size: 13.333in 7.5in; margin: 0; }</style>');
+    try { await Ablage.status.load(); await foLoad(); } catch (e) { $('#fo-voll').innerHTML = `<p class="hint">${esc(e.message)}</p>`; return; }
+    if (!location.hash.startsWith('#/folien')) return;
+    const draw = () => { const v = $('#fo-voll'); if (v) v.innerHTML = foDeck().map(s => Folien.html(s, { img: p => foBild(p, draw) })).join(''); };
+    draw();
+    $('#fo-print').onclick = () => print();
+    $('#fo-pptx2').onclick = e => foPptx(e.currentTarget);
   }
 
   // ------------------------------------------------------------------ Dialoge

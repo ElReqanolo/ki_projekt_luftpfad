@@ -169,6 +169,42 @@
       "zuteilbar": true
     },
     {
+      "id": "PL-FOLIEN",
+      "titel": "Gemeinsame Präsentation zur Prüfungsleistung",
+      "person": null,
+      "persons": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kette": "Prüfungsleistung",
+      "due": "17.12.2026",
+      "aufwand": "Pflicht, eine Präsentation mit höchstens zwölf Folien für alle fünf Teile",
+      "pruefung": true,
+      "blatt": "Prüfungsleistung_Luftpfad",
+      "gemeinsam": true,
+      "praesentation": true,
+      "worum": "Aus den Ergebnissen der fünf Teile entsteht eine gemeinsame Präsentation mit höchstens zwölf Folien, aus der die Firma am 18.12.2026 vorträgt; jede Person stellt ihren Teil dar. [[Prüfungsleistung_Luftpfad|S. 3, Abgabe]] [[Prüfungsleistung_Luftpfad|S. 3, So gehen Sie vor, 6.]]",
+      "fakten": [
+        "An jedem Teil steht der Name der Person, die ihn bearbeitet hat. [[Prüfungsleistung_Luftpfad|S. 4, Aufbau und Gestaltung]]",
+        "Zu jedem Teil gehören die Zahl mit Rechenweg und der Befund in einem Satz, bei Teil 5 zusätzlich die Entscheidung und der Ort im Haus. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Zu jeder Zahl und jeder Aussage aus einer Unterlage stehen Dokumentnummer und Seite, Abschnitt oder Tabellenblatt direkt auf der Folie. [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Je Teil eine Stelle mit drei Angaben: Antwort der KI, Stelle in der Unterlage und Urteil (stimmt, widerspricht der Unterlage oder ist nicht belegt). [[Prüfungsleistung_Luftpfad|S. 3, Was zu jedem Teil gehört]]",
+        "Die letzte Folie zeigt in einer Tabelle für alle fünf Personen Werkzeug, Wofür und Wie geprüft. [[Prüfungsleistung_Luftpfad|S. 4, Vorlage für die letzte Folie]]",
+        "Bewertet werden unter anderem Belege auf den Folien, die Stelle mit der Prüfung der KI, die letzte Folie und höchstens zwölf Folien mit PDF vor der Frist. [[Prüfungsleistung_Luftpfad|S. 4 und 5, Bewertung]]"
+      ],
+      "abgabe": [
+        "Abgabe bis 17.12.2026, 18:00 Uhr, im Ordner 91_Abgabe/Luftpfad_Anlagentechnik/ als PL_02_Luftpfad.pptx und dieselbe Fassung als PL_02_Luftpfad.pdf; weichen beide ab, gilt das PDF. [[Prüfungsleistung_Luftpfad|S. 3 und 4, Abgabe]]",
+        "Vortrag am 18.12.2026: jede Person rund vier Minuten, zusammen 18 bis 22 Minuten. [[Prüfungsleistung_Luftpfad|S. 4, Der Termin am 18.12.2026]] [[Prüfungsleistung_Luftpfad|S. 5, Bewertung, Vortrag]]"
+      ],
+      "beteiligte": [
+        "Alle fünf Personen: Jede bearbeitet die Folien ihres Teils und ihre Zeile der letzten Folie und trägt ihren Teil vor. [[Prüfungsleistung_Luftpfad|S. 1, Die Frage]] [[Prüfungsleistung_Luftpfad|S. 3, So gehen Sie vor, 7.]]"
+      ],
+      "dateien": []
+    },
+    {
       "id": "START",
       "titel": "Startfrage: Was ist am Mittwoch wirklich fällig?",
       "person": 2,

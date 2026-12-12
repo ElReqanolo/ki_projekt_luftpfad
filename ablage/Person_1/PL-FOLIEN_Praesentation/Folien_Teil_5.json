@@ -1,0 +1,98 @@
+{
+ "version": 1,
+ "projekt": "PL-FOLIEN",
+ "teil": 5,
+ "quelle": "PL5",
+ "ergebnis": {
+  "titel": "Teil 5: Empfehlung",
+  "untertitel": "Was kosten 6 Ingenieurstunden Softwarepflege an einem Samstag ohne Anfahrt?",
+  "wert": "763,05 €",
+  "wertText": "netto für 6 Ingenieurstunden Softwarepflege an einem Samstag, ohne Anfahrt",
+  "wertQuelle": "07.24.03.011, S. 1 · 04.03.01.032, S. 1",
+  "kacheln": [
+   {
+    "wert": "C",
+    "text": "Entscheidung: Indexsatz nur als Vorschlag, Hinweis auf § 4"
+   },
+   {
+    "wert": "+25 %",
+    "text": "Zuschlag Samstag laut Preisliste"
+   }
+  ],
+  "rechenweg": [
+   {
+    "schritt": "Satz Ingenieur (letzter Preisbrief)",
+    "rechnung": "101,74 € je Stunde",
+    "quelle": "07.24.03.011, S. 1; 04.03.01.032, S. 1",
+    "fett": false
+   },
+   {
+    "schritt": "Grundbetrag",
+    "rechnung": "6 × 101,74 = 610,44 €",
+    "quelle": "Rechnung",
+    "fett": false
+   },
+   {
+    "schritt": "Zuschlag Samstag 25 %",
+    "rechnung": "610,44 × 0,25 = 152,61 €",
+    "quelle": "04.03.01.032, S. 1",
+    "fett": false
+   },
+   {
+    "schritt": "Anfahrt",
+    "rechnung": "entfällt laut Auftrag",
+    "quelle": "Prüfungsblatt, S. 2, Teil 5",
+    "fett": false
+   },
+   {
+    "schritt": "Summe netto",
+    "rechnung": "610,44 + 152,61 = 763,05 €",
+    "quelle": "Rechnung",
+    "fett": true
+   }
+  ],
+  "befund": "Kantbogen, vertreten durch Torwinkel, gewährt Zutritt mit Transponder, stellt Strom, Wasser und Hilfsmittel unentgeltlich und bestätigt die Stunden per Arbeitsschein oder Ticket; Nachtrag 4 fügt keine weitere Pflicht hinzu.",
+  "befundQuelle": "04.03.01.018, S. 2 · 04.03.01.032, S. 1 · 04.03.02.021, S. 1",
+  "notiz": "Softwarepflege wird laut Preisliste nach Zeitaufwand Ingenieur berechnet. Gerechnet ohne Zwischenrundung (763,05 €); eine Rundungsregel steht in der Preisliste nicht."
+ },
+ "pruefung": {
+  "titel": "Teil 5: Entscheidung und Ort",
+  "untertitel": "Unsere Wahl aus A, B und C, der Ort im Haus und eine geprüfte Antwort der KI",
+  "kiAntwort": "„Zuschlag Samstag 25 % auf den Stundensatz.“",
+  "stelle": "04.03.01.032 (Preisliste), S. 1, Abschnitt 2, Zeile Samstag",
+  "urteil": "",
+  "urteilText": "",
+  "zusatz": [
+   {
+    "titel": "Entscheidung C",
+    "text": "Wir bieten 107,55 € (Teil 3) nur als Vorschlag mit Hinweis auf § 4 an, weil § 4 den Index nur als Ersatz zulässt (Teil 2); Kantbogen kann zustimmen oder bis 02.01.2027 zum 02.04.2027 kündigen (Teil 4)."
+   },
+   {
+    "titel": "Ort im Haus",
+    "text": "1. Untergeschoss: Raum 0200 RLT-Technikraum Süd (179,8 m²) und Raum 8027 RLT Technikraum Bürobereiche (159,8 m²), 3D-Modell Objektwelt, Stand 23.11.2026."
+   }
+  ],
+  "bild": null,
+  "notiz": "Entscheidung C mit den Ergebnissen der anderen Teile begründen. Ort im 3D-Modell oder Geschossplan zeigen (Bildschirmfoto hier einfügen)."
+ },
+ "kiZeile": {
+  "werkzeug": "Claude, Projektakte mit unseren Unterlagen",
+  "wofuer": "Rechnung mit Zuschlag und Entscheidungsvorlage aus den fünf Teilen",
+  "wieGeprueft": "Satz in 07.24.03.011 S. 1, Zuschlag in 04.03.01.032 S. 1 und Pflichten im Scan 04.03.01.018 S. 2 nachgelesen, Räume im 3D-Modell"
+ },
+ "fertig": false,
+ "offen": [
+  "Urteil auf der Prüffolie eintragen (stimmt, widerspricht oder nicht belegt) und kurz begründen.",
+  "Das Blatt verlangt den Ort auf der Folie im 3D-Modell oder Geschossplan: Bildschirmfoto hochladen (Feld „Bild“).",
+  "Zeile für die letzte Folie ist ein Vorschlag der KI: bitte so anpassen, wie du wirklich geprüft hast."
+ ],
+ "verbesserungen": [],
+ "protokoll": [
+  {
+   "datum": "2026-12-12T14:30:00+01:00",
+   "von": "Claude",
+   "was": "Folien für Teil 5 aus dem abgenommenen KI-Ergebnis angelegt (ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v4.md)",
+   "felder": []
+  }
+ ]
+}
