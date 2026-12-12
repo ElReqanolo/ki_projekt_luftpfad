@@ -86,12 +86,25 @@
  "offen": [
   "Zeile für die letzte Folie ist ein Vorschlag der KI: bitte so anpassen, wie du wirklich geprüft hast."
  ],
- "verbesserungen": [],
+ "verbesserungen": [
+  {
+   "datum": "2026-12-12T14:10:40.528Z",
+   "von": "Kai Landmann",
+   "text": "Letzte Folie wie ich es überprüft habe: Gemini die Zip gegeben der Quellen + Aufgabenstellung. Daraufhin Ergebniss gegeben und gefragt ob alles sindvoll ist. Wenn was nciht sicher war selbst überprüft.",
+   "erledigt": false
+  }
+ ],
  "protokoll": [
   {
    "datum": "2026-12-12T14:30:00+01:00",
    "von": "Claude",
    "was": "Folien für Teil 4 aus dem abgenommenen KI-Ergebnis angelegt (ablage/Person_2/PL4_Pruefung_Teil_4/KI_Ergebnis_PL4_v4.md)",
+   "felder": []
+  },
+  {
+   "datum": "2026-12-12T14:10:40.528Z",
+   "von": "Kai Landmann",
+   "was": "Verbesserung für die KI eingetragen: Letzte Folie wie ich es überprüft habe: Gemini die Zip gegeben der Quellen + Aufgabenstellung. Daraufhin Ergebniss gegeben und gefragt ob al …",
    "felder": []
   }
  ]
