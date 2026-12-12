@@ -82,7 +82,7 @@
   "wofuer": "Fristen berechnet und Vertrag nach einer Ankündigungsfrist durchsucht",
   "wieGeprueft": "Quellen-ZIP und Aufgabenstellung an Gemini gegeben, dazu das Ergebnis, und gefragt, ob alles sinnvoll ist; was dabei unsicher war, selbst in den Unterlagen nachgeprüft"
  },
- "fertig": false,
+ "fertig": true,
  "offen": [],
  "verbesserungen": [
   {
@@ -125,6 +125,12 @@
    "datum": "2026-12-12T16:33:29.110Z",
    "von": "Kai Landmann",
    "was": "Markierung „fertig“ zurückgenommen",
+   "felder": []
+  },
+  {
+   "datum": "2026-12-12T16:33:31.217Z",
+   "von": "Kai Landmann",
+   "was": "Teil als fertig markiert",
    "felder": []
   }
  ]
