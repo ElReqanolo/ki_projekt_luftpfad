@@ -51,7 +51,7 @@
     "fett": true
    }
   ],
-  "befund": "Der Preisbrief von 2023 schreibt 95,93 € allein mit dem Verbraucherpreisindex (Basis 2020) ab Januar 2023 fort; § 4 verlangt 60 % Tariflöhne und 40 % Erzeugerpreise ab Vertragsbeginn und lässt den Index nur ersatzweise mit Basis 2010 zu.",
+  "befund": "Der Preisbrief von 2023 schreibt 95,93 € allein mit dem Verbraucherpreisindex (Basis 2020) ab Januar 2023 fort; § 4 jedoch verlangt 60 % Tariflöhne und 40 % Erzeugerpreise ab Vertragsbeginn und lässt den Index nur ersatzweise mit Basis 2010 zu.",
   "befundQuelle": "07.24.03.011, S. 1 · 04.03.01.018, S. 1, § 4",
   "notiz": "Einheiten: Die Entwicklungen gehen als Verhältnis ohne Einheit ein (1,25 und 1,10), nicht als Prozentpunkte; die Gewichte 0,60 und 0,40 ergeben zusammen 1. Ausgangspunkt ist der Satz bei Vertragsbeginn, nicht der Satz des letzten Briefs."
  },
@@ -87,6 +87,14 @@
    "von": "Claude",
    "was": "Folien für Teil 2 aus dem abgenommenen KI-Ergebnis angelegt (ablage/Person_4/PL2_Pruefung_Teil_2/KI_Ergebnis_PL2_v6.md)",
    "felder": []
+  },
+  {
+   "datum": "2026-12-13T23:31:34.863Z",
+   "von": "Elena Voss",
+   "was": "Ich habe bei Folie 4, beim \"Befund\" nur das Wort \"jedoch\" ergänzt.",
+   "felder": [
+    "Befund"
+   ]
   }
  ]
 }
