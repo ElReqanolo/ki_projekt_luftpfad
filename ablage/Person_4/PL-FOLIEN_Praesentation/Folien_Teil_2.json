@@ -76,7 +76,7 @@
   "wofuer": "Formel aus § 4 aufgestellt und Satz berechnet (105,91 €), Abweichungen des Preisbriefs 2023 gesucht, Quellen angeben lassen",
   "wieGeprueft": "Vertrag 04.03.01.018, Preisliste 04.03.01.032 und Preisbrief 07.24.03.011 selbst geöffnet, jede Stelle verglichen; § 4 am Bild des Scans (S. 1) abgeglichen; Rechnung selbst nachgerechnet"
  },
- "fertig": false,
+ "fertig": true,
  "offen": [
   "Urteil aus deiner Prüfung vom 09.12.2026 übernommen und gekürzt: bitte prüfen, ob es so auf die Folie soll."
  ],
@@ -95,6 +95,12 @@
    "felder": [
     "Befund"
    ]
+  },
+  {
+   "datum": "2026-12-13T23:32:35.891Z",
+   "von": "Elena Voss",
+   "was": "Teil als fertig markiert",
+   "felder": []
   }
  ]
 }
