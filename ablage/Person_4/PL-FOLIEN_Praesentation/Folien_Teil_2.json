@@ -80,7 +80,14 @@
  "offen": [
   "Urteil aus deiner Prüfung vom 09.12.2026 übernommen und gekürzt: bitte prüfen, ob es so auf die Folie soll."
  ],
- "verbesserungen": [],
+ "verbesserungen": [
+  {
+   "datum": "2026-12-13T23:33:48.133Z",
+   "von": "Elena Voss",
+   "text": "Es gibt nichts zu verändern. Die Folien sind inhaltlich und visuell sehr passend.",
+   "erledigt": false
+  }
+ ],
  "protokoll": [
   {
    "datum": "2026-12-12T14:30:00+01:00",
@@ -100,6 +107,12 @@
    "datum": "2026-12-13T23:32:35.891Z",
    "von": "Elena Voss",
    "was": "Teil als fertig markiert",
+   "felder": []
+  },
+  {
+   "datum": "2026-12-13T23:33:48.133Z",
+   "von": "Elena Voss",
+   "was": "Verbesserung für die KI eingetragen: Es gibt nichts zu verändern. Die Folien sind inhaltlich und visuell sehr passend.",
    "felder": []
   }
  ]
