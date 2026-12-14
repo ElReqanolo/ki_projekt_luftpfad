@@ -77,15 +77,14 @@
   "wieGeprueft": "Vertrag 04.03.01.018, Preisliste 04.03.01.032 und Preisbrief 07.24.03.011 selbst geöffnet, jede Stelle verglichen; § 4 am Bild des Scans (S. 1) abgeglichen; Rechnung selbst nachgerechnet"
  },
  "fertig": true,
- "offen": [
-  "Urteil aus deiner Prüfung vom 09.12.2026 übernommen und gekürzt: bitte prüfen, ob es so auf die Folie soll."
- ],
+ "offen": [],
  "verbesserungen": [
   {
    "datum": "2026-12-13T23:33:48.133Z",
    "von": "Elena Voss",
    "text": "Es gibt nichts zu verändern. Die Folien sind inhaltlich und visuell sehr passend.",
-   "erledigt": false
+   "erledigt": true,
+   "antwort": "Keine Inhaltsänderung nötig; deine Bestätigung gilt auch für das übernommene Urteil „stimmt“, daher den Punkt dazu aus „offen“ genommen."
   }
  ],
  "protokoll": [
@@ -114,6 +113,14 @@
    "von": "Elena Voss",
    "was": "Verbesserung für die KI eingetragen: Es gibt nichts zu verändern. Die Folien sind inhaltlich und visuell sehr passend.",
    "felder": []
+  },
+  {
+   "datum": "2026-12-15T00:31:23+01:00",
+   "von": "KI-Agent",
+   "was": "Verbesserung von Elena Voss („nichts zu verändern“) erledigt: Folieninhalt unverändert; offenen Punkt „Urteil bestätigen“ gestrichen, weil sie die Folien samt Urteil bestätigt hat.",
+   "felder": [
+    "offen"
+   ]
   }
  ]
 }

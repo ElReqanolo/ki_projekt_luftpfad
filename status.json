@@ -1,6 +1,6 @@
 {
  "version": 1,
- "letzterLauf": "2026-12-14T00:30:00+01:00",
+ "letzterLauf": "2026-12-15T00:31:23+01:00",
  "projekte": {
   "PL1": {
    "status": "fertig",
@@ -506,7 +506,7 @@
   "PL-FOLIEN": {
    "person": null,
    "status": "ki_erledigt",
-   "runde": 2,
+   "runde": 3,
    "ergebnis": [
     "ablage/Person_5/PL-FOLIEN_Praesentation/Folien_Teil_1.json",
     "ablage/Person_4/PL-FOLIEN_Praesentation/Folien_Teil_2.json",
@@ -514,7 +514,7 @@
     "ablage/Person_2/PL-FOLIEN_Praesentation/Folien_Teil_4.json",
     "ablage/Person_1/PL-FOLIEN_Praesentation/Folien_Teil_5.json"
    ],
-   "hinweis": "Runde 2: Zeile von Teil 4 auf der letzten Folie nach Kai Landmanns Beschreibung (Prüfung mit Gemini) umgeschrieben. Offen: Urteil auf der Prüffolie bei Teil 1 und Teil 5, Bild zum Ort im Haus bei Teil 5, Zeilen der letzten Folie bei Teil 1, 3 und 5 bestätigen, übernommene Urteile bei Teil 2 und 3 bestätigen.",
+   "hinweis": "Runde 3: Verbesserung von Elena Voss zu Teil 2 erledigt (keine Inhaltsänderung, Urteil bestätigt). Offen: Urteil auf der Prüffolie von Teil 1 (Kevin Schuster); Teil 1 noch nicht als fertig markiert. Teil 2 bis 5 laut Prüfskript vollständig.",
    "feedback": [],
    "verlauf": [
     {
@@ -528,6 +528,12 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 2: Verbesserung von Kai Landmann zu Teil 4 eingearbeitet (letzte Folie, „Wie geprüft“)"
+    },
+    {
+     "datum": "2026-12-15T00:31:23+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 3: Verbesserung von Elena Voss zu Teil 2 erledigt (keine Inhaltsänderung)"
     }
    ]
   },
