@@ -31,7 +31,7 @@
   const LIMIT = {
     titel: 38, untertitel: 100, wert: 11, wertText: 100, wertQuelle: 80, kWert: 10, kText: 60,
     schritt: 40, rechnung: 46, quelle: 52, zeilen: 7, kacheln: 2, befund: 300, befundQuelle: 110,
-    kiAntwort: 260, stelle: 120, urteilText: 230, zusatz: 3, zTitel: 30, zText: 230,
+    kiAntwort: 260, stelle: 120, urteilText: 230, zusatz: 3, bilder: 3, zTitel: 30, zText: 230,
     werkzeug: 70, wofuer: 150, wieGeprueft: 230, notiz: 1500
   };
 
@@ -51,6 +51,12 @@
   const mehr = (ed, path, ph, v, ro, po) => (ed ? [P(R(v, Object.assign({}, ro, fld(ed, path, ph, true))), po)] : lines(v).map(l => P(R(l, ro), po)));
 
   // Bild in einen Rahmen einpassen (Seitenverhältnis bleibt)
+  // Bilder der Prüffolie: Liste pruefung.bilder; ältere Dateien haben nur ein einzelnes pruefung.bild
+  function bilder(p) {
+    p = p || {};
+    return (Array.isArray(p.bilder) ? p.bilder : p.bild ? [p.bild] : []).filter(b => b && b.pfad).slice(0, LIMIT.bilder);
+  }
+
   function fit(x, y, w, h, iw, ih) {
     if (!iw || !ih) return { x, y, w, h };
     const s = Math.min(w / iw, h / ih), nw = iw * s, nh = ih * s;
@@ -157,12 +163,15 @@
     ], { name: 'Urteil' }));
     // Zusatz (z. B. wo gesucht, Entscheidung, Ort im Haus) und optional ein Bild
     const z = (p.zusatz || []).filter(x => !leer(x.titel) || !leer(x.text)).slice(0, LIMIT.zusatz);
-    const bild = p.bild && p.bild.pfad;
-    if (z.length || bild) {
+    const bs = bilder(p), n = bs.length;
+    if (z.length || n) {
       els.push(shape('roundRect', 0.6, 4.75, 12.13, 2.1, { adj: 5500, fill: C.hell, name: 'Zusatz' }));
-      const tw = bild ? 7.9 : 11.65;
+      // Bilder rechts nebeneinander; je mehr Bilder, desto breiter der Bildbereich (ohne Zusatztext die ganze Breite)
+      const aw = !n ? 0 : !z.length ? 11.7 : n === 1 ? 3.6 : n === 2 ? 5 : 6.2, ax = 12.55 - aw, gap = 0.12;
+      const tw = n ? ax - 0.85 - 0.2 : 11.65;
       if (z.length) els.push(text(0.85, 4.9, tw, 1.8, z.map((x, i) => { const j = 'pruefung.zusatz.' + (x._i != null ? x._i : i); return P(ed ? [R(x.titel, F(j + '.titel', 'Überschrift', { sz: 13.5, b: true, c: C.dunkel })), R('  ', { sz: 13.5 }), R(x.text, F(j + '.text', 'Text', { sz: 13, c: C.text }))] : [R(x.titel ? x.titel + '  ' : '', { sz: 13.5, b: true, c: C.dunkel }), R(x.text, { sz: 13, c: C.text })], { after: 8 }); }), { anchor: 'ctr', name: 'Zusatztext' }));
-      if (bild) { const f = fit(8.95, 4.88, 3.6, 1.84, p.bild.w, p.bild.h); els.push(img(f.x, f.y, f.w, f.h, 'bild:' + p.bild.pfad, p.bild.alt || 'Bild')); }
+      const cw = n ? (aw - gap * (n - 1)) / n : 0;
+      bs.forEach((b, i) => { const f = fit(ax + i * (cw + gap), 4.88, cw, 1.84, b.w, b.h); els.push(img(f.x, f.y, f.w, f.h, 'bild:' + b.pfad, b.alt || 'Bild ' + (i + 1))); });
     }
     return { layout: 'inhalt', els, titel: p.titel };
   }
@@ -199,7 +208,7 @@
     return {
       version: 1, projekt: 'PL-FOLIEN', teil: n, quelle: 'PL' + n,
       ergebnis: { titel: 'Teil ' + n + ': ' + TEILE[n], untertitel: '', wert: '', wertText: '', wertQuelle: '', kacheln: [], rechenweg: [], befund: '', befundQuelle: '', notiz: '' },
-      pruefung: { titel: 'Teil ' + n + ': Antwort der KI geprüft', untertitel: 'Eine Stelle, an der wir die KI mit der Unterlage verglichen haben', kiAntwort: '', stelle: '', urteil: '', urteilText: '', zusatz: [], bild: null, notiz: '' },
+      pruefung: { titel: 'Teil ' + n + ': Antwort der KI geprüft', untertitel: 'Eine Stelle, an der wir die KI mit der Unterlage verglichen haben', kiAntwort: '', stelle: '', urteil: '', urteilText: '', zusatz: [], bilder: [], notiz: '' },
       kiZeile: { werkzeug: '', wofuer: '', wieGeprueft: '' },
       fertig: false, offen: [], verbesserungen: [], protokoll: []
     };
@@ -415,7 +424,7 @@
     return io.zip(files);
   }
 
-  const api = { W, H, C, URTEILE, TEILE, RAHMEN, LIMIT, SYMBOLE, deck, leererTeil, pruefen, html, ueberlauf, pptx };
+  const api = { W, H, C, URTEILE, TEILE, RAHMEN, LIMIT, SYMBOLE, deck, leererTeil, pruefen, bilder, html, ueberlauf, pptx };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Folien = api;
 })(typeof window !== 'undefined' ? window : globalThis);

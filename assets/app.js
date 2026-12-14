@@ -492,16 +492,80 @@
     if (Ablage.status.data) statusPanel($('#st-panel'), p);
     assignUI(p);
     const zb = $('#zip-proj'); if (zb) zb.onclick = () => zipFiles(fs, `${p.id}_${slug(p.titel)}.zip`);
-    // Dateien aus der Ablage, die in einem Ordner mit der Projektnummer liegen
-    const box = $('#proj-ablage');
+    projAblage($('#proj-ablage'), p);
+  }
+
+  // Dateien aus der Ablage, die in einem Ordner mit der Projektnummer liegen; dazu Hochladen (mehrere Dateien auf einmal)
+  // direkt in den Projektordner der eigenen Ablage. Admin und Token-Betrieb wählen die Ablage, Standard ist die federführende Person.
+  async function projAblage(box, p) {
+    const id = p.id, ordner = projFolder(p);
+    const ziele = () => {
+      const me = Ablage.auth.user();
+      if (Ablage.backend().name === 'github' && Ablage.auth.enabled()) {
+        if (!me) return [];
+        return me.role === 'admin' ? [1, 2, 3, 4, 5] : me.person ? [+me.person] : [];
+      }
+      return [1, 2, 3, 4, 5];
+    };
+    const zs = ziele();
+    const vorwahl = zs.includes(p.person) ? p.person : (p.persons || []).find(n => zs.includes(n)) || zs[0];
+    let hits = [], fehler = '';
     try {
       const all = await Ablage.backend().listAll();
-      const hits = all.filter(x => x.path.split('/').some(seg => seg === id || seg.startsWith(id + '_')));
-      box.innerHTML = `<h2>In der Datenablage abgelegt <small>${hits.length}</small></h2>` + (hits.length ? `<table class="grid files"><thead><tr><th>Datei</th><th>Person</th><th>Größe</th><th></th></tr></thead><tbody>
+      hits = all.filter(x => x.path.split('/').some(seg => seg === id || seg === ordner || seg.startsWith(id + '_')));
+    } catch (e) { fehler = e.message; }
+    if (!document.body.contains(box)) return;
+    const wahl = zs.length > 1 ? `<label class="pa-ziel">in die Ablage von <select id="pa-person">${zs.map(n => `<option value="${n}" ${n === vorwahl ? 'selected' : ''}>${esc(PERS[n] ? PERS[n].name : 'Person ' + n)}</option>`).join('')}</select></label>` : '';
+    const hint = !Ablage.auth.enabled() || Ablage.backend().name !== 'github' ? ''
+      : !Ablage.auth.user() ? `Zum Hochladen bitte <button type="button" class="link" data-login>anmelden</button>.`
+      : !zs.length ? 'Ihr Konto hat keine Personennummer und keine eigene Ablage; hochladen kann hier nur eine Person aus der Gruppe oder das Admin-Konto.'
+      : '';
+    box.innerHTML = `<div class="row-between"><h2>In der Datenablage abgelegt <small>${hits.length}</small></h2>
+        <div class="btnrow">${wahl}<label class="btn ${zs.length ? '' : 'disabled'}">Dateien hochladen<input type="file" id="pa-files" multiple hidden ${zs.length ? '' : 'disabled'}></label></div></div>
+      <p class="hint">Mehrere Dateien auf einmal auswählen oder hierher ziehen. Sie landen in der Datenablage${zs.length === 1 ? ` von ${esc(PERS[zs[0]] ? PERS[zs[0]].name : 'Person ' + zs[0])}` : ''} im Ordner „${esc(ordner)}“. ${hint}</p>
+      <div class="dropzone pa-drop" id="pa-drop">${fehler ? `<p class="hint">${esc(fehler)}</p>` : hits.length ? `<table class="grid files"><thead><tr><th>Datei</th><th>Person</th><th>Größe</th><th></th></tr></thead><tbody>
         ${hits.map(h => { const n = +h.person.split('_')[1]; return `<tr><td>${esc(h.path)}</td><td>${PERS[n] ? personLink(n) : esc(h.person)}</td><td class="num">${fmtSize(h.size || 0)}</td>
           <td class="act"><button class="btn small" data-dl-ablage="${esc(h.person)}|${esc(h.path)}">Herunterladen</button></td></tr>`; }).join('')}</tbody></table>`
-        : `<p class="hint">Noch nichts abgelegt. Dateien, die eine Person in ihrer Datenablage im Ordner „${esc(projFolder(p))}“ ablegt, erscheinen hier.</p>`);
-    } catch (e) { box.innerHTML = `<h2>In der Datenablage abgelegt</h2><p class="hint">${esc(e.message)}</p>`; }
+        : `<p class="hint">Noch nichts abgelegt. Dateien im Ordner „${esc(ordner)}“ einer Datenablage erscheinen hier.</p>`}
+        <p class="drop-hint">Dateien hierher ziehen, um sie hochzuladen.</p></div>`;
+
+    async function hochladen(fileList) {
+      const list = [...fileList].filter(f => f.size || f.type); if (!list.length) return;
+      const be = Ablage.backend(), me = Ablage.auth.user();
+      if (be.name === 'github' && Ablage.auth.enabled() && !me) { loginDialog('Zum Hochladen bitte anmelden.'); return; }
+      if (!zs.length) { toast('Ihr Konto hat keine eigene Ablage.', 5000); return; }
+      const nr = +(($('#pa-person', box) || {}).value || zs[0]), person = `Person_${nr}`;
+      if (!be.canWritePerson(person)) { if (be.name === 'github' && !Ablage.auth.enabled()) settings('Zum Hochladen braucht die gemeinsame Ablage ein GitHub-Token.'); else toast(`In die Ablage von ${PERS[nr] ? PERS[nr].name : person} dürfen Sie nicht schreiben.`, 5000); return; }
+      const zuGross = list.find(f => f.size > 50 * 1048576);
+      if (zuGross) { toast(`${zuGross.name} ist größer als 50 MB.`, 5000); return; }
+      const info = await ask(`${list.length} ${list.length === 1 ? 'Datei' : 'Dateien'} zu ${id} hochladen`, [
+        { name: 'herkunft', label: 'Herkunft oder Quelle', value: `Zu Projekt ${id}`, hint: list.map(f => f.name).join(', ') },
+        { name: 'von', label: 'Abgelegt von', value: (me || {}).name || Ablage.LS.get('name', '') }], 'Hochladen', `Ziel: ablage/${person}/${ordner}`);
+      if (!info) return;
+      if (info.von) Ablage.LS.set('name', info.von);
+      box.classList.add('busy');
+      const am = new Date().toLocaleDateString('de-DE'), meta = {};
+      let fertig = 0;
+      try {
+        for (const f of list) {
+          f.relPath = f.name;
+          toast(`Lade hoch: ${f.name} (${fertig + 1}/${list.length})`, 60000);
+          await be.upload(person, ordner, f);
+          meta[`${ordner}/${f.name}`] = { herkunft: info.herkunft, von: info.von, am };
+          fertig++;
+        }
+        toast(`${list.length} ${list.length === 1 ? 'Datei' : 'Dateien'} hochgeladen.`);
+      } catch (e) { toast(`Nach ${fertig} von ${list.length} abgebrochen: ${e.message}`, 7000); }
+      try { if (fertig) await be.setMeta(person, meta); } catch (e) { toast('Herkunftsangaben nicht gespeichert: ' + e.message, 6000); }
+      box.classList.remove('busy');
+      projAblage(box, p);
+    }
+    const inp = $('#pa-files', box);
+    inp.onchange = () => { const fl = [...inp.files]; inp.value = ''; hochladen(fl); };
+    const drop = $('#pa-drop', box);
+    drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+    drop.ondragleave = () => drop.classList.remove('over');
+    drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); hochladen(e.dataTransfer.files); };
   }
 
   // ------------------------------------------------------------------ Eigenes Projekt anlegen oder bearbeiten
@@ -666,7 +730,7 @@
         <form class="fb-form" id="fb-form">
           <label for="fb-text">${o.status === 'offen' ? 'Hinweis für die KI (optional)' : o.status === 'infos' ? 'Fehlende Infos eintragen' : 'Verbesserungen oder Fehler'}</label>
           <textarea id="fb-text" rows="5" placeholder="${o.status === 'infos' ? 'Zum Beispiel: Funktion laut meinem Personenbriefing: Technische Geschäftsführung (Henrike Baum) …' : o.status === 'offen' ? 'Zum Beispiel: Bitte die Zinsen bis zum 18.11. rechnen.' : 'Was ist falsch, was fehlt, was soll anders werden? Gern mit Datei und Stelle.'}" ${canWrite ? '' : 'disabled'}></textarea>
-          <label class="fb-attach">Dateien anhängen (optional)<input type="file" id="fb-files" multiple ${canWrite ? '' : 'disabled'}>
+          <label class="fb-attach">Dateien anhängen (optional, mehrere möglich)<input type="file" id="fb-files" multiple ${canWrite ? '' : 'disabled'}>
             <small>Zum Beispiel eine korrigierte Tabelle, ein Bildschirmfoto der richtigen Stelle oder eine Antwort aus dem Kursteam. Die Dateien landen in der Ablage von ${p.person ? esc(PERS[p.person].name) : 'der zugeteilten Person'} unter „${esc(projFolder(p))}/Verbesserungen“.</small></label>
           <ul class="fb-picked" id="fb-picked"></ul>
           <div class="fb-row">${me ? `<span class="muted small">Eingetragen als <b>${esc(me.name)}</b></span><input type="hidden" id="fb-von" value="${esc(me.name)}">` : `<label>Name <input id="fb-von" value="${esc(Ablage.LS.get('name', ''))}" placeholder="Ihr Name" ${canWrite ? '' : 'disabled'}></label>`}
@@ -678,6 +742,7 @@
       ${o.verlauf.length ? `<details class="acc"><summary>Verlauf (${o.verlauf.length})</summary><ol class="verlauf">${o.verlauf.slice().reverse().map(v => `<li><span class="muted small">${fmtDT(v.datum)}</span> <b>${esc(v.von || '')}</b> ${esc(v.text || v.art)}</li>`).join('')}</ol></details>` : ''}`;
 
     const now = () => new Date().toISOString();
+    const fbPicked = [];
     const save = async (fn, msg, done) => {
       el.classList.add('busy');
       try { await Ablage.status.update(p.id, fn, msg); toast(done); } catch (e) { toast(e.message, 6000); }
@@ -686,7 +751,7 @@
     const form = $('#fb-form', el);
     if (form) form.onsubmit = async e => {
       e.preventDefault();
-      const picked = [...(($('#fb-files', el) || {}).files || [])];
+      const picked = fbPicked.slice();
       let text = $('#fb-text', el).value.trim(); const von = $('#fb-von', el).value.trim();
       if (!text && picked.length) text = 'Siehe angehängte Dateien.';
       if (!text) { toast('Bitte zuerst eintragen, was verbessert werden soll.'); $('#fb-text', el).focus(); return; }
@@ -722,8 +787,14 @@
         x.verlauf.push({ datum: now(), von, art: wasInfo ? 'infos' : 'feedback', text: wasInfo ? 'Fehlende Infos eingetragen, Status „Überprüft“' : toCheck ? 'Verbesserungen eingetragen, Status „Überprüft“' : 'Hinweis für die KI eingetragen' });
       }, `Status ${p.id}: ${o.status === 'infos' ? 'Infos' : 'Feedback'} von ${von}`, o.status === 'offen' ? 'Hinweis gespeichert.' : 'Gespeichert. Status: Überprüft.');
     };
-    const fi = $('#fb-files', el);
-    if (fi) fi.onchange = () => { $('#fb-picked', el).innerHTML = [...fi.files].map(f => `<li>${esc(f.name)} <span class="muted small">${fmtSize(f.size)}</span></li>`).join(''); };
+    // Auswahl sammelt sich: weitere Dateien (auch aus anderen Ordnern) kommen dazu, einzelne lassen sich wieder entfernen
+    const fi = $('#fb-files', el), fbList = $('#fb-picked', el);
+    const fbDraw = () => { fbList.innerHTML = fbPicked.map((f, i) => `<li>${esc(f.name)} <span class="muted small">${fmtSize(f.size)}</span> <button type="button" class="link" data-fb-rm="${i}" aria-label="${esc(f.name)} entfernen">entfernen</button></li>`).join(''); };
+    if (fi) fi.onchange = () => {
+      for (const f of fi.files) if (!fbPicked.some(x => x.name === f.name && x.size === f.size)) fbPicked.push(f);
+      fi.value = ''; fbDraw();
+    };
+    if (fbList) fbList.onclick = e => { const b = e.target.closest('[data-fb-rm]'); if (b) { fbPicked.splice(+b.dataset.fbRm, 1); fbDraw(); } };
     const ok = $('#fb-ok', el);
     if (ok) ok.onchange = async () => {
       const von = (me && me.name) || Ablage.LS.get('name', '') || (await ask('Projekt abnehmen', [{ name: 'von', label: 'Ihr Name' }], 'Abnehmen') || {}).von;
@@ -1239,9 +1310,11 @@
             ${can ? `<label class="fo-done"><input type="checkbox" data-fo-fertig="${t.k}" ${d.fertig ? 'checked' : ''}> Mein Teil ist fertig</label>` : ''}</div>
           <div class="fo-verb">
             <h5>Verbesserungen für die KI ${offen.length ? `<span class="badge st-check">${offen.length} offen</span>` : ''}</h5>
-            ${(d.verbesserungen || []).length ? `<ul class="feedback">${d.verbesserungen.slice().reverse().map(v => `<li class="${v.erledigt ? 'fb-done' : 'fb-open'}"><div class="fb-head"><b>${esc(v.von)}</b> <span class="muted small">${fmtDT(v.datum)}</span><span class="badge ${v.erledigt ? 'st-done' : 'st-check'}">${v.erledigt ? 'eingearbeitet' : 'offen'}</span></div><p>${esc(v.text).replace(/\n/g, '<br>')}</p>${v.antwort ? `<p class="fb-answer"><b>Antwort der KI:</b> ${esc(v.antwort)}</p>` : ''}</li>`).join('')}</ul>` : ''}
+            ${(d.verbesserungen || []).length ? `<ul class="feedback">${d.verbesserungen.slice().reverse().map(v => `<li class="${v.erledigt ? 'fb-done' : 'fb-open'}"><div class="fb-head"><b>${esc(v.von)}</b> <span class="muted small">${fmtDT(v.datum)}</span><span class="badge ${v.erledigt ? 'st-done' : 'st-check'}">${v.erledigt ? 'eingearbeitet' : 'offen'}</span></div><p>${esc(v.text).replace(/\n/g, '<br>')}</p>${(v.dateien || []).length ? `<ul class="fb-files">${v.dateien.map(d => `<li><span>${esc(d.split('/').pop().replace(/^\d{4}-\d\d-\d\d_\d{4}_/, ''))}</span>${/\.(md|txt|csv)$/i.test(d) ? `<button type="button" class="btn small" data-view-repo="${esc(d)}">Ansehen</button>` : ''}<button type="button" class="btn small" data-get-repo="${esc(d)}">Herunterladen</button></li>`).join('')}</ul>` : ''}${v.antwort ? `<p class="fb-answer"><b>Antwort der KI:</b> ${esc(v.antwort)}</p>` : ''}</li>`).join('')}</ul>` : ''}
             ${can ? `<form class="fb-form" data-fo-verb="${t.k}"><label for="fo-v-${t.k}" class="vh">Verbesserung für Teil ${t.k}</label>
               <textarea id="fo-v-${t.k}" rows="3" placeholder="Was soll die KI an den Folien von Teil ${t.k} verbessern? Zum Beispiel: Rechenweg kürzer, Urteil anders formulieren …"></textarea>
+              <label class="fb-attach">Dateien anhängen (optional, mehrere möglich)<input type="file" multiple data-fo-files></label>
+              <ul class="fb-picked"></ul>
               <div class="fb-row"><span class="muted small">Eingetragen als <b>${esc(me ? me.name : 'Token')}</b></span><button class="btn small">An die KI geben</button></div></form>`
               : `<p class="hint small">${me ? `Verbesserungen für diesen Teil trägt ${esc(foNamen()[t.k])} ein.` : Ablage.auth.enabled() ? 'Zum Bearbeiten und für Verbesserungen bitte <button type="button" class="link" data-login>anmelden</button>.' : 'Zum Bearbeiten ein GitHub-Token in den <button type="button" class="link" data-settings-global>Ablage-Einstellungen</button> hinterlegen.'}</p>`}
           </div></article>`;
@@ -1277,15 +1350,37 @@
       };
     });
     $$('[data-fo-verb]', el).forEach(f => {
+      // Dateien sammeln sich über mehrere Auswahlen; einzelne lassen sich entfernen
+      const picked = [], fin = $('[data-fo-files]', f), lst = $('.fb-picked', f);
+      const draw = () => { lst.innerHTML = picked.map((x, i) => `<li>${esc(x.name)} <span class="muted small">${fmtSize(x.size)}</span> <button type="button" class="link" data-fb-rm="${i}" aria-label="${esc(x.name)} entfernen">entfernen</button></li>`).join(''); };
+      fin.onchange = () => { for (const x of fin.files) if (!picked.some(y => y.name === x.name && y.size === x.size)) picked.push(x); fin.value = ''; draw(); };
+      lst.onclick = e => { const b = e.target.closest('[data-fb-rm]'); if (b) { picked.splice(+b.dataset.fbRm, 1); draw(); } };
       f.onsubmit = async e => {
         e.preventDefault();
-        const t = FO.teile[f.dataset.foVerb], text = $('textarea', f).value.trim(), who = (Ablage.auth.user() || {}).name || Ablage.LS.get('name', '') || 'Gruppe';
+        const t = FO.teile[f.dataset.foVerb], who = (Ablage.auth.user() || {}).name || Ablage.LS.get('name', '') || 'Gruppe';
+        let text = $('textarea', f).value.trim();
+        if (!text && picked.length) text = 'Siehe angehängte Dateien.';
         if (!text) { toast('Bitte zuerst eintragen, was verbessert werden soll.'); return; }
+        const zuGross = picked.find(x => x.size > 50 * 1048576);
+        if (zuGross) { toast(`${zuGross.name} ist größer als 50 MB.`, 5000); return; }
         el.classList.add('busy');
+        const dateien = [];
         try {
+          if (picked.length) {
+            const person = `Person_${t.person}`, dir = `${FO_DIR}/Verbesserungen`, meta = {};
+            const d0 = new Date(), z = n => String(n).padStart(2, '0'), stamp = `${d0.getFullYear()}-${z(d0.getMonth() + 1)}-${z(d0.getDate())}_${z(d0.getHours())}${z(d0.getMinutes())}`;
+            for (let i = 0; i < picked.length; i++) {
+              const x = picked[i]; x.relPath = `${stamp}_${x.name}`;
+              toast(`Lade hoch: ${x.name} (${i + 1}/${picked.length})`, 60000);
+              await Ablage.github.upload(person, dir, x);
+              dateien.push(`${Ablage.config.ablagePfad}/${person}/${dir}/${x.relPath}`);
+              meta[`${dir}/${x.relPath}`] = { herkunft: `Verbesserung zu Folien Teil ${t.k}`, von: who, am: d0.toLocaleDateString('de-DE') };
+            }
+            await Ablage.github.setMeta(person, meta);
+          }
           await Ablage.repoJson.update(t.pfad, d => {
             const now = new Date().toISOString();
-            (d.verbesserungen = d.verbesserungen || []).push({ datum: now, von: who, text, erledigt: false });
+            (d.verbesserungen = d.verbesserungen || []).push(Object.assign({ datum: now, von: who, text, erledigt: false }, dateien.length ? { dateien } : {}));
             (d.protokoll = d.protokoll || []).push({ datum: now, von: who, was: 'Verbesserung für die KI eingetragen: ' + (text.length > 140 ? text.slice(0, 140) + ' …' : text), felder: [] });
           }, `Ablage Person_${t.person}: Verbesserung zu Folien Teil ${t.k}`, t.daten);
           toast(`Gespeichert. Der KI-Agent arbeitet es ${AGENT_ZEIT} ein.`, 5000);
@@ -1301,7 +1396,7 @@
     ['ergebnis.titel', 'Titel (Ergebnisfolie)'], ['ergebnis.untertitel', 'Untertitel (Ergebnisfolie)'], ['ergebnis.wert', 'Zahl'], ['ergebnis.wertText', 'Text zur Zahl'],
     ['ergebnis.wertQuelle', 'Quelle zur Zahl'], ['ergebnis.kacheln', 'Kacheln'], ['ergebnis.rechenweg', 'Rechenweg'], ['ergebnis.befund', 'Befund'], ['ergebnis.befundQuelle', 'Quelle zum Befund'],
     ['ergebnis.notiz', 'Notizen Ergebnisfolie'], ['pruefung.titel', 'Titel (Prüffolie)'], ['pruefung.untertitel', 'Untertitel (Prüffolie)'], ['pruefung.kiAntwort', 'Antwort der KI'],
-    ['pruefung.stelle', 'Stelle in der Unterlage'], ['pruefung.urteil', 'Urteil'], ['pruefung.urteilText', 'Begründung des Urteils'], ['pruefung.zusatz', 'Zusatzkasten'], ['pruefung.bild', 'Bild'],
+    ['pruefung.stelle', 'Stelle in der Unterlage'], ['pruefung.urteil', 'Urteil'], ['pruefung.urteilText', 'Begründung des Urteils'], ['pruefung.zusatz', 'Zusatzkasten'], ['pruefung.bilder', 'Bilder'],
     ['pruefung.notiz', 'Notizen Prüffolie'], ['kiZeile.werkzeug', 'KI-Tabelle: Werkzeug'], ['kiZeile.wofuer', 'KI-Tabelle: Wofür'], ['kiZeile.wieGeprueft', 'KI-Tabelle: Wie geprüft']
   ];
   const getP = (o, path) => path.split('.').reduce((x, k) => (x == null ? undefined : x[k]), o);
@@ -1311,12 +1406,15 @@
     e.kacheln = (e.kacheln || []).filter(k => k && (String(k.wert || '').trim() || String(k.text || '').trim()));
     e.rechenweg = (e.rechenweg || []).filter(r => r && (String(r.schritt || '').trim() || String(r.rechnung || '').trim() || String(r.quelle || '').trim())).map(r => ({ schritt: r.schritt || '', rechnung: r.rechnung || '', quelle: r.quelle || '', fett: !!r.fett }));
     p.zusatz = (p.zusatz || []).filter(z => z && (String(z.titel || '').trim() || String(z.text || '').trim()));
+    p.bilder = Folien.bilder(p).map(b => ({ pfad: b.pfad, w: b.w, h: b.h, alt: b.alt || '' }));
     return d;
   }
   function foEditor(panel, proj, t, startNr) {
     const orig = foNorm(JSON.parse(JSON.stringify(t.daten)));
     const d = JSON.parse(JSON.stringify(orig));
-    let neuesBild = null; // {file, url, w, h}
+    // Bilder der Prüffolie: vorhandene {pfad, w, h, alt}, neue zusätzlich {neu, file, url}
+    let bilder = d.pruefung.bilder.map(b => Object.assign({}, b));
+    const bilderWert = () => bilder.map((b, i) => ({ pfad: b.neu ? '__neu__' + i : b.pfad, w: b.w, h: b.h, alt: b.alt || '' }));
     const L = Folien.LIMIT;
     const inp = (path, label, max, o = {}) => {
       const v = getP(d, path) == null ? '' : getP(d, path);
@@ -1358,9 +1456,9 @@
             <label class="fo-f"><span>Urteil</span><select data-p="pruefung.urteil"><option value="">noch offen</option>${Object.entries(Folien.URTEILE).map(([k, u]) => `<option value="${k}" ${d.pruefung.urteil === k ? 'selected' : ''}>${esc(u.label)}</option>`).join('')}</select></label>
             ${inp('pruefung.urteilText', 'Begründung des Urteils (wie geprüft)', L.urteilText, { rows: 3 })}
             ${[0, 1, 2].map(i => `<div class="fo-box"><b>Zusatz ${i + 1}</b> <small class="muted">z. B. Wo gesucht, Entscheidung, Ort im Haus</small>${inp(`pruefung.zusatz.${i}.titel`, 'Überschrift', L.zTitel)}${inp(`pruefung.zusatz.${i}.text`, 'Text', L.zText, { rows: 2 })}</div>`).join('')}
-            <div class="fo-box"><b>Bild</b> <small class="muted">z. B. Bildschirmfoto aus dem 3D-Modell; PNG oder JPG, erscheint rechts im Zusatzkasten</small>
+            <div class="fo-box"><b>Bilder</b> <small class="muted">z. B. Bildschirmfotos aus dem 3D-Modell; bis zu ${L.bilder} PNG oder JPG, mehrere auf einmal wählbar; erscheinen nebeneinander im Zusatzkasten</small>
               <div class="fo-bild" id="fo-bild"></div>
-              <label class="fo-f"><span>Bild wählen</span><input type="file" id="fo-bild-in" accept="image/png,image/jpeg"></label></div>
+              <label class="fo-f"><span>Bilder hinzufügen</span><input type="file" id="fo-bild-in" accept="image/png,image/jpeg" multiple></label></div>
             ${inp('pruefung.notiz', 'Notizen für den Vortrag', L.notiz, { rows: 3 })}
           </fieldset>
           <fieldset><legend>Folie 12: Ihre Zeile in der Tabelle zum KI-Einsatz</legend>
@@ -1379,15 +1477,15 @@
       v.ergebnis.rechenweg.forEach((r, i) => { r._i = i; }); v.ergebnis.kacheln.forEach((k, i) => { k._i = i; }); v.pruefung.zusatz.forEach((z, i) => { z._i = i; });
       foNorm(v);
       v.ergebnis.rechenweg = d.ergebnis.rechenweg.map((r, i) => Object.assign({ _i: i }, r)).filter(r => String(r.schritt || '').trim() || String(r.rechnung || '').trim() || String(r.quelle || '').trim());
-      if (neuesBild) v.pruefung.bild = { pfad: '__neu__', w: neuesBild.w, h: neuesBild.h, alt: neuesBild.alt };
+      v.pruefung.bilder = bilderWert(); v.pruefung.bild = null;
       const all = foDeck({ k: t.k, daten: v }, t.k);
       const mine = all.filter(s => s.teil === t.k).concat(all.filter(s => s.typ === 'ki'));
-      prev.innerHTML = foSlidesHtml(mine, view, 'gross', p => (p === '__neu__' ? (neuesBild ? neuesBild.url : '') : foBild(p, view)));
+      prev.innerHTML = foSlidesHtml(mine, view, 'gross', p => (p.startsWith('__neu__') ? ((bilder[+p.slice(7)] || {}).url || '') : foBild(p, view)));
     };
     const view = () => { render(); return status(); };
     const status = () => {
       const w = werte();
-      if (neuesBild) w.pruefung.bild = { pfad: '__neu__', w: neuesBild.w, h: neuesBild.h, alt: neuesBild.alt };
+      w.pruefung.bilder = bilderWert();
       foCheck(prev);
       const pr = Folien.pruefen(w);
       $('#fo-probleme', panel).innerHTML = pr.map(x => `<li>${esc(x)}</li>`).join('');
@@ -1397,7 +1495,6 @@
       });
       const changed = foChanges(orig, w);
       $('#fo-state', panel).textContent = changed.length ? `Geändert: ${changed.map(c => c[1]).join(', ')}` : 'Noch nichts geändert.';
-      if (neuesBild) w.pruefung.bild = null;
       return w;
     };
     // ---- Direkt auf der Folie schreiben
@@ -1460,14 +1557,15 @@
       (m.querySelector('[aria-checked="true"]') || m.firstElementChild).focus();
     };
     const showBild = () => {
-      const b = neuesBild || d.pruefung.bild;
-      $('#fo-bild', panel).innerHTML = b ? `<span>${esc(neuesBild ? neuesBild.file.name : b.pfad.split('/').pop())}</span>
-        <label class="fo-f"><span>Beschreibung (für Screenreader)</span><input id="fo-bild-alt" value="${esc((neuesBild || b).alt || '')}"></label>
-        <button type="button" class="btn small" id="fo-bild-weg">Bild entfernen</button>` : '<span class="muted small">Kein Bild.</span>';
-      const alt = $('#fo-bild-alt', panel);
-      if (alt) alt.oninput = () => { if (neuesBild) neuesBild.alt = alt.value; else d.pruefung.bild.alt = alt.value; view(); };
-      const weg = $('#fo-bild-weg', panel);
-      if (weg) weg.onclick = () => { neuesBild = null; d.pruefung.bild = null; $('#fo-bild-in', panel).value = ''; showBild(); view(); };
+      const box = $('#fo-bild', panel);
+      box.innerHTML = bilder.length ? bilder.map((b, i) => `<div class="fo-bild-e"><span><b>Bild ${i + 1}</b> ${esc(b.neu ? b.file.name : b.pfad.split('/').pop())}${b.neu ? ' <span class="muted small">(neu)</span>' : ''}</span>
+        <label class="fo-f"><span>Beschreibung (für Screenreader)</span><input data-bild-alt="${i}" value="${esc(b.alt || '')}"></label>
+        <span class="btnrow">${i ? `<button type="button" class="btn small" data-bild-hoch="${i}" aria-label="Bild ${i + 1} nach links">◀</button>` : ''}<button type="button" class="btn small" data-bild-weg="${i}">Bild entfernen</button></span></div>`).join('') : '<span class="muted small">Kein Bild.</span>';
+      $$('[data-bild-alt]', box).forEach(x => { x.oninput = () => { bilder[+x.dataset.bildAlt].alt = x.value; view(); }; });
+      $$('[data-bild-weg]', box).forEach(x => { x.onclick = () => { bilder.splice(+x.dataset.bildWeg, 1); showBild(); view(); }; });
+      $$('[data-bild-hoch]', box).forEach(x => { x.onclick = () => { const i = +x.dataset.bildHoch; [bilder[i - 1], bilder[i]] = [bilder[i], bilder[i - 1]]; showBild(); view(); }; });
+      const lab = $('#fo-bild-in', panel).closest('label');
+      lab.hidden = bilder.length >= L.bilder;
     };
     let timer;
     form.addEventListener('input', e => {
@@ -1476,23 +1574,28 @@
       clearTimeout(timer); timer = setTimeout(view, 120);
     });
     form.addEventListener('change', e => { const x = e.target; if (x.dataset.p) { setP(d, x.dataset.p, x.type === 'checkbox' ? x.checked : x.value); view(); } });
-    $('#fo-bild-in', panel).onchange = e => {
-      const f = e.target.files[0]; if (!f) return;
-      if (!/^image\/(png|jpeg)$/.test(f.type)) { toast('Bitte ein PNG- oder JPG-Bild wählen.'); return; }
-      if (f.size > 8 * 1048576) { toast('Das Bild ist größer als 8 MB.'); return; }
-      const url = URL.createObjectURL(f), im = new Image();
-      im.onload = () => { neuesBild = { file: f, url, w: im.naturalWidth, h: im.naturalHeight, alt: (d.pruefung.bild && d.pruefung.bild.alt) || '' }; showBild(); view(); };
-      im.src = url;
+    $('#fo-bild-in', panel).onchange = async e => {
+      const files = [...e.target.files]; e.target.value = '';
+      const platz = L.bilder - bilder.length;
+      if (files.length > platz) toast(`Höchstens ${L.bilder} Bilder pro Folie; ${platz ? `nur die ersten ${platz} werden übernommen` : 'erst ein Bild entfernen'}.`, 5000);
+      for (const f of files.slice(0, Math.max(0, platz))) {
+        if (!/^image\/(png|jpeg)$/.test(f.type)) { toast(`${f.name}: bitte ein PNG- oder JPG-Bild wählen.`); continue; }
+        if (f.size > 8 * 1048576) { toast(`${f.name} ist größer als 8 MB.`); continue; }
+        const url = URL.createObjectURL(f), im = new Image();
+        const ok = await new Promise(res => { im.onload = () => res(true); im.onerror = () => res(false); im.src = url; });
+        if (!ok) { toast(`${f.name} lässt sich nicht als Bild lesen.`); continue; }
+        bilder.push({ neu: true, file: f, url, w: im.naturalWidth, h: im.naturalHeight, alt: '' });
+      }
+      showBild(); view();
     };
     $('#fo-close', panel).onclick = async () => {
-      if (foChanges(orig, view()).length || neuesBild) { if (!await ask('Änderungen verwerfen?', [], 'Verwerfen', 'Ihre Änderungen an den Folien sind noch nicht gespeichert.')) return; }
+      if (foChanges(orig, view()).length) { if (!await ask('Änderungen verwerfen?', [], 'Verwerfen', 'Ihre Änderungen an den Folien sind noch nicht gespeichert.')) return; }
       foPanel(panel, proj);
     };
     form.onsubmit = async e => {
       e.preventDefault();
       const w = view();
       const changes = foChanges(orig, w);
-      if (neuesBild && !changes.some(c => c[0] === 'pruefung.bild')) changes.push(['pruefung.bild', 'Bild']);
       if (!changes.length) { toast('Es gibt nichts zu speichern.'); return; }
       const lang = $$('.fo-warn', prev).filter(x => !x.hidden).length;
       const was = await foWasDialog(changes.map(c => c[1]), lang);
@@ -1501,18 +1604,24 @@
       const me = Ablage.auth.user(), who = me ? me.name : (Ablage.LS.get('name', '') || 'Gruppe');
       panel.classList.add('busy');
       try {
-        if (neuesBild) {
-          const z = n => String(n).padStart(2, '0'), d0 = new Date();
-          const fname = `${d0.getFullYear()}-${z(d0.getMonth() + 1)}-${z(d0.getDate())}_${z(d0.getHours())}${z(d0.getMinutes())}_${slug(neuesBild.file.name.replace(/\.[^.]+$/, '')) || 'bild'}.${neuesBild.file.type === 'image/png' ? 'png' : 'jpg'}`;
-          const person = `Person_${t.person}`, dir = `${FO_DIR}/bilder`;
-          const file = new File([neuesBild.file], fname, { type: neuesBild.file.type });
-          toast('Bild wird hochgeladen …', 60000);
-          await Ablage.github.upload(person, dir, file);
-          await Ablage.github.setMeta(person, { [`${dir}/${fname}`]: { herkunft: `Bild für Folie ${t.k * 2 + 1} der gemeinsamen Präsentation`, von: who, am: new Date().toLocaleDateString('de-DE') } });
-          w.pruefung.bild = { pfad: `${Ablage.config.ablagePfad}/${person}/${dir}/${fname}`, w: neuesBild.w, h: neuesBild.h, alt: neuesBild.alt || '' };
+        const neue = bilder.filter(b => b.neu);
+        if (neue.length) {
+          const z = n => String(n).padStart(2, '0'), d0 = new Date(), stamp = `${d0.getFullYear()}-${z(d0.getMonth() + 1)}-${z(d0.getDate())}_${z(d0.getHours())}${z(d0.getMinutes())}`;
+          const person = `Person_${t.person}`, dir = `${FO_DIR}/bilder`, meta = {};
+          for (let i = 0; i < neue.length; i++) {
+            const b = neue[i];
+            const fname = `${stamp}_${slug(b.file.name.replace(/\.[^.]+$/, '')) || 'bild'}${neue.length > 1 ? '_' + (i + 1) : ''}.${b.file.type === 'image/png' ? 'png' : 'jpg'}`;
+            toast(neue.length > 1 ? `Bild ${i + 1} von ${neue.length} wird hochgeladen …` : 'Bild wird hochgeladen …', 60000);
+            await Ablage.github.upload(person, dir, new File([b.file], fname, { type: b.file.type }));
+            meta[`${dir}/${fname}`] = { herkunft: `Bild für Folie ${t.k * 2 + 1} der gemeinsamen Präsentation`, von: who, am: d0.toLocaleDateString('de-DE') };
+            Object.assign(b, { neu: false, pfad: `${Ablage.config.ablagePfad}/${person}/${dir}/${fname}` });
+          }
+          await Ablage.github.setMeta(person, meta);
         }
+        w.pruefung.bilder = bilderWert();
         await Ablage.repoJson.update(t.pfad, fresh => {
           for (const [path] of changes) setP(fresh, path, JSON.parse(JSON.stringify(getP(w, path) === undefined ? null : getP(w, path))));
+          if (changes.some(c => c[0] === 'pruefung.bilder') && fresh.pruefung) delete fresh.pruefung.bild;
           (fresh.protokoll = fresh.protokoll || []).push({ datum: new Date().toISOString(), von: who, was, felder: changes.map(c => c[1]) });
         }, `Ablage Person_${t.person}: Folien Teil ${t.k}: ${was.slice(0, 80)}`, t.daten);
         toast('Gespeichert und im Änderungsprotokoll eingetragen.', 4000);
