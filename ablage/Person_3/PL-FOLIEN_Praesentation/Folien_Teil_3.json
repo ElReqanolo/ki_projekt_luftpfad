@@ -5,7 +5,7 @@
  "quelle": "PL3",
  "ergebnis": {
   "titel": "Teil 3: Näherung mit dem Index",
-  "untertitel": "Welchen Satz Ingenieur ergibt der Verbraucherpreisindex zum 01.01.2027?",
+  "untertitel": "Welchen Ingenieursatz ergibt der Verbraucherpreisindex zum 01.01.2027?",
   "wert": "107,55 €",
   "wertText": "vorläufiger Satz Ingenieur je Stunde zum 01.01.2027, mit dem Indexstand September 2026",
   "wertQuelle": "07.24.03.011, S. 1 · Indexreihen_VPI_Basiszins.xlsx, Blatt VPI",
@@ -57,7 +57,7 @@
     "fett": false
    }
   ],
-  "befund": "Nicht zum 01.01.2027 passt der letzte Stand der Tabelle (September 2026, 124,1 Punkte), denn der Brief rechnet mit dem Januarwert; 107,55 € ist deshalb nur vorläufig und wird mit dem Januarwert 2027 neu gerechnet.",
+  "befund": "Zum 01.01.2027 passt der letzte Stand der Tabelle nicht(September 2026, 124,1 Punkte), denn der Brief rechnet mit dem Januarwert von 2024; 107,55 € ist deshalb nur vorläufig und muss mit dem Januarwert von 2027 neu gerechnet werden.",
   "befundQuelle": "Indexreihen_VPI_Basiszins.xlsx, Blatt VPI · 07.24.03.011, S. 1 · Postfach Nr. 15",
   "notiz": "Formel wie im Preisbrief von 2023: Satz mal neuer Wert durch alter Wert. Beide Indexwerte haben Basis 2020 und lassen sich deshalb teilen. Die Abrechnung hat die Tabelle laut Postfach Nr. 15 nur bis September nachgetragen."
  },
@@ -67,7 +67,7 @@
   "kiAntwort": "„Vorläufiger Satz Ingenieur zum 01.01.2027: 101,74 × 124,1 / 117,4 = 107,55 EUR; letzter Wert der Tabelle 124,1 Punkte (September 2026).“",
   "stelle": "Indexreihen_VPI_Basiszins.xlsx, Blatt VPI, letzte Zeile 2026-09; 07.24.03.011, S. 1",
   "urteil": "stimmt",
-  "urteilText": "Als vorläufiger Wert: 107,55 € entspricht dem Stand September 2026, für die Monate danach gibt es noch keinen Wert. Neu rechnen, sobald der Januarwert 2027 da ist.",
+  "urteilText": "Als vorläufiger Wert: 107,55 € entspricht dem Stand September 2026, für die Monate danach gibt es noch keinen Wert. Neu berechnen, sobald der Januarwert 2027 da ist.",
   "zusatz": [
    {
     "titel": "Neu rechnen",
@@ -84,7 +84,7 @@
  "kiZeile": {
   "werkzeug": "Claude, Projektakte mit unseren Unterlagen",
   "wofuer": "Indexrechnung aufgestellt und vorläufigen Satz berechnet",
-  "wieGeprueft": "117,4 und 124,1 im Blatt VPI nachgeschlagen, Methode am Brief 07.24.03.011 nachgerechnet (95,93 × 117,4 / 110,7 = 101,74)"
+  "wieGeprueft": "Mit Gemini und ChatGPT nachrechnen lassen, sowie selbst 117,4 und 124,1 im Blatt VPI nachgeschlagen, Methode am Brief 07.24.03.011 nachgerechnet (95,93 × 117,4 / 110,7 = 101,74)"
  },
  "fertig": false,
  "offen": [
@@ -98,6 +98,17 @@
    "von": "Claude",
    "was": "Folien für Teil 3 aus dem abgenommenen KI-Ergebnis angelegt (ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v3.md)",
    "felder": []
+  },
+  {
+   "datum": "2026-12-14T19:05:00.201Z",
+   "von": "Selim Ahrens",
+   "was": "Einige Formulierungen angepasst, da ein paar Sätze etwas unlogisch klangen. Ansonsten keine Fehler vorzufinden. Dazu noch ergänzt: Geprüft indem ich die Werte nochmals mit anderen KI-Agenten gerechnet habe.",
+   "felder": [
+    "Untertitel (Ergebnisfolie)",
+    "Befund",
+    "Begründung des Urteils",
+    "KI-Tabelle: Wie geprüft"
+   ]
   }
  ]
 }
