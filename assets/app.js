@@ -492,16 +492,80 @@
     if (Ablage.status.data) statusPanel($('#st-panel'), p);
     assignUI(p);
     const zb = $('#zip-proj'); if (zb) zb.onclick = () => zipFiles(fs, `${p.id}_${slug(p.titel)}.zip`);
-    // Dateien aus der Ablage, die in einem Ordner mit der Projektnummer liegen
-    const box = $('#proj-ablage');
+    projAblage($('#proj-ablage'), p);
+  }
+
+  // Dateien aus der Ablage, die in einem Ordner mit der Projektnummer liegen; dazu Hochladen (mehrere Dateien auf einmal)
+  // direkt in den Projektordner der eigenen Ablage. Admin und Token-Betrieb wählen die Ablage, Standard ist die federführende Person.
+  async function projAblage(box, p) {
+    const id = p.id, ordner = projFolder(p);
+    const ziele = () => {
+      const me = Ablage.auth.user();
+      if (Ablage.backend().name === 'github' && Ablage.auth.enabled()) {
+        if (!me) return [];
+        return me.role === 'admin' ? [1, 2, 3, 4, 5] : me.person ? [+me.person] : [];
+      }
+      return [1, 2, 3, 4, 5];
+    };
+    const zs = ziele();
+    const vorwahl = zs.includes(p.person) ? p.person : (p.persons || []).find(n => zs.includes(n)) || zs[0];
+    let hits = [], fehler = '';
     try {
       const all = await Ablage.backend().listAll();
-      const hits = all.filter(x => x.path.split('/').some(seg => seg === id || seg.startsWith(id + '_')));
-      box.innerHTML = `<h2>In der Datenablage abgelegt <small>${hits.length}</small></h2>` + (hits.length ? `<table class="grid files"><thead><tr><th>Datei</th><th>Person</th><th>Größe</th><th></th></tr></thead><tbody>
+      hits = all.filter(x => x.path.split('/').some(seg => seg === id || seg === ordner || seg.startsWith(id + '_')));
+    } catch (e) { fehler = e.message; }
+    if (!document.body.contains(box)) return;
+    const wahl = zs.length > 1 ? `<label class="pa-ziel">in die Ablage von <select id="pa-person">${zs.map(n => `<option value="${n}" ${n === vorwahl ? 'selected' : ''}>${esc(PERS[n] ? PERS[n].name : 'Person ' + n)}</option>`).join('')}</select></label>` : '';
+    const hint = !Ablage.auth.enabled() || Ablage.backend().name !== 'github' ? ''
+      : !Ablage.auth.user() ? `Zum Hochladen bitte <button type="button" class="link" data-login>anmelden</button>.`
+      : !zs.length ? 'Ihr Konto hat keine Personennummer und keine eigene Ablage; hochladen kann hier nur eine Person aus der Gruppe oder das Admin-Konto.'
+      : '';
+    box.innerHTML = `<div class="row-between"><h2>In der Datenablage abgelegt <small>${hits.length}</small></h2>
+        <div class="btnrow">${wahl}<label class="btn ${zs.length ? '' : 'disabled'}">Dateien hochladen<input type="file" id="pa-files" multiple hidden ${zs.length ? '' : 'disabled'}></label></div></div>
+      <p class="hint">Mehrere Dateien auf einmal auswählen oder hierher ziehen. Sie landen in der Datenablage${zs.length === 1 ? ` von ${esc(PERS[zs[0]] ? PERS[zs[0]].name : 'Person ' + zs[0])}` : ''} im Ordner „${esc(ordner)}“. ${hint}</p>
+      <div class="dropzone pa-drop" id="pa-drop">${fehler ? `<p class="hint">${esc(fehler)}</p>` : hits.length ? `<table class="grid files"><thead><tr><th>Datei</th><th>Person</th><th>Größe</th><th></th></tr></thead><tbody>
         ${hits.map(h => { const n = +h.person.split('_')[1]; return `<tr><td>${esc(h.path)}</td><td>${PERS[n] ? personLink(n) : esc(h.person)}</td><td class="num">${fmtSize(h.size || 0)}</td>
           <td class="act"><button class="btn small" data-dl-ablage="${esc(h.person)}|${esc(h.path)}">Herunterladen</button></td></tr>`; }).join('')}</tbody></table>`
-        : `<p class="hint">Noch nichts abgelegt. Dateien, die eine Person in ihrer Datenablage im Ordner „${esc(projFolder(p))}“ ablegt, erscheinen hier.</p>`);
-    } catch (e) { box.innerHTML = `<h2>In der Datenablage abgelegt</h2><p class="hint">${esc(e.message)}</p>`; }
+        : `<p class="hint">Noch nichts abgelegt. Dateien im Ordner „${esc(ordner)}“ einer Datenablage erscheinen hier.</p>`}
+        <p class="drop-hint">Dateien hierher ziehen, um sie hochzuladen.</p></div>`;
+
+    async function hochladen(fileList) {
+      const list = [...fileList].filter(f => f.size || f.type); if (!list.length) return;
+      const be = Ablage.backend(), me = Ablage.auth.user();
+      if (be.name === 'github' && Ablage.auth.enabled() && !me) { loginDialog('Zum Hochladen bitte anmelden.'); return; }
+      if (!zs.length) { toast('Ihr Konto hat keine eigene Ablage.', 5000); return; }
+      const nr = +(($('#pa-person', box) || {}).value || zs[0]), person = `Person_${nr}`;
+      if (!be.canWritePerson(person)) { if (be.name === 'github' && !Ablage.auth.enabled()) settings('Zum Hochladen braucht die gemeinsame Ablage ein GitHub-Token.'); else toast(`In die Ablage von ${PERS[nr] ? PERS[nr].name : person} dürfen Sie nicht schreiben.`, 5000); return; }
+      const zuGross = list.find(f => f.size > 50 * 1048576);
+      if (zuGross) { toast(`${zuGross.name} ist größer als 50 MB.`, 5000); return; }
+      const info = await ask(`${list.length} ${list.length === 1 ? 'Datei' : 'Dateien'} zu ${id} hochladen`, [
+        { name: 'herkunft', label: 'Herkunft oder Quelle', value: `Zu Projekt ${id}`, hint: list.map(f => f.name).join(', ') },
+        { name: 'von', label: 'Abgelegt von', value: (me || {}).name || Ablage.LS.get('name', '') }], 'Hochladen', `Ziel: ablage/${person}/${ordner}`);
+      if (!info) return;
+      if (info.von) Ablage.LS.set('name', info.von);
+      box.classList.add('busy');
+      const am = new Date().toLocaleDateString('de-DE'), meta = {};
+      let fertig = 0;
+      try {
+        for (const f of list) {
+          f.relPath = f.name;
+          toast(`Lade hoch: ${f.name} (${fertig + 1}/${list.length})`, 60000);
+          await be.upload(person, ordner, f);
+          meta[`${ordner}/${f.name}`] = { herkunft: info.herkunft, von: info.von, am };
+          fertig++;
+        }
+        toast(`${list.length} ${list.length === 1 ? 'Datei' : 'Dateien'} hochgeladen.`);
+      } catch (e) { toast(`Nach ${fertig} von ${list.length} abgebrochen: ${e.message}`, 7000); }
+      try { if (fertig) await be.setMeta(person, meta); } catch (e) { toast('Herkunftsangaben nicht gespeichert: ' + e.message, 6000); }
+      box.classList.remove('busy');
+      projAblage(box, p);
+    }
+    const inp = $('#pa-files', box);
+    inp.onchange = () => { const fl = [...inp.files]; inp.value = ''; hochladen(fl); };
+    const drop = $('#pa-drop', box);
+    drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+    drop.ondragleave = () => drop.classList.remove('over');
+    drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); hochladen(e.dataTransfer.files); };
   }
 
   // ------------------------------------------------------------------ Eigenes Projekt anlegen oder bearbeiten
@@ -666,7 +730,7 @@
         <form class="fb-form" id="fb-form">
           <label for="fb-text">${o.status === 'offen' ? 'Hinweis für die KI (optional)' : o.status === 'infos' ? 'Fehlende Infos eintragen' : 'Verbesserungen oder Fehler'}</label>
           <textarea id="fb-text" rows="5" placeholder="${o.status === 'infos' ? 'Zum Beispiel: Funktion laut meinem Personenbriefing: Technische Geschäftsführung (Henrike Baum) …' : o.status === 'offen' ? 'Zum Beispiel: Bitte die Zinsen bis zum 18.11. rechnen.' : 'Was ist falsch, was fehlt, was soll anders werden? Gern mit Datei und Stelle.'}" ${canWrite ? '' : 'disabled'}></textarea>
-          <label class="fb-attach">Dateien anhängen (optional)<input type="file" id="fb-files" multiple ${canWrite ? '' : 'disabled'}>
+          <label class="fb-attach">Dateien anhängen (optional, mehrere möglich)<input type="file" id="fb-files" multiple ${canWrite ? '' : 'disabled'}>
             <small>Zum Beispiel eine korrigierte Tabelle, ein Bildschirmfoto der richtigen Stelle oder eine Antwort aus dem Kursteam. Die Dateien landen in der Ablage von ${p.person ? esc(PERS[p.person].name) : 'der zugeteilten Person'} unter „${esc(projFolder(p))}/Verbesserungen“.</small></label>
           <ul class="fb-picked" id="fb-picked"></ul>
           <div class="fb-row">${me ? `<span class="muted small">Eingetragen als <b>${esc(me.name)}</b></span><input type="hidden" id="fb-von" value="${esc(me.name)}">` : `<label>Name <input id="fb-von" value="${esc(Ablage.LS.get('name', ''))}" placeholder="Ihr Name" ${canWrite ? '' : 'disabled'}></label>`}
@@ -678,6 +742,7 @@
       ${o.verlauf.length ? `<details class="acc"><summary>Verlauf (${o.verlauf.length})</summary><ol class="verlauf">${o.verlauf.slice().reverse().map(v => `<li><span class="muted small">${fmtDT(v.datum)}</span> <b>${esc(v.von || '')}</b> ${esc(v.text || v.art)}</li>`).join('')}</ol></details>` : ''}`;
 
     const now = () => new Date().toISOString();
+    const fbPicked = [];
     const save = async (fn, msg, done) => {
       el.classList.add('busy');
       try { await Ablage.status.update(p.id, fn, msg); toast(done); } catch (e) { toast(e.message, 6000); }
@@ -686,7 +751,7 @@
     const form = $('#fb-form', el);
     if (form) form.onsubmit = async e => {
       e.preventDefault();
-      const picked = [...(($('#fb-files', el) || {}).files || [])];
+      const picked = fbPicked.slice();
       let text = $('#fb-text', el).value.trim(); const von = $('#fb-von', el).value.trim();
       if (!text && picked.length) text = 'Siehe angehängte Dateien.';
       if (!text) { toast('Bitte zuerst eintragen, was verbessert werden soll.'); $('#fb-text', el).focus(); return; }
@@ -722,8 +787,14 @@
         x.verlauf.push({ datum: now(), von, art: wasInfo ? 'infos' : 'feedback', text: wasInfo ? 'Fehlende Infos eingetragen, Status „Überprüft“' : toCheck ? 'Verbesserungen eingetragen, Status „Überprüft“' : 'Hinweis für die KI eingetragen' });
       }, `Status ${p.id}: ${o.status === 'infos' ? 'Infos' : 'Feedback'} von ${von}`, o.status === 'offen' ? 'Hinweis gespeichert.' : 'Gespeichert. Status: Überprüft.');
     };
-    const fi = $('#fb-files', el);
-    if (fi) fi.onchange = () => { $('#fb-picked', el).innerHTML = [...fi.files].map(f => `<li>${esc(f.name)} <span class="muted small">${fmtSize(f.size)}</span></li>`).join(''); };
+    // Auswahl sammelt sich: weitere Dateien (auch aus anderen Ordnern) kommen dazu, einzelne lassen sich wieder entfernen
+    const fi = $('#fb-files', el), fbList = $('#fb-picked', el);
+    const fbDraw = () => { fbList.innerHTML = fbPicked.map((f, i) => `<li>${esc(f.name)} <span class="muted small">${fmtSize(f.size)}</span> <button type="button" class="link" data-fb-rm="${i}" aria-label="${esc(f.name)} entfernen">entfernen</button></li>`).join(''); };
+    if (fi) fi.onchange = () => {
+      for (const f of fi.files) if (!fbPicked.some(x => x.name === f.name && x.size === f.size)) fbPicked.push(f);
+      fi.value = ''; fbDraw();
+    };
+    if (fbList) fbList.onclick = e => { const b = e.target.closest('[data-fb-rm]'); if (b) { fbPicked.splice(+b.dataset.fbRm, 1); fbDraw(); } };
     const ok = $('#fb-ok', el);
     if (ok) ok.onchange = async () => {
       const von = (me && me.name) || Ablage.LS.get('name', '') || (await ask('Projekt abnehmen', [{ name: 'von', label: 'Ihr Name' }], 'Abnehmen') || {}).von;
