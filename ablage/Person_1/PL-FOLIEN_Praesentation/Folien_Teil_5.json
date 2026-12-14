@@ -73,9 +73,9 @@
    }
   ],
   "bild": {
-   "pfad": "ablage/Person_1/PL-FOLIEN_Praesentation/bilder/2026-12-14_1326_IMG_0108.jpg",
-   "w": 1640,
-   "h": 2060,
+   "pfad": "ablage/Person_1/PL-FOLIEN_Praesentation/bilder/2026-12-14_1352_IMG_0107.jpg",
+   "w": 2322,
+   "h": 1326,
    "alt": ""
   },
   "notiz": "Entscheidung C mit den Ergebnissen der anderen Teile begründen. Ort im 3D-Modell oder Geschossplan zeigen (Bildschirmfoto hier einfügen)."
@@ -122,6 +122,14 @@
    "was": "Urteil geschrieben",
    "felder": [
     "Begründung des Urteils"
+   ]
+  },
+  {
+   "datum": "2026-12-14T12:52:32.259Z",
+   "von": "Henrike Baum",
+   "was": "Bild hinzugefügt",
+   "felder": [
+    "Bild"
    ]
   }
  ]
