@@ -85,7 +85,7 @@
   "wofuer": "Rechnung mit Zuschlag und Entscheidungsvorlage aus den fünf Teilen",
   "wieGeprueft": "Satz in 07.24.03.011 S. 1, Zuschlag in 04.03.01.032 S. 1 und Pflichten im Scan 04.03.01.018 S. 2 nachgelesen, Räume im 3D-Modell"
  },
- "fertig": true,
+ "fertig": false,
  "offen": [
   "Urteil auf der Prüffolie eintragen (stimmt, widerspricht oder nicht belegt) und kurz begründen.",
   "Das Blatt verlangt den Ort auf der Folie im 3D-Modell oder Geschossplan: Bildschirmfoto hochladen (Feld „Bild“).",
@@ -136,6 +136,12 @@
    "datum": "2026-12-14T12:53:31.349Z",
    "von": "Henrike Baum",
    "was": "Teil als fertig markiert",
+   "felder": []
+  },
+  {
+   "datum": "2026-12-14T12:53:33.632Z",
+   "von": "Henrike Baum",
+   "was": "Markierung „fertig“ zurückgenommen",
    "felder": []
   }
  ]
