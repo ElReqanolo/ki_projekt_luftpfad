@@ -60,7 +60,7 @@
   "untertitel": "Unsere Wahl aus A, B und C, der Ort im Haus und eine geprüfte Antwort der KI",
   "kiAntwort": "„Zuschlag Samstag 25 % auf den Stundensatz.“",
   "stelle": "04.03.01.032 (Preisliste), S. 1, Abschnitt 2, Zeile Samstag",
-  "urteil": "",
+  "urteil": "stimmt",
   "urteilText": "",
   "zusatz": [
    {
@@ -72,7 +72,12 @@
     "text": "1. Untergeschoss: Raum 0200 RLT-Technikraum Süd (179,8 m²) und Raum 8027 RLT Technikraum Bürobereiche (159,8 m²), 3D-Modell Objektwelt, Stand 23.11.2026."
    }
   ],
-  "bild": null,
+  "bild": {
+   "pfad": "ablage/Person_1/PL-FOLIEN_Praesentation/bilder/2026-12-14_1326_IMG_0107.jpg",
+   "w": 2322,
+   "h": 1326,
+   "alt": ""
+  },
   "notiz": "Entscheidung C mit den Ergebnissen der anderen Teile begründen. Ort im 3D-Modell oder Geschossplan zeigen (Bildschirmfoto hier einfügen)."
  },
  "kiZeile": {
@@ -93,6 +98,15 @@
    "von": "Claude",
    "was": "Folien für Teil 5 aus dem abgenommenen KI-Ergebnis angelegt (ablage/Person_1/PL5_Pruefung_Teil_5/KI_Ergebnis_PL5_v4.md)",
    "felder": []
+  },
+  {
+   "datum": "2026-12-14T12:26:07.295Z",
+   "von": "Henrike Baum",
+   "was": "Ein Bild hinzugefügt",
+   "felder": [
+    "Urteil",
+    "Bild"
+   ]
   }
  ]
 }
