@@ -61,7 +61,7 @@
   "kiAntwort": "„Zuschlag Samstag 25 % auf den Stundensatz.“",
   "stelle": "04.03.01.032 (Preisliste), S. 1, Abschnitt 2, Zeile Samstag",
   "urteil": "stimmt",
-  "urteilText": "",
+  "urteilText": "Die Antwort der KI stimmt da der Zuschlag für Ingenieure am Samstag 25% ist auf den Stundensatz.",
   "zusatz": [
    {
     "titel": "Entscheidung C",
@@ -114,6 +114,14 @@
    "was": "Bild hinzufügt",
    "felder": [
     "Bild"
+   ]
+  },
+  {
+   "datum": "2026-12-14T12:49:11.553Z",
+   "von": "Henrike Baum",
+   "was": "Urteil geschrieben",
+   "felder": [
+    "Begründung des Urteils"
    ]
   }
  ]
