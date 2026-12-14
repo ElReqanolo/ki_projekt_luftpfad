@@ -86,7 +86,7 @@
   "wofuer": "Indexrechnung aufgestellt und vorläufigen Satz berechnet",
   "wieGeprueft": "Mit Gemini und ChatGPT nachrechnen lassen, sowie selbst 117,4 und 124,1 im Blatt VPI nachgeschlagen, Methode am Brief 07.24.03.011 nachgerechnet (95,93 × 117,4 / 110,7 = 101,74)"
  },
- "fertig": false,
+ "fertig": true,
  "offen": [
   "Urteil „stimmt (als vorläufiger Wert)“ aus deinem Feedback zu PL3 übernommen: bitte bestätigen.",
   "Zeile für die letzte Folie ist ein Vorschlag der KI: bitte so anpassen, wie du wirklich geprüft hast."
@@ -109,6 +109,12 @@
     "Begründung des Urteils",
     "KI-Tabelle: Wie geprüft"
    ]
+  },
+  {
+   "datum": "2026-12-14T19:11:53.843Z",
+   "von": "Selim Ahrens",
+   "was": "Teil als fertig markiert",
+   "felder": []
   }
  ]
 }
