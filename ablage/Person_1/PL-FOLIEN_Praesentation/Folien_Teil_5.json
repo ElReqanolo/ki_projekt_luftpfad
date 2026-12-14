@@ -72,13 +72,21 @@
     "text": "1. Untergeschoss: Raum 0200 RLT-Technikraum Süd (179,8 m²) und Raum 8027 RLT Technikraum Bürobereiche (159,8 m²), 3D-Modell Objektwelt, Stand 23.11.2026."
    }
   ],
-  "bild": {
-   "pfad": "ablage/Person_1/PL-FOLIEN_Praesentation/bilder/2026-12-14_1352_IMG_0107.jpg",
-   "w": 2322,
-   "h": 1326,
-   "alt": ""
-  },
-  "notiz": "Entscheidung C mit den Ergebnissen der anderen Teile begründen. Ort im 3D-Modell oder Geschossplan zeigen (Bildschirmfoto hier einfügen)."
+  "notiz": "Entscheidung C mit den Ergebnissen der anderen Teile begründen. Ort im 3D-Modell oder Geschossplan zeigen (Bildschirmfoto hier einfügen).",
+  "bilder": [
+   {
+    "pfad": "ablage/Person_1/PL-FOLIEN_Praesentation/bilder/2026-12-14_1352_IMG_0107.jpg",
+    "w": 2322,
+    "h": 1326,
+    "alt": ""
+   },
+   {
+    "pfad": "ablage/Person_1/PL-FOLIEN_Praesentation/bilder/2026-12-14_1354_IMG_0108.jpg",
+    "w": 1640,
+    "h": 2060,
+    "alt": ""
+   }
+  ]
  },
  "kiZeile": {
   "werkzeug": "Claude, Projektakte mit unseren Unterlagen",
@@ -143,6 +151,14 @@
    "von": "Henrike Baum",
    "was": "Markierung „fertig“ zurückgenommen",
    "felder": []
+  },
+  {
+   "datum": "2026-12-14T12:54:20.605Z",
+   "von": "Henrike Baum",
+   "was": "Zweites Bild hinzugefügt",
+   "felder": [
+    "Bilder"
+   ]
   }
  ]
 }
