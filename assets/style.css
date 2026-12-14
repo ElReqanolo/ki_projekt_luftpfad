@@ -618,3 +618,5 @@ pre.text mark { background: #ffe27a; color: #0d2b48; box-shadow: 0 0 0 2px #ffe2
 .pa-ziel { font-size: .9rem; display: inline-flex; gap: .4em; align-items: center; margin-right: .5rem; }
 .pa-drop { min-height: 5rem; padding: .25rem; }
 .fb-picked .link { font-size: .8rem; }
+.fo-bild-e { display: flex; flex-direction: column; gap: .3rem; padding: .4rem 0; border-bottom: 1px solid var(--rule); }
+.fo-bild-e:last-child { border-bottom: 0; }
