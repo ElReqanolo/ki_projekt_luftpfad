@@ -102,6 +102,12 @@
    "text": "In Folie 2 von Kevin noch die Frage miteinbringen",
    "erledigt": true,
    "antwort": "Deine zweite Folie (Folie 3 der Präsentation) nennt jetzt im Untertitel die geprüfte Frage und im unteren Kasten die zweite Frage aus dem Prüfungsblatt; die Prozentfrage stand auf deiner ersten Folie (Folie 2) schon im Untertitel und ist unverändert."
+  },
+  {
+   "datum": "2026-12-16T12:28:45.643Z",
+   "von": "Kevin Schuster",
+   "text": "Kürze den Text auf Folie 2 welchen du als zu lang gekennzeichnet hast",
+   "erledigt": false
   }
  ],
  "protokoll": [
@@ -134,6 +140,12 @@
     "Urteil",
     "Begründung des Urteils"
    ]
+  },
+  {
+   "datum": "2026-12-16T12:28:45.643Z",
+   "von": "Kevin Schuster",
+   "was": "Verbesserung für die KI eingetragen: Kürze den Text auf Folie 2 welchen du als zu lang gekennzeichnet hast",
+   "felder": []
   }
  ]
 }
