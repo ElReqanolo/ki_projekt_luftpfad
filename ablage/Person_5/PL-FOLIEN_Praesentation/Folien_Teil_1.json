@@ -66,8 +66,8 @@
   "untertitel": "Geprüfte Frage: Wie hoch war der Satz Ingenieur bei Vertragsbeginn?",
   "kiAntwort": "„Satz Ingenieur bei Vertragsbeginn: 89,00 EUR je Stunde.“",
   "stelle": "04.03.01.018 (Vertrag, Scan), S. 2; 04.03.01.032 (Preisliste), S. 1, Zeile Ingenieur",
-  "urteil": "",
-  "urteilText": "",
+  "urteil": "stimmt",
+  "urteilText": "nachgeschlagen",
   "zusatz": [
    {
     "titel": "Frage aus dem Blatt",
@@ -124,6 +124,15 @@
    "felder": [
     "pruefung.untertitel",
     "pruefung.zusatz"
+   ]
+  },
+  {
+   "datum": "2026-12-16T12:27:40.211Z",
+   "von": "Kevin Schuster",
+   "was": "Geprüft",
+   "felder": [
+    "Urteil",
+    "Begründung des Urteils"
    ]
   }
  ]
