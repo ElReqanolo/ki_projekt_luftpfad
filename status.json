@@ -1,6 +1,6 @@
 {
  "version": 1,
- "letzterLauf": "2026-12-16T13:21:06+01:00",
+ "letzterLauf": "2026-12-16T13:33:37+01:00",
  "projekte": {
   "PL1": {
    "status": "fertig",
@@ -506,7 +506,7 @@
   "PL-FOLIEN": {
    "person": null,
    "status": "ki_erledigt",
-   "runde": 4,
+   "runde": 5,
    "ergebnis": [
     "ablage/Person_5/PL-FOLIEN_Praesentation/Folien_Teil_1.json",
     "ablage/Person_4/PL-FOLIEN_Praesentation/Folien_Teil_2.json",
@@ -514,7 +514,7 @@
     "ablage/Person_2/PL-FOLIEN_Praesentation/Folien_Teil_4.json",
     "ablage/Person_1/PL-FOLIEN_Praesentation/Folien_Teil_5.json"
    ],
-   "hinweis": "Runde 4: Verbesserung von Kevin Schuster zu Teil 1 eingearbeitet (Frage auf der Prüffolie, Folie 3). Offen: Urteil auf der Prüffolie von Teil 1 (Kevin Schuster); Teil 1 noch nicht als fertig markiert. Teil 2 bis 5 laut Prüfskript vollständig.",
+   "hinweis": "Runde 5: zu langen Text auf der Prüffolie von Teil 1 (Folie 3) gekürzt, Verbesserung von Kevin Schuster. Laut Prüfskript alle fünf Teile vollständig. Offen: Teil 1 als fertig markieren und die Zeile auf Folie 12 bestätigen (Kevin Schuster).",
    "feedback": [],
    "verlauf": [
     {
@@ -540,6 +540,12 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 4: Verbesserung von Kevin Schuster zu Teil 1 eingearbeitet (Frage auf der Prüffolie)"
+    },
+    {
+     "datum": "2026-12-16T13:33:37+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 5: Verbesserung von Kevin Schuster zu Teil 1 eingearbeitet (Text auf der Prüffolie gekürzt)"
     }
    ]
   },
