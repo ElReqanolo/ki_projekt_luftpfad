@@ -91,12 +91,25 @@
   "Urteil auf der Prüffolie eintragen (stimmt, widerspricht oder nicht belegt) und kurz begründen.",
   "Zeile für die letzte Folie ist ein Vorschlag der KI: bitte so anpassen, wie du wirklich geprüft hast."
  ],
- "verbesserungen": [],
+ "verbesserungen": [
+  {
+   "datum": "2026-12-16T11:58:20.615Z",
+   "von": "Kevin Schuster",
+   "text": "In Folie 2 von Kevin noch die Frage miteinbringen",
+   "erledigt": false
+  }
+ ],
  "protokoll": [
   {
    "datum": "2026-12-12T14:30:00+01:00",
    "von": "Claude",
    "was": "Folien für Teil 1 aus dem abgenommenen KI-Ergebnis angelegt (ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v4.md)",
+   "felder": []
+  },
+  {
+   "datum": "2026-12-16T11:58:20.615Z",
+   "von": "Kevin Schuster",
+   "was": "Verbesserung für die KI eingetragen: In Folie 2 von Kevin noch die Frage miteinbringen",
    "felder": []
   }
  ]
