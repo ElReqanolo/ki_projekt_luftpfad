@@ -1549,6 +1549,33 @@
     "am": "2026-12-17T12:22:48.414Z",
     "ordner": "G04_Sprachtext_Henrike"
    }
+  },
+  "G05": {
+   "person": 4,
+   "status": "offen",
+   "runde": 0,
+   "ergebnis": [],
+   "hinweis": "",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "2026-12-17T12:24:34.290Z",
+     "von": "Admin",
+     "art": "neu",
+     "text": "Projekt auf der Webseite angelegt"
+    }
+   ],
+   "eigen": {
+    "titel": "Sprachtext Elena",
+    "worum": "Es soll ein Sprachtext für die KI Präsentation erstellt, zudem noch Karteikarten",
+    "abgabe": "Zwei PDF Dateien",
+    "due": "",
+    "aufwand": "",
+    "beteiligt": [],
+    "von": "Admin",
+    "am": "2026-12-17T12:24:34.290Z",
+    "ordner": "G05_Sprachtext_Elena"
+   }
   }
  }
 }
