@@ -90,7 +90,7 @@
   "wofuer": "Sätze gesucht, Prozente gerechnet, Begründung aufgestellt",
   "wieGeprueft": "Jede Zahl in 04.03.01.032 S. 1, 07.24.03.011 S. 1 und Postfach 15 nachgeschlagen, Prozente mit dem Taschenrechner nachgerechnet"
  },
- "fertig": false,
+ "fertig": true,
  "offen": [
   "Zeile für die letzte Folie ist ein Vorschlag der KI: bitte so anpassen, wie du wirklich geprüft hast."
  ],
@@ -163,6 +163,12 @@
    "felder": [
     "Begründung des Urteils"
    ]
+  },
+  {
+   "datum": "2026-12-17T08:32:35.208Z",
+   "von": "Kevin Schuster",
+   "was": "Teil als fertig markiert",
+   "felder": []
   }
  ]
 }
