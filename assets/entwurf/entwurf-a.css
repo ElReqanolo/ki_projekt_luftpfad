@@ -1,0 +1,117 @@
+/* Entwurf A „Werkbank“: Creme, fast Schwarz, Orange; Seitenleiste hell; Inter Tight und JetBrains Mono. */
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+:root, :root[data-theme="light"] {
+  --ink: #161512;
+  --mid: #161512;
+  --accent: #ff5b1f;
+  --accent-ink: #c4400c;
+  --accent-ink-nav: #c4400c;
+  --on-accent: #141410;
+  --paper: #ece7db;
+  --panel: #f5f2ea;
+  --rule: #cfc8b6;
+  --line: #cfc8b6;
+  --muted: #6a6857;
+  --duct: color-mix(in srgb, #6b6c48 14%, #ece7db);
+  --q-bg: color-mix(in srgb, #ff5b1f 10%, #ece7db);
+  --danger: #b03a22;
+  --danger-bg: #f4dcd2;
+  --navy: #161512;
+  --on-mid: #ece7db;
+  --btn-border: #cfc8b6;
+  --nav-bg: #e4ded0;
+  --nav-ink: #161512;
+  --nav-muted: #6a6857;
+  --nav-line: #cfc8b6;
+  --olive: #6b6c48;
+  --p1: #5d6b33;
+  --p2: #36597c;
+  --p3: #9a6f12;
+  --p4: #8a4a2c;
+  --p5: #6d4775;
+  --p1-bg: #e4e5d3;
+  --p2-bg: #dde3e6;
+  --p3-bg: #efe3c8;
+  --p4-bg: #eddccf;
+  --p5-bg: #e7dce4;
+  color-scheme: light;
+  --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-head: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+  --ink: #ece7db;
+  --mid: #ece7db;
+  --accent: #ff6a2b;
+  --accent-ink: #ff6a2b;
+  --accent-ink-nav: #ff6a2b;
+  --on-accent: #141410;
+  --paper: #141412;
+  --panel: #1c1c19;
+  --rule: #34332c;
+  --line: #34332c;
+  --muted: #a29f8c;
+  --duct: color-mix(in srgb, #8a8b63 18%, #141412);
+  --q-bg: color-mix(in srgb, #ff6a2b 14%, #141412);
+  --danger: #ff8a6b;
+  --danger-bg: #3a1d14;
+  --navy: #0c0c0a;
+  --on-mid: #141412;
+  --btn-border: #34332c;
+  --nav-bg: #101010;
+  --nav-ink: #ece7db;
+  --nav-muted: #9c9987;
+  --nav-line: #2c2b26;
+  --olive: #8a8b63;
+  --p1: #a9b56f;
+  --p2: #86a9cc;
+  --p3: #d9ad4f;
+  --p4: #d58c66;
+  --p5: #b993c0;
+  --p1-bg: #25281a;
+  --p2-bg: #1c242b;
+  --p3-bg: #2e2714;
+  --p4-bg: #2e1f17;
+  --p5-bg: #29202a;
+  color-scheme: dark;
+}
+}
+:root[data-theme="dark"] {
+  --ink: #ece7db;
+  --mid: #ece7db;
+  --accent: #ff6a2b;
+  --accent-ink: #ff6a2b;
+  --accent-ink-nav: #ff6a2b;
+  --on-accent: #141410;
+  --paper: #141412;
+  --panel: #1c1c19;
+  --rule: #34332c;
+  --line: #34332c;
+  --muted: #a29f8c;
+  --duct: color-mix(in srgb, #8a8b63 18%, #141412);
+  --q-bg: color-mix(in srgb, #ff6a2b 14%, #141412);
+  --danger: #ff8a6b;
+  --danger-bg: #3a1d14;
+  --navy: #0c0c0a;
+  --on-mid: #141412;
+  --btn-border: #34332c;
+  --nav-bg: #101010;
+  --nav-ink: #ece7db;
+  --nav-muted: #9c9987;
+  --nav-line: #2c2b26;
+  --olive: #8a8b63;
+  --p1: #a9b56f;
+  --p2: #86a9cc;
+  --p3: #d9ad4f;
+  --p4: #d58c66;
+  --p5: #b993c0;
+  --p1-bg: #25281a;
+  --p2-bg: #1c242b;
+  --p3-bg: #2e2714;
+  --p4-bg: #2e1f17;
+  --p5-bg: #29202a;
+  color-scheme: dark;
+}
+
+:root { --head-w: 600; --h1-w: 600; }

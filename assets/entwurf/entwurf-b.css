@@ -1,0 +1,162 @@
+/* Entwurf B „Nachtschicht“: fast Schwarz, Creme-Schrift, Oliv und Orange; Geist und Geist Mono. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap");
+:root, :root[data-theme="light"] {
+  --ink: #141412;
+  --mid: #141412;
+  --accent: #ff5b1f;
+  --accent-ink: #c4400c;
+  --accent-ink-nav: #ff6a2b;
+  --on-accent: #141410;
+  --paper: #efeadf;
+  --panel: #f7f4ec;
+  --rule: #d3ccb9;
+  --line: #d3ccb9;
+  --muted: #66644f;
+  --duct: color-mix(in srgb, #6b6c48 14%, #efeadf);
+  --q-bg: color-mix(in srgb, #ff5b1f 10%, #efeadf);
+  --danger: #b03a22;
+  --danger-bg: #f4dcd2;
+  --navy: #141412;
+  --on-mid: #efeadf;
+  --btn-border: #d3ccb9;
+  --nav-bg: #141412;
+  --nav-ink: #ece7db;
+  --nav-muted: #9c9987;
+  --nav-line: #2c2b26;
+  --olive: #6b6c48;
+  --p1: #5d6b33;
+  --p2: #36597c;
+  --p3: #9a6f12;
+  --p4: #8a4a2c;
+  --p5: #6d4775;
+  --p1-bg: #e4e5d3;
+  --p2-bg: #dde3e6;
+  --p3-bg: #efe3c8;
+  --p4-bg: #eddccf;
+  --p5-bg: #e7dce4;
+  color-scheme: light;
+  --font: Geist, "Helvetica Neue", Arial, sans-serif;
+  --font-head: Geist, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+  --ink: #ece7db;
+  --mid: #ece7db;
+  --accent: #ff6a2b;
+  --accent-ink: #ff6a2b;
+  --accent-ink-nav: #ff6a2b;
+  --on-accent: #141410;
+  --paper: #0f0f0d;
+  --panel: #181815;
+  --rule: #2d2c26;
+  --line: #2d2c26;
+  --muted: #9e9b86;
+  --duct: color-mix(in srgb, #7d7f55 18%, #0f0f0d);
+  --q-bg: color-mix(in srgb, #ff6a2b 14%, #0f0f0d);
+  --danger: #ff8a6b;
+  --danger-bg: #3a1d14;
+  --navy: #0c0c0a;
+  --on-mid: #0f0f0d;
+  --btn-border: #2d2c26;
+  --nav-bg: #0a0a09;
+  --nav-ink: #ece7db;
+  --nav-muted: #8f8c78;
+  --nav-line: #25241f;
+  --olive: #7d7f55;
+  --p1: #a9b56f;
+  --p2: #86a9cc;
+  --p3: #d9ad4f;
+  --p4: #d58c66;
+  --p5: #b993c0;
+  --p1-bg: #25281a;
+  --p2-bg: #1c242b;
+  --p3-bg: #2e2714;
+  --p4-bg: #2e1f17;
+  --p5-bg: #29202a;
+  color-scheme: dark;
+}
+}
+:root[data-theme="dark"] {
+  --ink: #ece7db;
+  --mid: #ece7db;
+  --accent: #ff6a2b;
+  --accent-ink: #ff6a2b;
+  --accent-ink-nav: #ff6a2b;
+  --on-accent: #141410;
+  --paper: #0f0f0d;
+  --panel: #181815;
+  --rule: #2d2c26;
+  --line: #2d2c26;
+  --muted: #9e9b86;
+  --duct: color-mix(in srgb, #7d7f55 18%, #0f0f0d);
+  --q-bg: color-mix(in srgb, #ff6a2b 14%, #0f0f0d);
+  --danger: #ff8a6b;
+  --danger-bg: #3a1d14;
+  --navy: #0c0c0a;
+  --on-mid: #0f0f0d;
+  --btn-border: #2d2c26;
+  --nav-bg: #0a0a09;
+  --nav-ink: #ece7db;
+  --nav-muted: #8f8c78;
+  --nav-line: #25241f;
+  --olive: #7d7f55;
+  --p1: #a9b56f;
+  --p2: #86a9cc;
+  --p3: #d9ad4f;
+  --p4: #d58c66;
+  --p5: #b993c0;
+  --p1-bg: #25281a;
+  --p2-bg: #1c242b;
+  --p3-bg: #2e2714;
+  --p4-bg: #2e1f17;
+  --p5-bg: #29202a;
+  color-scheme: dark;
+}
+
+:root { --head-w: 500; --h1-w: 500; --head-ls: -.04em; }
+/* Nachtschicht ist dunkel, solange niemand ausdrücklich „hell“ wählt */
+@media (prefers-color-scheme: light) { :root:not([data-theme="light"]) {
+  --ink: #ece7db;
+  --mid: #ece7db;
+  --accent: #ff6a2b;
+  --accent-ink: #ff6a2b;
+  --accent-ink-nav: #ff6a2b;
+  --on-accent: #141410;
+  --paper: #0f0f0d;
+  --panel: #181815;
+  --rule: #2d2c26;
+  --line: #2d2c26;
+  --muted: #9e9b86;
+  --duct: color-mix(in srgb, #7d7f55 18%, #0f0f0d);
+  --q-bg: color-mix(in srgb, #ff6a2b 14%, #0f0f0d);
+  --danger: #ff8a6b;
+  --danger-bg: #3a1d14;
+  --navy: #0c0c0a;
+  --on-mid: #0f0f0d;
+  --btn-border: #2d2c26;
+  --nav-bg: #0a0a09;
+  --nav-ink: #ece7db;
+  --nav-muted: #8f8c78;
+  --nav-line: #25241f;
+  --olive: #7d7f55;
+  --p1: #a9b56f;
+  --p2: #86a9cc;
+  --p3: #d9ad4f;
+  --p4: #d58c66;
+  --p5: #b993c0;
+  --p1-bg: #25281a;
+  --p2-bg: #1c242b;
+  --p3-bg: #2e2714;
+  --p4-bg: #2e1f17;
+  --p5-bg: #29202a;
+  color-scheme: dark;
+} }
+.hero h1 { font-weight: 400; letter-spacing: -.06em; }
+.hero h1 span { color: var(--olive); }
+.person-head, .page-head.proj { border-top-width: 1px; }
+.person-head::before, .page-head.proj::before { content: ""; display: block; height: 3px; background: var(--c, var(--accent)); margin: -1.5rem -1.7rem 1.3rem; }
+.btn { border-color: var(--line); }
+.timeline { border-left-color: var(--line); }
+.grid, .facts { border-top-color: var(--line); }
+.grid thead th { border-bottom-color: var(--line); }

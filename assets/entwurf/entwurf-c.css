@@ -1,0 +1,128 @@
+/* Entwurf C „Magazin“: Creme-Papier, Überschriften in Instrument Serif, Seitenleiste in Oliv; Inter und IBM Plex Mono. */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+:root, :root[data-theme="light"] {
+  --ink: #1a1915;
+  --mid: #1a1915;
+  --accent: #ef5a1c;
+  --accent-ink: #bf420e;
+  --accent-ink-nav: #ff8a4f;
+  --on-accent: #141410;
+  --paper: #f1ece0;
+  --panel: #f8f5ee;
+  --rule: #d6cfbd;
+  --line: #d6cfbd;
+  --muted: #6b6852;
+  --duct: color-mix(in srgb, #5b5d3c 14%, #f1ece0);
+  --q-bg: color-mix(in srgb, #ef5a1c 10%, #f1ece0);
+  --danger: #b03a22;
+  --danger-bg: #f4dcd2;
+  --navy: #1a1915;
+  --on-mid: #f1ece0;
+  --btn-border: #d6cfbd;
+  --nav-bg: #3c3e2a;
+  --nav-ink: #f1ece0;
+  --nav-muted: #b9b79d;
+  --nav-line: #55573f;
+  --olive: #5b5d3c;
+  --p1: #5d6b33;
+  --p2: #36597c;
+  --p3: #9a6f12;
+  --p4: #8a4a2c;
+  --p5: #6d4775;
+  --p1-bg: #e4e5d3;
+  --p2-bg: #dde3e6;
+  --p3-bg: #efe3c8;
+  --p4-bg: #eddccf;
+  --p5-bg: #e7dce4;
+  color-scheme: light;
+  --font: Inter, "Helvetica Neue", Arial, sans-serif;
+  --font-head: "Instrument Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+  --ink: #efe9da;
+  --mid: #efe9da;
+  --accent: #ff6a2b;
+  --accent-ink: #ff6a2b;
+  --accent-ink-nav: #ff6a2b;
+  --on-accent: #141410;
+  --paper: #16160f;
+  --panel: #1f1f17;
+  --rule: #36352a;
+  --line: #36352a;
+  --muted: #a8a58c;
+  --duct: color-mix(in srgb, #8a8b63 18%, #16160f);
+  --q-bg: color-mix(in srgb, #ff6a2b 14%, #16160f);
+  --danger: #ff8a6b;
+  --danger-bg: #3a1d14;
+  --navy: #0c0c0a;
+  --on-mid: #16160f;
+  --btn-border: #36352a;
+  --nav-bg: #272919;
+  --nav-ink: #efe9da;
+  --nav-muted: #a6a487;
+  --nav-line: #3b3d2a;
+  --olive: #8a8b63;
+  --p1: #a9b56f;
+  --p2: #86a9cc;
+  --p3: #d9ad4f;
+  --p4: #d58c66;
+  --p5: #b993c0;
+  --p1-bg: #25281a;
+  --p2-bg: #1c242b;
+  --p3-bg: #2e2714;
+  --p4-bg: #2e1f17;
+  --p5-bg: #29202a;
+  color-scheme: dark;
+}
+}
+:root[data-theme="dark"] {
+  --ink: #efe9da;
+  --mid: #efe9da;
+  --accent: #ff6a2b;
+  --accent-ink: #ff6a2b;
+  --accent-ink-nav: #ff6a2b;
+  --on-accent: #141410;
+  --paper: #16160f;
+  --panel: #1f1f17;
+  --rule: #36352a;
+  --line: #36352a;
+  --muted: #a8a58c;
+  --duct: color-mix(in srgb, #8a8b63 18%, #16160f);
+  --q-bg: color-mix(in srgb, #ff6a2b 14%, #16160f);
+  --danger: #ff8a6b;
+  --danger-bg: #3a1d14;
+  --navy: #0c0c0a;
+  --on-mid: #16160f;
+  --btn-border: #36352a;
+  --nav-bg: #272919;
+  --nav-ink: #efe9da;
+  --nav-muted: #a6a487;
+  --nav-line: #3b3d2a;
+  --olive: #8a8b63;
+  --p1: #a9b56f;
+  --p2: #86a9cc;
+  --p3: #d9ad4f;
+  --p4: #d58c66;
+  --p5: #b993c0;
+  --p1-bg: #25281a;
+  --p2-bg: #1c242b;
+  --p3-bg: #2e2714;
+  --p4-bg: #2e1f17;
+  --p5-bg: #29202a;
+  color-scheme: dark;
+}
+
+:root { --head-w: 400; --h1-w: 400; --head-ls: -.015em; }
+h1, h2 { font-weight: 400; }
+h3, h4 { font-family: var(--font); font-weight: 600; letter-spacing: -.01em; }
+.hero h1 { font-size: clamp(3.4rem, 7.4vw, 6.6rem); letter-spacing: -.03em; line-height: .9; }
+.hero h1 span { font-style: italic; color: var(--olive); }
+h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
+.brand-big span { font-family: var(--font-head); font-weight: 400; font-size: 2rem; letter-spacing: -.01em; }
+.next-date { font-family: var(--font-head); font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 400; letter-spacing: -.01em; }
+.schema .node-name { font-family: var(--font-head); font-weight: 400; font-size: 19px; }
+.person-head h1, .page-head.proj h1 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); }
+.drawer h2 { font-family: var(--font-head); font-size: 1.8rem; }
+.board h2 { font-size: 1.4rem; }
