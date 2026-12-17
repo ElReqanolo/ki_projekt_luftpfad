@@ -624,3 +624,7 @@ pre.text mark { background: #ffe27a; color: #0d2b48; box-shadow: 0 0 0 2px #ffe2
 .fb-picked .link { font-size: .8rem; }
 .fo-bild-e { display: flex; flex-direction: column; gap: .3rem; padding: .4rem 0; border-bottom: 1px solid var(--rule); }
 .fo-bild-e:last-child { border-bottom: 0; }
+.pf-dateien .pf-drop { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .7rem; min-height: 0; border-radius: var(--radius); }
+.pf-dateien .pf-drop .fb-picked { flex-basis: 100%; }
+.pf-dateien label[for="pf-herkunft"] { display: block; margin-top: .6rem; }
+.pf-dateien #pf-herkunft { width: 100%; box-sizing: border-box; }
