@@ -1,5 +1,5 @@
-/* Gemeinsame Bausteine der Designentwürfe (Stilrichtung oryzo.ai): Monospace-Etiketten in eckigen Klammern,
-   Haarlinien, Pillen-Knöpfe, Einblenden beim Scrollen. Farben, Schriften und Seitenaufbau setzt jeder Entwurf selbst.
+/* Gemeinsame Bausteine des Designs (Stilrichtung oryzo.ai): Monospace-Etiketten in eckigen Klammern,
+   Haarlinien, Pillen-Knöpfe, Einblenden beim Scrollen. Farben, Schriften und Seitenaufbau setzt kino.css.
    Nötige Variablen: --paper --panel --ink --muted --line --accent --accent-ink --on-accent --olive --font --font-head --font-mono */
 :root { --radius: 0px; --shadow: none; --ease: cubic-bezier(.2, .75, .15, 1); }
 body { -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11"; }

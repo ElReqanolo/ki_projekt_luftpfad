@@ -1,9 +1,9 @@
-/* Entwurf C „Kino“: Kopfleiste mit Menü, Filmkorn, Scroll-Geschichte mit räumlichem Zeichen, quer laufende Gruppe,
+/* Design „Kino“: Kopfleiste mit Menü, Filmkorn, Scroll-Geschichte mit räumlichem Zeichen, quer laufende Gruppe,
    Zeitschriften-Block mit Countdown, gestapelte Karten, Vorhang beim Seitenwechsel, großer Fuß.
    Liest nur, was app.js in die Seite schreibt; Daten und Logik bleiben unverändert. */
 (function () {
   'use strict';
-  const { $, $$, reveal, onView, still } = window.Entwurf;
+  const { $, $$, reveal, onView, still } = window.Design;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const MARK = '<svg viewBox="0 0 40 34" aria-hidden="true"><path class="m1" d="M0 18H13a8 8 0 0 0 8-8V0" fill="none" stroke-width="6"/><path class="m2" d="M0 28.5H15a16 16 0 0 0 16-16V0" fill="none" stroke-width="5.5"/></svg>';
   const two = n => String(n).padStart(2, '0');

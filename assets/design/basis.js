@@ -1,4 +1,4 @@
-/* Gemeinsame Helfer der Designentwürfe: erkennt Seitenwechsel (main wird neu gefüllt), blendet Inhalte beim Scrollen ein
+/* Gemeinsame Helfer des Designs: erkennt Seitenwechsel (main wird neu gefüllt), blendet Inhalte beim Scrollen ein
    und teilt große Überschriften in Wörter für die Einflug-Animation. Ändert keine Daten und keine Logik von app.js. */
 (function () {
   'use strict';
@@ -56,5 +56,5 @@
     if (a === b || still) return;
     main.classList.remove('ew-enter'); void main.offsetWidth; main.classList.add('ew-enter');
   });
-  window.Entwurf = { $, $$, reveal, words, view, still, onView: fn => { hooks.push(fn); if (main.children.length) fn(view(), main); } };
+  window.Design = { $, $$, reveal, words, view, still, onView: fn => { hooks.push(fn); if (main.children.length) fn(view(), main); } };
 })();

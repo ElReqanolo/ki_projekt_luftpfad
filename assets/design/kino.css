@@ -1,4 +1,4 @@
-/* Entwurf C „Kino“ (Aufbau und Animationen nach dem Vorbild oryzo.ai, dunkel):
+/* Design „Kino“ (Aufbau und Animationen nach dem Vorbild oryzo.ai, dunkel):
    schmale Kopfleiste mit Sprungzielen und „Menü“ (Vollbild-Menü), Filmkorn und wandernde Lichtflecken,
    Übersicht als Scroll-Geschichte: ein Objekt in der Mitte (das Luftpfad-Zeichen, in Schichten räumlich aufgebaut) dreht sich
    mit dem Scrollen, riesige Creme-Schrift dahinter, Text leuchtet Wort für Wort auf, die Gruppe läuft quer durch,
@@ -188,7 +188,9 @@ h2 small, h2 .count { font-family: var(--font-mono); font-size: .3em; letter-spa
 
 /* ------------------------------------------------ Unterseiten */
 .page-head { border: 0; padding: 0 0 2rem; }
-.page-head h1 { font-size: clamp(3.4rem, 11vw, 11rem); line-height: .8; letter-spacing: -.06em; font-stretch: 125%; font-weight: 800; margin-bottom: .2em; }
+.page-head h1 { font-size: clamp(2.6rem, 7.4vw, 8rem); line-height: .86; letter-spacing: -.05em; font-stretch: 122%; font-weight: 800; margin-bottom: .25em; overflow-wrap: anywhere; hyphens: auto; }
+.page-head h1.fname { font-size: clamp(2rem, 4.4vw, 4.4rem); font-stretch: 105%; text-transform: none; }
+.page-head .folder { margin-bottom: .9em; }
 .page-head .lead { font-size: 1.2rem; max-width: 48ch; color: color-mix(in srgb, var(--cream) 82%, transparent); }
 .proj-tools { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; }
 .seg a[aria-pressed="true"] { background: var(--cream); color: var(--paper); }
@@ -210,7 +212,7 @@ h2 small, h2 .count { font-family: var(--font-mono); font-size: .3em; letter-spa
 .board .projlist li { grid-template-columns: 1fr; padding: .8rem .2rem; } .board .projlist li::after { display: none; }
 .board .projlist b { grid-row: auto; } .board .projlist .meta { grid-column: 1; } .board .projlist a span { font-size: 1rem; }
 .page-head.proj, .person-head { background: none; border: 0; padding: 0 0 1rem; }
-.page-head.proj h1, .person-head h1 { font-size: clamp(2.8rem, 7.4vw, 7.4rem); line-height: .86; font-stretch: 118%; max-width: 15ch; margin: .25em 0 .4em; }
+.page-head.proj h1, .person-head h1 { overflow-wrap: anywhere; hyphens: auto; font-size: clamp(2.6rem, 6.4vw, 6.6rem); line-height: .86; font-stretch: 118%; max-width: 15ch; margin: .25em 0 .4em; }
 .pid { display: block; font: 500 .9rem var(--font-mono); letter-spacing: .02em; margin-bottom: 1rem; font-stretch: 100%; }
 .pid::before { content: "[ "; } .pid::after { content: " ]"; }
 .contact { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; border-top: 1px solid var(--line); margin-top: 2rem; }
@@ -261,3 +263,15 @@ main.ew-enter > * { animation: ew-in .9s var(--ease) .45s both; }
   .ew-giant span { transform: none; animation: none; }
 }
 @media print { .ew-grain, .ew-leak, .ew-top, .ew-foot, .ew-wipe { display: none; } }
+
+/* Das Kino-Design ist immer dunkel; der Hell-Dunkel-Schalter entfällt */
+#theme-btn { display: none !important; }
+/* Druck immer hell und ohne Kino-Elemente */
+@media print {
+  :root, :root[data-theme], :root:not([data-theme="light"]) { --paper: #fff; --panel: #fff; --panel2: #fff; --ink: #111; --cream: #111; --muted: #555; --line: #ccc; color-scheme: light; }
+  html, body { background: #fff; color: #111; }
+  .ew-story, .ew-hscroll, .ew-mag, .ew-stack { display: none !important; }
+  .hero > *:not(.ew-story):not(.schema) { display: revert !important; }
+  html[data-view="home"] .ew-hidden { display: revert !important; }
+  html[data-view="home"] main { padding: 0; }
+}
