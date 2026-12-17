@@ -6,6 +6,8 @@ body.pr-an { overflow: hidden; }
 .pr-stage { position: absolute; inset: 0; display: grid; place-items: center; touch-action: none; cursor: pointer; }
 .pr-folie { width: min(100vw, calc(100vh * 16 / 9)); width: min(100vw, calc(100dvh * 16 / 9)); }
 .pr .fo-slide, .pr-refdoc .fo-slide { border-radius: 0; box-shadow: none; }
+.pr-refdoc .fo-slide p { max-width: none; }
+.pr-refdoc .fo-slide { box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
 .pr .fo-img { pointer-events: none; -webkit-user-drag: none; }
 .pr-rein { animation: pr-rein .28s ease-out; }
 .pr-rein.pr-zurueck { animation-name: pr-zurueck; }
