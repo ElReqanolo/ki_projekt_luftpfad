@@ -1551,20 +1551,34 @@
    }
   },
   "G05": {
-   "person": 4,
    "status": "offen",
    "runde": 0,
    "ergebnis": [],
    "hinweis": "",
-   "feedback": [],
+   "feedback": [
+    {
+     "datum": "2026-12-17T12:25:39.485Z",
+     "von": "Admin",
+     "text": "In der Datenablage ist einmal die vollständige Präsentation wobei nur der Teil für Elena Voss relevant ist beim erstellen. Zudem sind die ergebnisse nochmal ausführlich in den anderen Dateien.",
+     "runde": 0,
+     "erledigt": false
+    }
+   ],
    "verlauf": [
     {
      "datum": "2026-12-17T12:24:34.290Z",
      "von": "Admin",
      "art": "neu",
      "text": "Projekt auf der Webseite angelegt"
+    },
+    {
+     "datum": "2026-12-17T12:25:39.485Z",
+     "von": "Admin",
+     "art": "feedback",
+     "text": "Hinweis für die KI eingetragen"
     }
    ],
+   "person": 4,
    "eigen": {
     "titel": "Sprachtext Elena",
     "worum": "Es soll ein Sprachtext für die KI Präsentation erstellt, zudem noch Karteikarten",
