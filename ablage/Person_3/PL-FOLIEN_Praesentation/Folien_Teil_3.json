@@ -82,7 +82,7 @@
   "notiz": "In der Tabelle die letzte Zeile 2026-09 zeigen. Das Urteil ist „stimmt, als vorläufiger Wert“."
  },
  "kiZeile": {
-  "werkzeug": "Claude, Projektakte mit unseren Unterlagen",
+  "werkzeug": "Claude, Gemini, Projektakte mit unseren Unterlagen",
   "wofuer": "Indexrechnung aufgestellt und vorläufigen Satz berechnet",
   "wieGeprueft": "Mit Gemini und ChatGPT nachrechnen lassen, sowie selbst 117,4 und 124,1 im Blatt VPI nachgeschlagen, Methode am Brief 07.24.03.011 nachgerechnet (95,93 × 117,4 / 110,7 = 101,74)"
  },
@@ -122,6 +122,14 @@
    "was": "Leerzeiche hinzugefügt",
    "felder": [
     "Befund"
+   ]
+  },
+  {
+   "datum": "2026-12-17T12:39:15.895Z",
+   "von": "Selim Ahrens",
+   "was": "gemini unter werkzeuge hinzugefügt",
+   "felder": [
+    "KI-Tabelle: Werkzeug"
    ]
   }
  ]
