@@ -123,7 +123,7 @@
       `<a href="#/person/${p.nr}" data-nav="person-${p.nr}" class="${COLORS[p.nr]}">${personDot(p.nr)}<span>${esc(p.name)}<small>${esc(p.funktion.split(' (')[0])}</small></span></a>`).join(''));
     window.addEventListener('hashchange', route);
     route();
-    Ablage.status.load().then(() => { if (syncAssign() || /nach=status/.test(location.hash)) route(); paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); foStatusAbgleich(); });
+    Ablage.status.load().then(() => { if (syncAssign() || /nach=status/.test(location.hash)) route(); paintStatus(); const sp = $('#st-panel'); if (sp) { statusPanel(sp, PROJ[sp.dataset.id]); projFiles(PROJ[sp.dataset.id]); } foStatusAbgleich(); });
   }
   function indexCitations() {
     const add = (html, where) => (String(html).match(/data-file="([0-9a-f]+)"/g) || []).forEach(m => {
@@ -446,8 +446,6 @@
     const p = PROJ[id];
     if (!p && /^G\d+$/.test(id || '') && !Ablage.status.data) { main.innerHTML = '<p class="hint">Projekt wird geladen …</p>'; return; }
     if (!p) return projekte();
-    const fs = S.dateien.filter(f => f.projects.includes(id));
-    const folders = [...new Set(fs.map(f => f.path.split('/').slice(0, -1).join('/')))];
     main.innerHTML = `
       <header class="page-head proj ${COLORS[p.person] || ''}">
         <p class="folder"><a href="#/projekte">Projekte</a> / ${esc(p.kette)}</p>
@@ -476,11 +474,7 @@
         <h3>Abgabe und Fristen</h3><ul class="claims">${p.abgabe.map(li).join('')}</ul>
         <h3>Beteiligte und Übergaben</h3><ul class="claims">${p.beteiligte.map(li).join('')}</ul>
       </section>`}
-      <section class="block">
-        <div class="row-between"><h2>Dateien zum Projekt <small>${fs.length}</small></h2>${fs.length ? '<button class="btn" id="zip-proj">Alle als ZIP</button>' : ''}</div>
-        ${fs.length ? folders.map(d => `<h4 class="folderpath">${esc(d)}</h4>${fileTable(fs.filter(f => f.path.startsWith(d + '/') && !f.path.slice(d.length + 1).includes('/')), false)}`).join('') : p.eigen ? `<p class="hint">Eigene Projekte haben keine fest zugeordneten Dateien aus dem Paket. Nennen Sie benötigte Unterlagen in der Beschreibung (mit Dokumentnummer) oder legen Sie Dateien in der Datenablage im Ordner „${esc(projFolder(p))}“ ab.</p>` : '<p class="hint">Die Unterlagen zu dieser Übung liegen im Kursteam und sind nicht Teil des Pakets.</p>'}
-        ${p.eigen ? '' : `<p class="src-note">Zuordnung nach Spalte „gebraucht für“ in ${qLink(S.allgemein['00_Inhaltsverzeichnis'].file, 'Dateien')} und dem Aufgabenblatt.</p>`}
-      </section>
+      <section class="block" id="proj-files"></section>
       <section class="block" id="proj-ablage"><h2>In der Datenablage abgelegt</h2><p class="hint">Wird geladen …</p></section>
       ${p.aufgabenblatt ? `<section class="block"><details class="acc"><summary>Aufgabenblatt im Wortlaut</summary>
         <div class="prose">${p.aufgabenblatt.html}</div><p class="src-note">Quelle: ${qLink(p.aufgabenblatt.file, '')}</p></details></section>` : ''}`;
@@ -491,8 +485,38 @@
     }).catch(() => { /* Notizen sind hier nur Zusatz */ });
     if (Ablage.status.data) statusPanel($('#st-panel'), p);
     assignUI(p);
-    const zb = $('#zip-proj'); if (zb) zb.onclick = () => zipFiles(fs, `${p.id}_${slug(p.titel)}.zip`);
+    projFiles(p);
     projAblage($('#proj-ablage'), p);
+  }
+
+  // Dateien zum Projekt: fest zugeordnete (site.json) und alle Dateien, die das neueste KI-Ergebnis
+  // als Quelle zitiert. So steht jede Unterlage, die die KI nutzt, ohne Nacharbeit beim Projekt.
+  const CITED = {};
+  function projFiles(p, zitiert) {
+    const box = $('#proj-files'); if (!box || !p) return;
+    const fest = S.dateien.filter(f => f.projects.includes(p.id));
+    const dazu = (zitiert || []).map(i => FILES[i]).filter(f => f && !fest.includes(f));
+    const fs = fest.concat(dazu);
+    const folders = [...new Set(fs.map(f => f.path.split('/').slice(0, -1).join('/')))];
+    box.innerHTML = `<div class="row-between"><h2>Dateien zum Projekt <small>${fs.length}</small></h2>${fs.length ? '<button class="btn" id="zip-proj">Alle als ZIP</button>' : ''}</div>
+        ${fs.length ? folders.map(d => `<h4 class="folderpath">${esc(d)}</h4>${fileTable(fs.filter(f => f.path.startsWith(d + '/') && !f.path.slice(d.length + 1).includes('/')), false)}`).join('') : p.eigen ? `<p class="hint">Eigene Projekte haben keine fest zugeordneten Dateien aus dem Paket. Nennen Sie benötigte Unterlagen in der Beschreibung (mit Dokumentnummer) oder legen Sie Dateien in der Datenablage im Ordner „${esc(projFolder(p))}“ ab.</p>` : '<p class="hint">Die Unterlagen zu dieser Übung liegen im Kursteam und sind nicht Teil des Pakets.</p>'}
+        ${p.eigen ? '' : `<p class="src-note">Zuordnung nach Spalte „gebraucht für“ in ${qLink(S.allgemein['00_Inhaltsverzeichnis'].file, 'Dateien')} und dem Aufgabenblatt.</p>`}
+        ${dazu.length ? `<p class="src-note">Davon ${dazu.length === 1 ? 'eine Datei' : dazu.length + ' Dateien'} zusätzlich, weil das neueste KI-Ergebnis sie als Quelle zitiert: ${dazu.map(f => esc(f.name)).join(', ')}.</p>` : ''}`;
+    const zb = $('#zip-proj', box); if (zb) zb.onclick = () => zipFiles(fs, `${p.id}_${slug(p.titel)}.zip`);
+    if (zitiert || !Ablage.status.data) return;
+    const md = Ablage.status.get(p.id).ergebnis.filter(x => /\.md$/i.test(x));
+    if (!md.length) return;
+    const key = md.join('|');
+    (CITED[key] = CITED[key] || Promise.all(md.map(x => Ablage.readRepo(x).catch(() => fetch(x).then(r => r.ok ? r.blob() : Promise.reject(r.status))).then(b => b.text()).then(t => citedFiles(t, x)).catch(() => []))).then(l => [...new Set(l.flat())]))
+      .then(ids => { if (location.hash.split('/')[2] === p.id && ids.length) projFiles(p, ids); });
+  }
+  // Ids aller Dateien, auf die die Quellenangaben eines KI-Ergebnisses verweisen (dieselbe Auflösung wie in der Ansicht)
+  function citedFiles(md, path) {
+    const cite = citer(md, path), ids = new Set();
+    for (const m of md.matchAll(/\[([^[\]\u0000]{2,300})\](?!\()/g)) {
+      const h = cite(m[1]); if (h) for (const x of h.matchAll(/data-file="([^"]+)"/g)) ids.add(x[1]);
+    }
+    return [...ids];
   }
 
   // Dateien aus der Ablage, die in einem Ordner mit der Projektnummer liegen; dazu Hochladen (mehrere Dateien auf einmal)
@@ -1937,7 +1961,7 @@
       toast('Einstellungen gespeichert.');
       Ablage.status.data = null;
       route();
-      Ablage.status.load(true).then(() => { if (syncAssign()) route(); paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); foStatusAbgleich(); });
+      Ablage.status.load(true).then(() => { if (syncAssign()) route(); paintStatus(); const sp = $('#st-panel'); if (sp) { statusPanel(sp, PROJ[sp.dataset.id]); projFiles(PROJ[sp.dataset.id]); } foStatusAbgleich(); });
     };
     $('#w-check', d).onclick = async () => {
       const out = $('#w-result', d), w = d.querySelector('[name=worker]').value.trim().replace(/\/+$/, '') || Ablage.config.workerUrl;
@@ -2014,7 +2038,7 @@
     renderAccount();
     Ablage.status.data = null;
     route();
-    Ablage.status.load(true).then(() => { if (syncAssign()) route(); paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); foStatusAbgleich(); });
+    Ablage.status.load(true).then(() => { if (syncAssign()) route(); paintStatus(); const sp = $('#st-panel'); if (sp) { statusPanel(sp, PROJ[sp.dataset.id]); projFiles(PROJ[sp.dataset.id]); } foStatusAbgleich(); });
   });
 
   // ------------------------------------------------------------------ Benutzerverwaltung (Admin)
