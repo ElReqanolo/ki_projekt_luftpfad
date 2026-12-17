@@ -3,7 +3,7 @@
  "letzterLauf": "2026-12-17T13:32:11+01:00",
  "projekte": {
   "PL1": {
-   "status": "fertig",
+   "status": "ki_erledigt",
    "runde": 4,
    "ergebnis": [
     "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v4.md",
@@ -101,6 +101,12 @@
      "von": "Kevin Schuster",
      "art": "abgenommen",
      "text": "Haken gesetzt: abgenommen"
+    },
+    {
+     "datum": "2026-12-17T12:48:52.200Z",
+     "von": "Admin",
+     "art": "zurueckgenommen",
+     "text": "Abnahme zurückgenommen"
     }
    ],
    "person": 5
