@@ -602,6 +602,13 @@
         </div>
         <fieldset class="pf-bet"><legend>Beteiligt <small class="muted">(optional)</small></legend>
           ${S.personen.map(x => `<label><input type="checkbox" name="pf-bet" value="${x.nr}" ${(e.beteiligt || []).map(Number).includes(x.nr) ? 'checked' : ''}> ${personDot(x.nr)}${esc(x.name)}</label>`).join('')}</fieldset>
+        ${edit ? '' : `<fieldset class="pf-dateien"><legend>Zugehörige Dateien <small class="muted">(optional, mehrere möglich)</small></legend>
+          <div class="dropzone pf-drop" id="pf-drop">
+            <label class="btn">Dateien auswählen<input type="file" id="pf-files" multiple hidden></label>
+            <span class="muted small">oder hierher ziehen. Sie landen im Projektordner der federführenden Person und der KI-Agent liest sie mit.</span>
+            <ul class="fb-picked" id="pf-picked"></ul></div>
+          <label for="pf-herkunft">Herkunft oder Quelle der Dateien <small class="muted">(optional)</small></label>
+          <input id="pf-herkunft" maxlength="200" placeholder="Zum Beispiel: Antwort Kantbogen vom 30.11. oder eigene Auswertung"></fieldset>`}
         <div class="btnrow"><button class="btn primary">${edit ? 'Änderungen speichern' : 'Projekt anlegen'}</button>
           <a class="btn" href="${edit ? '#/projekt/' + p.id : '#/projekte'}">Abbrechen</a>
           ${canDelete ? '<button type="button" class="btn danger" id="pf-del">Projekt löschen</button>' : ''}</div>
@@ -609,6 +616,25 @@
       </form></section>`;
     $('#pf-titel').focus();
     const form = $('#pf-form');
+    // Dateien zum neuen Projekt: Auswahl sammelt sich, einzelne lassen sich entfernen
+    const pfFiles = [];
+    const pfDraw = () => { $('#pf-picked').innerHTML = pfFiles.map((x, i) => `<li>${esc(x.name)} <span class="muted small">${fmtSize(x.size)}</span> <button type="button" class="link" data-pf-rm="${i}" aria-label="${esc(x.name)} entfernen">entfernen</button></li>`).join(''); };
+    const pfAdd = list => {
+      for (const x of list) {
+        if (!x.size && !x.type) continue;
+        if (x.size > 50 * 1048576) { toast(`${x.name} ist größer als 50 MB.`, 5000); continue; }
+        if (!pfFiles.some(y => y.name === x.name && y.size === x.size)) pfFiles.push(x);
+      }
+      pfDraw();
+    };
+    if (!edit) {
+      const fin = $('#pf-files'), drop = $('#pf-drop');
+      fin.onchange = () => { pfAdd([...fin.files]); fin.value = ''; };
+      $('#pf-picked').onclick = ev => { const b = ev.target.closest('[data-pf-rm]'); if (b) { pfFiles.splice(+b.dataset.pfRm, 1); pfDraw(); } };
+      drop.ondragover = ev => { ev.preventDefault(); drop.classList.add('over'); };
+      drop.ondragleave = () => drop.classList.remove('over');
+      drop.ondrop = ev => { ev.preventDefault(); drop.classList.remove('over'); pfAdd([...ev.dataTransfer.files]); };
+    }
     const workerHint = err => err.status === 403 && !admin
       ? 'Der Login-Dienst lässt das noch nicht zu. Das Admin-Konto muss den Worker einmal neu einfügen und deployen (worker/EINRICHTEN.md). (' + err.message + ')' : err.message;
     form.onsubmit = async ev => {
@@ -636,9 +662,29 @@
             return nid;
           }, `Status neu: Projekt „${neu.titel.slice(0, 60)}“ angelegt`);
           syncAssign();
-          // Projektordner in der Ablage der federführenden Person; schlägt das fehl, legt ihn der Agent an
-          try { await Ablage.github.mkdir('Person_' + person, projFolder(PROJ[id])); } catch (err) { /* nicht nötig */ }
-          toast(`Projekt ${id} angelegt.`);
+          const ordner = projFolder(PROJ[id]), pers = 'Person_' + person;
+          if (pfFiles.length) {
+            // Dateien direkt in den Projektordner der federführenden Person
+            const am = new Date().toLocaleDateString('de-DE'), herkunft = val('#pf-herkunft') || `Beim Anlegen von Projekt ${id} hochgeladen`, meta = {};
+            let n = 0;
+            try {
+              for (const x of pfFiles) {
+                x.relPath = x.name;
+                toast(`Projekt ${id} angelegt. Lade hoch: ${x.name} (${n + 1}/${pfFiles.length})`, 60000);
+                await Ablage.github.upload(pers, ordner, x);
+                meta[`${ordner}/${x.name}`] = { herkunft, von: me.name, am };
+                n++;
+              }
+              toast(`Projekt ${id} angelegt, ${n} ${n === 1 ? 'Datei' : 'Dateien'} hochgeladen.`);
+            } catch (err) {
+              toast(`Projekt ${id} angelegt, aber nur ${n} von ${pfFiles.length} Dateien hochgeladen (${err.message}). Den Rest bitte auf der Projektseite hochladen.`, 10000);
+            }
+            try { if (n) await Ablage.github.setMeta(pers, meta); } catch (err) { /* Herkunft lässt sich in der Ablage nachtragen */ }
+          } else {
+            // Projektordner in der Ablage der federführenden Person; schlägt das fehl, legt ihn der Agent an
+            try { await Ablage.github.mkdir(pers, ordner); } catch (err) { /* nicht nötig */ }
+            toast(`Projekt ${id} angelegt.`);
+          }
           location.hash = '#/projekt/' + id;
         } else {
           const NAMES = { titel: 'Titel', worum: 'Beschreibung', abgabe: 'Was herauskommen soll', due: 'Frist', aufwand: 'Aufwand', beteiligt: 'Beteiligte' };
