@@ -133,5 +133,20 @@
   "herkunft": "Zu Projekt G05",
   "von": "Admin",
   "am": "17.12.2026"
+ },
+ "G05_Sprachtext_Elena/KI_Ergebnis_G05_v1.md": {
+  "herkunft": "KI-Agent, Runde 1, Quellen in der Datei",
+  "von": "KI-Agent",
+  "am": "17.12.2026"
+ },
+ "G05_Sprachtext_Elena/KI_Sprechtext_G05_v1.pdf": {
+  "herkunft": "KI-Agent, Runde 1, Quellen in KI_Ergebnis_G05_v1.md",
+  "von": "KI-Agent",
+  "am": "17.12.2026"
+ },
+ "G05_Sprachtext_Elena/KI_Karteikarten_G05_v1.pdf": {
+  "herkunft": "KI-Agent, Runde 1, Quellen in KI_Ergebnis_G05_v1.md",
+  "von": "KI-Agent",
+  "am": "17.12.2026"
  }
 }

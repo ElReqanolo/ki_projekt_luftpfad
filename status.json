@@ -1,6 +1,6 @@
 {
  "version": 1,
- "letzterLauf": "2026-12-17T10:23:20+01:00",
+ "letzterLauf": "2026-12-17T13:32:11+01:00",
  "projekte": {
   "PL1": {
    "status": "fertig",
@@ -1428,17 +1428,21 @@
    }
   },
   "G02": {
-   "status": "offen",
-   "runde": 0,
-   "ergebnis": [],
-   "hinweis": "",
+   "status": "ki_erledigt",
+   "runde": 1,
+   "ergebnis": [
+    "ablage/Person_3/G02_Sprachtext_Selims/KI_Ergebnis_G02_v1.md",
+    "ablage/Person_3/G02_Sprachtext_Selims/KI_Sprechtext_G02_v1.pdf"
+   ],
+   "hinweis": "Runde 1: Sprechtext für Folie 6 und 7 (geschätzt 3:40 Minuten) als PDF, Belege in der Ergebnisdatei. Fragen mit Antwort stehen auf der letzten Seite. Offen: laut üben, Leerzeichen im Befund auf Folie 6.",
    "feedback": [
     {
      "datum": "2026-12-17T12:21:45.741Z",
      "von": "Admin",
      "text": "In der Datenablage ist einmal die vollständige Präsentation wobei nur der Teil für Selim Ahrens relevant ist beim erstellen. Zudem sind die ergebnisse nochmal ausführlich in den anderen Dateien.",
      "runde": 0,
-     "erledigt": false
+     "erledigt": true,
+     "antwort": "Nur die Folien 6 und 7 (Selim Ahrens) verwendet und mit dem abgenommenen Ergebnis abgeglichen."
     }
    ],
    "verlauf": [
@@ -1453,6 +1457,12 @@
      "von": "Admin",
      "art": "feedback",
      "text": "Hinweis für die KI eingetragen"
+    },
+    {
+     "datum": "2026-12-17T13:32:11+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
     }
    ],
    "person": 3,
@@ -1469,17 +1479,22 @@
    }
   },
   "G03": {
-   "status": "offen",
-   "runde": 0,
-   "ergebnis": [],
-   "hinweis": "",
+   "status": "ki_erledigt",
+   "runde": 1,
+   "ergebnis": [
+    "ablage/Person_5/G03_Sprachtext_fuer_die_Praesentation/KI_Ergebnis_G03_v1.md",
+    "ablage/Person_5/G03_Sprachtext_fuer_die_Praesentation/KI_Sprechtext_G03_v1.pdf",
+    "ablage/Person_5/G03_Sprachtext_fuer_die_Praesentation/KI_Karteikarten_G03_v1.pdf"
+   ],
+   "hinweis": "Runde 1: Sprechtext für Folie 1 bis 3 (geschätzt 3:45 Minuten) und 16 Karteikarten als PDF, Belege in der Ergebnisdatei. Offen: laut üben, klären, wer die Begrüßung übernimmt, Zeile auf Folie 12 bestätigen.",
    "feedback": [
     {
      "datum": "2026-12-17T12:20:49.322Z",
      "von": "Admin",
      "text": "In der Datenablage ist einmal die vollständige Präsentation wobei nur der Teil für Kevin Schuster relevant ist beim erstellen. Zudem sind die ergebnisse nochmal ausführlich in den anderen Dateien.",
      "runde": 0,
-     "erledigt": false
+     "erledigt": true,
+     "antwort": "Nur die Folien 1 bis 3 (Kevin Schuster) verwendet und mit dem abgenommenen Ergebnis abgeglichen."
     }
    ],
    "verlauf": [
@@ -1494,6 +1509,12 @@
      "von": "Admin",
      "art": "feedback",
      "text": "Hinweis für die KI eingetragen"
+    },
+    {
+     "datum": "2026-12-17T13:32:11+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
     }
    ],
    "person": 5,
@@ -1510,17 +1531,22 @@
    }
   },
   "G04": {
-   "status": "offen",
-   "runde": 0,
-   "ergebnis": [],
-   "hinweis": "",
+   "status": "ki_erledigt",
+   "runde": 1,
+   "ergebnis": [
+    "ablage/Person_1/G04_Sprachtext_Henrike/KI_Ergebnis_G04_v1.md",
+    "ablage/Person_1/G04_Sprachtext_Henrike/KI_Sprechtext_G04_v1.pdf",
+    "ablage/Person_1/G04_Sprachtext_Henrike/KI_Karteikarten_G04_v1.pdf"
+   ],
+   "hinweis": "Runde 1: Sprechtext für Folie 10 bis 12 (geschätzt 3:50 Minuten) und 16 Karteikarten als PDF, Belege in der Ergebnisdatei. Offen: laut üben, klären, wer Folie 12 und den Schluss übernimmt.",
    "feedback": [
     {
      "datum": "2026-12-17T12:23:42.425Z",
      "von": "Admin",
      "text": "In der Datenablage ist einmal die vollständige Präsentation wobei nur der Teil für Henrike Baum relevant ist beim erstellen. Zudem sind die ergebnisse nochmal ausführlich in den anderen Dateien.",
      "runde": 0,
-     "erledigt": false
+     "erledigt": true,
+     "antwort": "Nur die Folien 10 bis 12 (Henrike Baum) verwendet und mit dem abgenommenen Ergebnis abgeglichen."
     }
    ],
    "verlauf": [
@@ -1535,6 +1561,12 @@
      "von": "Admin",
      "art": "feedback",
      "text": "Hinweis für die KI eingetragen"
+    },
+    {
+     "datum": "2026-12-17T13:32:11+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
     }
    ],
    "person": 1,
@@ -1551,17 +1583,22 @@
    }
   },
   "G05": {
-   "status": "offen",
-   "runde": 0,
-   "ergebnis": [],
-   "hinweis": "",
+   "status": "ki_erledigt",
+   "runde": 1,
+   "ergebnis": [
+    "ablage/Person_4/G05_Sprachtext_Elena/KI_Ergebnis_G05_v1.md",
+    "ablage/Person_4/G05_Sprachtext_Elena/KI_Sprechtext_G05_v1.pdf",
+    "ablage/Person_4/G05_Sprachtext_Elena/KI_Karteikarten_G05_v1.pdf"
+   ],
+   "hinweis": "Runde 1: Sprechtext für Folie 4 und 5 (geschätzt 3:30 Minuten) und 16 Karteikarten als PDF, Belege in der Ergebnisdatei. Im Ordner lag das Ergebnis von Teil 3; verwendet ist dein Teil 2 (KI_Ergebnis_PL2_v6). Offen: laut üben.",
    "feedback": [
     {
      "datum": "2026-12-17T12:25:39.485Z",
      "von": "Admin",
      "text": "In der Datenablage ist einmal die vollständige Präsentation wobei nur der Teil für Elena Voss relevant ist beim erstellen. Zudem sind die ergebnisse nochmal ausführlich in den anderen Dateien.",
      "runde": 0,
-     "erledigt": false
+     "erledigt": true,
+     "antwort": "Nur die Folien 4 und 5 (Elena Voss) verwendet und mit dem abgenommenen Ergebnis abgeglichen. Die Dateien im Ordner gehören zu Teil 3, deshalb KI_Ergebnis_PL2_v6 aus dem Projekt PL2 genommen."
     }
    ],
    "verlauf": [
@@ -1576,6 +1613,12 @@
      "von": "Admin",
      "art": "feedback",
      "text": "Hinweis für die KI eingetragen"
+    },
+    {
+     "datum": "2026-12-17T13:32:11+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
     }
    ],
    "person": 4,

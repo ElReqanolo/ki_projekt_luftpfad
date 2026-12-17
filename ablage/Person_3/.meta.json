@@ -133,5 +133,15 @@
   "herkunft": "Zu Projekt G02",
   "von": "Selim Ahrens",
   "am": "17.12.2026"
+ },
+ "G02_Sprachtext_Selims/KI_Ergebnis_G02_v1.md": {
+  "herkunft": "KI-Agent, Runde 1, Quellen in der Datei",
+  "von": "KI-Agent",
+  "am": "17.12.2026"
+ },
+ "G02_Sprachtext_Selims/KI_Sprechtext_G02_v1.pdf": {
+  "herkunft": "KI-Agent, Runde 1, Quellen in KI_Ergebnis_G02_v1.md",
+  "von": "KI-Agent",
+  "am": "17.12.2026"
  }
 }
