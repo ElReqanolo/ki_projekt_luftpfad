@@ -3,7 +3,7 @@
  "letzterLauf": "2026-12-17T13:32:11+01:00",
  "projekte": {
   "PL1": {
-   "status": "ki_erledigt",
+   "status": "ueberprueft",
    "runde": 4,
    "ergebnis": [
     "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v4.md",
@@ -27,6 +27,13 @@
      "runde": 3,
      "erledigt": true,
      "antwort": "Rechnungen auf (Unterschied / Ausgangssatz) × 100 mit Probe umgestellt und Begründungen je Teilfrage neu gegliedert (v4)."
+    },
+    {
+     "datum": "2026-12-17T13:24:08.694Z",
+     "von": "Admin",
+     "text": "1. Indexwert im Preisbrief (Abschnitte 2 und 4)\nDer Brief 07.24.03.011 ist vom 04.12.2023, nennt aber schon den Indexwert für Januar 2024 (117,4 Punkte). Der konnte da noch nicht feststehen. Schreibe in Abschnitt 4: Belegt sind der Satz 101,74 EUR und die Rechnung, nicht die Herkunft des Indexwerts. Ergänze unter „Für Fragen im Vortrag“ die Frage „Was fällt am Index im Brief auf?“ mit kurzer Antwort. Sage dort auch, dass sich die drei Prozentzahlen dadurch nicht ändern, weil sie aus den Sätzen in EUR gerechnet sind.\n\n2. Satz im November 2026 (Abschnitt 3)\nKennzeichne die 101,74 EUR als Schluss aus der Mail (Postfach Nr. 15), nicht als wörtliche Angabe. Jasmin Ebert schreibt über die Januarrechnung und will ohne neuen Satz mit dem Satz von 2024 „weiter“ rechnen. Die Mail nennt weder den Betrag noch die Stufe Ingenieur.\n\n3. Spätere Preisbriefe (Abschnitte 4 und 6)\nErsetze „es fehlt jeder spätere Preisbrief“ durch: Für 2025 und 2026 liegt kein Preisbrief vor. Laut Prüfungsblatt S. 1 ist der Brief von Ende 2023 der letzte für den Ingenieur.\n\n4. Fortschreibung (Abschnitt 5)\nDie Antwort bleibt: laut Preisliste eine Fortschreibung, keine neue Vereinbarung. Streiche „Der Brief passt genau in dieses Muster“. Schreibe stattdessen, dass der Brief sich selbst auf die Gleitklausel beruft und ab dem 1. Januar 2024 gilt. Ergänze als Einschränkung: § 4 des Vertrags (04.03.01.018, S. 1) nennt nur die Pauschale und rechnet mit 60 Prozent Tariflöhnen und 40 Prozent Erzeugerpreisen. Der Verbraucherpreisindex gilt erst, wenn diese Werte entfallen. Der Brief rechnet nur mit dem Verbraucherpreisindex. Verweise dafür auf Teil 2.\n\n5. Schwache Belege (Abschnitt 5)\nErsetze das Zitat „01.01.2024.“ durch „Neuer Satz 101,74 EUR je Stunde, gültig ab“ und schreibe dazu, dass das Datum in der Zeile darunter steht. Nimm die Überschrift „Preisanpassung nach Indexklausel“ nicht mehr als Beleg für eine einseitige Mitteilung. Verweise auf den ganzen Brief: Er geht an Kantbogen, unterschrieben hat nur Kai Landmann, eine Zustimmung der Gegenseite steht nicht darin.\n\n6. Befundsatz (Abschnitt 6)\nErsetze ihn durch: „Belegt ist der Stand ab 01.01.2024 mit 101,74 EUR (07.24.03.011, S. 1), es fehlen aber ein Beleg, wie der Satz davor von 95,93 EUR zustande kam, und ein Preisbrief für 2025 und 2026; laut Preisliste (04.03.01.032, S. 1) ist der Brief von 2023 eine Fortschreibung, keine neue Vereinbarung.“ Setze die Quellenangaben mit Zitat dahinter.\n\nRegeln:\n- Ersetze „Änderungen gegenüber v3“ durch „Änderungen gegenüber v4“ und passe Runde und Datum an.\n- Jedes Zitat muss wörtlich und aus einer einzigen Zeile der Textfassung stammen, mit Dokumentnummer und Seite. Prüfe alle Zitate mit Code.\n- Erfinde nichts. Wenn etwas nicht in den Unterlagen steht, schreibe das hin.\n- Lass den Abschnitt „Was die Gruppe selbst entscheiden oder liefern muss“ unverändert. Trage kein Urteil für Kevin Schuster ein.",
+     "runde": 4,
+     "erledigt": false
     }
    ],
    "verlauf": [
@@ -119,6 +126,12 @@
      "von": "Admin",
      "art": "zurueckgenommen",
      "text": "Abnahme zurückgenommen"
+    },
+    {
+     "datum": "2026-12-17T13:24:08.694Z",
+     "von": "Admin",
+     "art": "feedback",
+     "text": "Verbesserungen eingetragen, Status „Überprüft“"
     }
    ],
    "person": 5
