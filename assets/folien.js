@@ -29,7 +29,7 @@
   };
   // Höchstlängen (Zeichen). Richtwerte für die Eingabe; maßgeblich ist, ob der Text in der Vorschau in sein Feld passt.
   const LIMIT = {
-    titel: 38, untertitel: 100, wert: 11, wertText: 100, wertQuelle: 80, kWert: 10, kText: 60,
+    titel: 38, untertitel: 100, tTitel: 60, tUntertitel: 70, tDatum: 40, wert: 11, wertText: 100, wertQuelle: 80, kWert: 10, kText: 60,
     schritt: 40, rechnung: 46, quelle: 52, zeilen: 7, kacheln: 2, befund: 300, befundQuelle: 110,
     kiAntwort: 260, stelle: 120, urteilText: 230, zusatz: 3, bilder: 3, zTitel: 30, zText: 230,
     werkzeug: 70, wofuer: 150, wieGeprueft: 230, notiz: 1500
@@ -86,17 +86,27 @@
   }
 
   // ------------------------------------------------------------------ Folien
+  // Titelfolie: Titel, Untertitel und Datumszeile stehen in titelfolie einer der fünf Teil-Dateien
+  // (jede Person darf sie ändern und schreibt in ihre eigene Datei); es gilt die zuletzt gespeicherte Fassung
+  // (titelfolie.stand), sonst die Vorgabe aus RAHMEN. Die Namen kommen automatisch aus den Teilen.
+  function titelDaten(teile) {
+    const t = (teile || []).map(x => x && x.titelfolie).filter(x => x && typeof x === 'object')
+      .sort((a, b) => String(b.stand || '').localeCompare(String(a.stand || '')))[0] || {};
+    const v = (k, def) => (t[k] == null ? def : String(t[k]));
+    return { titel: v('titel', RAHMEN.titel), untertitel: v('untertitel', RAHMEN.untertitel), datum: v('datum', RAHMEN.datum + ' · Vortrag'), notiz: v('notiz', ''), stand: t.stand || '' };
+  }
   function titelFolie(d) {
+    const t = d.titel, ed = !!d.ed;
     const els = [
       img(0.75, 0.7, 0.66, 0.66, 'logo-hell', 'Luftpfad Bildmarke'),
       text(1.55, 0.7, 6, 0.66, [P(R(RAHMEN.firma, { sz: 13, b: true, c: C.weiss, spc: 500 }))], { anchor: 'ctr', name: 'Firma' }),
       img(6.0, 0.95, 7.33, 4.71, 'wellen', 'Luftstrom-Motiv'),
-      text(0.73, 1.6, 8.2, 1.7, [P(R(RAHMEN.titel, { sz: 38, b: true, c: C.weiss }))], { ph: 'title', anchor: 'b', name: 'Titel' }),
-      text(0.73, 3.4, 8.6, 0.5, [P(R(RAHMEN.untertitel, { sz: 20, c: C.hellblau }))], { ph: 'body', name: 'Untertitel' }),
+      text(0.73, 1.6, 8.2, 1.7, [P(R(t.titel, Object.assign({ sz: 38, b: true, c: C.weiss }, fld(ed, 'titelfolie.titel', 'Titel'))))], { ph: 'title', anchor: 'b', name: 'Titel' }),
+      text(0.73, 3.4, 8.6, 0.5, [P(R(t.untertitel, Object.assign({ sz: 20, c: C.hellblau }, fld(ed, 'titelfolie.untertitel', 'Untertitel'))))], { ph: 'body', name: 'Untertitel' }),
       text(0.73, 4.3, 7.5, 2.0, d.wer.map(w => P([R(w.name, { sz: 14, b: true, c: C.weiss }), R('  Teil ' + w.teil + ' · ' + TEILE[w.teil], { sz: 14, c: C.blassblau })], { after: 5 })), { name: 'Namen' }),
-      text(0.73, 6.55, 4, 0.35, [P(R(RAHMEN.datum + ' · Vortrag', { sz: 12, c: C.hellblau }))], { anchor: 'ctr', name: 'Datum' })
+      text(0.73, 6.55, 4, 0.35, [P(R(t.datum, Object.assign({ sz: 12, c: C.hellblau }, fld(ed, 'titelfolie.datum', 'Datum'))))], { anchor: 'ctr', name: 'Datum' })
     ];
-    return { layout: 'titel', els, titel: RAHMEN.titel };
+    return { layout: 'titel', els, titel: t.titel };
   }
 
   function ergebnisFolie(t, wer, ed) {
@@ -193,7 +203,8 @@
   function deck(d) {
     const teile = [1, 2, 3, 4, 5].map(n => d.teile.find(t => t && +t.teil === n) || leererTeil(n));
     const wer = teile.map(t => ({ teil: t.teil, name: (d.namen && d.namen[t.teil]) || 'Person ' + t.teil }));
-    const slides = [Object.assign(titelFolie({ wer }), { typ: 'titel', notiz: d.titelNotiz || '' })];
+    const titel = titelDaten(teile);
+    const slides = [Object.assign(titelFolie({ wer, titel, ed: d.edit != null }), { typ: 'titel', notiz: titel.notiz })];
     teile.forEach((t, i) => {
       const ed = d.edit != null && +t.teil === +d.edit;
       slides.push(Object.assign(ergebnisFolie(t, wer[i], ed), { typ: 'ergebnis', teil: t.teil, notiz: (t.ergebnis || {}).notiz || '' }));
@@ -414,7 +425,7 @@
       ['rId3', 'theme', 'theme/theme1.xml'], ['rId4', 'presProps', 'presProps.xml'], ['rId5', 'viewProps', 'viewProps.xml'], ['rId6', 'tableStyles', 'tableStyles.xml']
     ].concat(sl.map(i => [`rId${10 + i}`, 'slide', `slides/slide${i}.xml`]))));
     const now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
-    add('docProps/core.xml', `${XML}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${xe(RAHMEN.titel)}</dc:title><dc:creator>Luftpfad Anlagentechnik GmbH</dc:creator><cp:lastModifiedBy>Projektakte Luftpfad</cp:lastModifiedBy><dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${now}</dcterms:modified></cp:coreProperties>`);
+    add('docProps/core.xml', `${XML}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${xe((slides[0] && slides[0].titel) || RAHMEN.titel)}</dc:title><dc:creator>Luftpfad Anlagentechnik GmbH</dc:creator><cp:lastModifiedBy>Projektakte Luftpfad</cp:lastModifiedBy><dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${now}</dcterms:modified></cp:coreProperties>`);
     add('docProps/app.xml', `${XML}<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><Application>Microsoft Office PowerPoint</Application><Slides>${n}</Slides><Notes>${n}</Notes><Company>Luftpfad Anlagentechnik GmbH</Company></Properties>`);
     add('_rels/.rels', rels([['rId1', 'officeDocument', 'ppt/presentation.xml'], ['rId2', 'http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties', 'docProps/core.xml'], ['rId3', 'extended-properties', 'docProps/app.xml']]));
     const ov = (part, type) => `<Override PartName="/${part}" ContentType="application/vnd.openxmlformats-officedocument.${type}"/>`;
@@ -424,7 +435,7 @@
     return io.zip(files);
   }
 
-  const api = { W, H, C, URTEILE, TEILE, RAHMEN, LIMIT, SYMBOLE, deck, leererTeil, pruefen, bilder, html, ueberlauf, pptx };
+  const api = { W, H, C, URTEILE, TEILE, RAHMEN, LIMIT, SYMBOLE, deck, titelDaten, leererTeil, pruefen, bilder, html, ueberlauf, pptx };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Folien = api;
 })(typeof window !== 'undefined' ? window : globalThis);

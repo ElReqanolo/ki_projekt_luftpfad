@@ -1285,7 +1285,7 @@
     return '';
   }
   function foSlidesHtml(slides, redraw, cls, imgFn) {
-    return slides.map(s => `<figure class="fo-fig ${cls || ''}" data-teil="${s.teil || ''}">${Folien.html(s, { img: imgFn || (p => foBild(p, redraw)) })}
+    return slides.map(s => `<figure class="fo-fig ${cls || ''}" data-teil="${s.teil || ''}" data-typ="${s.typ || ''}">${Folien.html(s, { img: imgFn || (p => foBild(p, redraw)) })}
       <figcaption><span>Folie ${s.nr}${s.teil ? ` · Teil ${s.teil} · ${esc(foNamen()[s.teil])}` : s.typ === 'titel' ? ' · Titel' : ' · alle fünf'}</span><span class="fo-warn" hidden></span></figcaption></figure>`).join('');
   }
   function foCheck(box) {
@@ -1360,10 +1360,13 @@
     $$('[data-fo-edit]', el).forEach(b => { b.onclick = () => foEditor(el, p, FO.teile[b.dataset.foEdit]); });
     // Klick auf eine Folie des eigenen Teils öffnet sie zum Bearbeiten
     const grid = $('#fo-grid', el);
-    const ownFig = x => { const f = x.closest && x.closest('.fo-fig[data-teil]'); return f && f.dataset.teil && foCanEdit(FO.teile[f.dataset.teil]) ? f : null; };
-    grid.onclick = e => { const f = ownFig(e.target); if (f) foEditor(el, p, FO.teile[f.dataset.teil], +$('.fo-slide', f).dataset.nr); };
+    // Die Titelfolie gehört allen: sie öffnet sich im Editor des ersten Teils, den die Person bearbeiten darf
+    const eigenTeil = () => Object.values(FO.teile).find(t => foCanEdit(t));
+    const figTeil = f => (f.dataset.typ === 'titel' ? eigenTeil() : f.dataset.teil ? FO.teile[f.dataset.teil] : null);
+    const ownFig = x => { const f = x.closest && x.closest('.fo-fig'); const t = f && figTeil(f); return t && foCanEdit(t) ? f : null; };
+    grid.onclick = e => { const f = ownFig(e.target); if (f) foEditor(el, p, figTeil(f), +$('.fo-slide', f).dataset.nr); };
     grid.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && ownFig(e.target)) { e.preventDefault(); e.target.click(); } };
-    const markOwn = () => $$('.fo-fig[data-teil]', grid).forEach(f => { if (ownFig(f)) { f.classList.add('fo-klick'); f.tabIndex = 0; f.title = 'Klicken, um diese Folie direkt zu bearbeiten'; } });
+    const markOwn = () => $$('.fo-fig', grid).forEach(f => { if (ownFig(f)) { f.classList.add('fo-klick'); f.tabIndex = 0; f.title = 'Klicken, um diese Folie direkt zu bearbeiten'; } });
     markOwn(); new MutationObserver(markOwn).observe(grid, { childList: true });
     const reload = async () => { await foLoad(true); foPanel(el, p); };
     $$('[data-fo-fertig]', el).forEach(cb => {
@@ -1426,7 +1429,8 @@
     ['ergebnis.wertQuelle', 'Quelle zur Zahl'], ['ergebnis.kacheln', 'Kacheln'], ['ergebnis.rechenweg', 'Rechenweg'], ['ergebnis.befund', 'Befund'], ['ergebnis.befundQuelle', 'Quelle zum Befund'],
     ['ergebnis.notiz', 'Notizen Ergebnisfolie'], ['pruefung.titel', 'Titel (Prüffolie)'], ['pruefung.untertitel', 'Untertitel (Prüffolie)'], ['pruefung.kiAntwort', 'Antwort der KI'],
     ['pruefung.stelle', 'Stelle in der Unterlage'], ['pruefung.urteil', 'Urteil'], ['pruefung.urteilText', 'Begründung des Urteils'], ['pruefung.zusatz', 'Zusatzkasten'], ['pruefung.bilder', 'Bilder'],
-    ['pruefung.notiz', 'Notizen Prüffolie'], ['kiZeile.werkzeug', 'KI-Tabelle: Werkzeug'], ['kiZeile.wofuer', 'KI-Tabelle: Wofür'], ['kiZeile.wieGeprueft', 'KI-Tabelle: Wie geprüft']
+    ['pruefung.notiz', 'Notizen Prüffolie'], ['kiZeile.werkzeug', 'KI-Tabelle: Werkzeug'], ['kiZeile.wofuer', 'KI-Tabelle: Wofür'], ['kiZeile.wieGeprueft', 'KI-Tabelle: Wie geprüft'],
+    ['titelfolie.titel', 'Titelfolie: Titel'], ['titelfolie.untertitel', 'Titelfolie: Untertitel'], ['titelfolie.datum', 'Titelfolie: Datum'], ['titelfolie.notiz', 'Notizen Titelfolie']
   ];
   const getP = (o, path) => path.split('.').reduce((x, k) => (x == null ? undefined : x[k]), o);
   const setP = (o, path, v) => { const ks = path.split('.'), last = ks.pop(); const t = ks.reduce((x, k) => (x[k] = x[k] == null ? (/^\d+$/.test(k) ? [] : {}) : x[k]), o); t[last] = v; };
@@ -1440,6 +1444,9 @@
   }
   function foEditor(panel, proj, t, startNr) {
     const orig = foNorm(JSON.parse(JSON.stringify(t.daten)));
+    // Titelfolie gehört allen: Ausgangspunkt ist die zuletzt gespeicherte Fassung aus irgendeinem Teil
+    const tf = Folien.titelDaten(Object.values(FO.teile).map(x => x.daten));
+    orig.titelfolie = { titel: tf.titel, untertitel: tf.untertitel, datum: tf.datum, notiz: tf.notiz };
     const d = JSON.parse(JSON.stringify(orig));
     // Bilder der Prüffolie: vorhandene {pfad, w, h, alt}, neue zusätzlich {neu, file, url}
     let bilder = d.pruefung.bilder.map(b => Object.assign({}, b));
@@ -1463,6 +1470,11 @@
         <div class="fo-prev"><div class="fo-prev-in" id="fo-prev"></div><ul class="fo-todo" id="fo-probleme"></ul></div>
         <form class="fo-form" id="fo-form" autocomplete="off">
           <h3 class="fo-form-h">Alle Felder als Formular</h3>
+          <fieldset><legend>Folie 1: Titelfolie (gemeinsam)</legend>
+            <p class="muted small">Die Titelfolie gilt für alle. Wer sie zuletzt speichert, dessen Fassung steht in der Präsentation. Die Namen darunter kommen automatisch aus den fünf Teilen.</p>
+            ${inp('titelfolie.titel', 'Titel', L.tTitel)}${inp('titelfolie.untertitel', 'Untertitel', L.tUntertitel)}${inp('titelfolie.datum', 'Datumszeile unten', L.tDatum)}
+            ${inp('titelfolie.notiz', 'Notizen für den Vortrag', L.notiz, { rows: 2 })}
+          </fieldset>
           <fieldset><legend>Folie ${t.k * 2}: Ergebnis</legend>
             ${inp('ergebnis.titel', 'Titel', L.titel)}${inp('ergebnis.untertitel', 'Untertitel (die Frage des Teils)', L.untertitel)}
             <div class="fo-2">${inp('ergebnis.wert', 'Die Zahl', L.wert)}${inp('ergebnis.wertQuelle', 'Quelle zur Zahl', L.wertQuelle)}</div>
@@ -1507,8 +1519,9 @@
       foNorm(v);
       v.ergebnis.rechenweg = d.ergebnis.rechenweg.map((r, i) => Object.assign({ _i: i }, r)).filter(r => String(r.schritt || '').trim() || String(r.rechnung || '').trim() || String(r.quelle || '').trim());
       v.pruefung.bilder = bilderWert(); v.pruefung.bild = null;
+      v.titelfolie = Object.assign({}, d.titelfolie, { stand: '9999' });
       const all = foDeck({ k: t.k, daten: v }, t.k);
-      const mine = all.filter(s => s.teil === t.k).concat(all.filter(s => s.typ === 'ki'));
+      const mine = all.filter(s => s.typ === 'titel').concat(all.filter(s => s.teil === t.k), all.filter(s => s.typ === 'ki'));
       prev.innerHTML = foSlidesHtml(mine, view, 'gross', p => (p.startsWith('__neu__') ? ((bilder[+p.slice(7)] || {}).url || '') : foBild(p, view)));
     };
     const view = () => { render(); return status(); };
@@ -1651,6 +1664,7 @@
         await Ablage.repoJson.update(t.pfad, fresh => {
           for (const [path] of changes) setP(fresh, path, JSON.parse(JSON.stringify(getP(w, path) === undefined ? null : getP(w, path))));
           if (changes.some(c => c[0] === 'pruefung.bilder') && fresh.pruefung) delete fresh.pruefung.bild;
+          if (changes.some(c => c[0].startsWith('titelfolie.'))) fresh.titelfolie = Object.assign({}, w.titelfolie, { stand: new Date().toISOString(), von: who });
           (fresh.protokoll = fresh.protokoll || []).push({ datum: new Date().toISOString(), von: who, was, felder: changes.map(c => c[1]) });
         }, `Ablage Person_${t.person}: Folien Teil ${t.k}: ${was.slice(0, 80)}`, t.daten);
         toast('Gespeichert und im Änderungsprotokoll eingetragen.', 4000);
