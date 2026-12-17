@@ -525,7 +525,7 @@
       <p class="hint">Mehrere Dateien auf einmal auswählen oder hierher ziehen. Sie landen in der Datenablage${zs.length === 1 ? ` von ${esc(PERS[zs[0]] ? PERS[zs[0]].name : 'Person ' + zs[0])}` : ''} im Ordner „${esc(ordner)}“. ${hint}</p>
       <div class="dropzone pa-drop" id="pa-drop">${fehler ? `<p class="hint">${esc(fehler)}</p>` : hits.length ? `<table class="grid files"><thead><tr><th>Datei</th><th>Person</th><th>Größe</th><th></th></tr></thead><tbody>
         ${hits.map(h => { const n = +h.person.split('_')[1]; return `<tr><td>${esc(h.path)}</td><td>${PERS[n] ? personLink(n) : esc(h.person)}</td><td class="num">${fmtSize(h.size || 0)}</td>
-          <td class="act"><button class="btn small" data-dl-ablage="${esc(h.person)}|${esc(h.path)}">Herunterladen</button></td></tr>`; }).join('')}</tbody></table>`
+          <td class="act">${canView(h.path) ? viewBtn('data-view-ablage', h.person + '|' + h.path) : ''}<button class="btn small" data-dl-ablage="${esc(h.person)}|${esc(h.path)}">Herunterladen</button></td></tr>`; }).join('')}</tbody></table>`
         : `<p class="hint">Noch nichts abgelegt. Dateien im Ordner „${esc(ordner)}“ einer Datenablage erscheinen hier.</p>`}
         <p class="drop-hint">Dateien hierher ziehen, um sie hochzuladen.</p></div>`;
 
@@ -720,12 +720,12 @@
       ${o.ergebnis.length ? `<h3>Ergebnis der KI${o.runde ? ` <small>Runde ${o.runde}</small>` : ''}</h3>
         ${o.hinweis ? `<p class="ki-note">${esc(o.hinweis)}</p>` : ''}
         <ul class="results">${o.ergebnis.map(path => `<li><span>${esc(path.split('/').pop())}</span><span class="muted small">${esc(path.split('/').slice(0, -1).join('/'))}</span>
-          <span class="act">${/\.(md|txt|csv)$/i.test(path) ? `<button class="btn small" data-view-repo="${esc(path)}">Ansehen</button>` : ''}<button class="btn small" data-get-repo="${esc(path)}">Herunterladen</button></span></li>`).join('')}</ul>` : ''}
+          <span class="act">${canView(path) ? viewBtn('data-view-repo', path) : ''}<button class="btn small" data-get-repo="${esc(path)}">Herunterladen</button></span></li>`).join('')}</ul>` : ''}
       ${o.feedback.length ? `<h3>Verbesserungen, Infos und Fehler</h3><ul class="feedback">${o.feedback.slice().reverse().map(f => `
         <li class="${f.erledigt ? 'fb-done' : 'fb-open'}"><div class="fb-head"><b>${esc(f.von || 'Gruppe')}</b> <span class="muted small">${fmtDT(f.datum)}${f.runde ? ' · zu Runde ' + f.runde : ''}</span>
           ${f.art === 'infos' ? '<span class="badge st-info">Infos</span>' : ''}<span class="badge ${f.erledigt ? 'st-done' : 'st-check'}">${f.erledigt ? 'eingearbeitet' : 'offen'}</span></div>
           <p>${esc(f.text).replace(/\n/g, '<br>')}</p>
-          ${(f.dateien || []).length ? `<ul class="fb-files">${f.dateien.map(d => `<li><span>${esc(d.split('/').pop().replace(/^\d{4}-\d\d-\d\d_\d{4}_/, ''))}</span>${/\.(md|txt|csv)$/i.test(d) ? `<button type="button" class="btn small" data-view-repo="${esc(d)}">Ansehen</button>` : ''}<button type="button" class="btn small" data-get-repo="${esc(d)}">Herunterladen</button></li>`).join('')}</ul>` : ''}${f.antwort ? `<p class="fb-answer"><b>Antwort der KI:</b> ${esc(f.antwort)}</p>` : ''}</li>`).join('')}</ul>` : ''}
+          ${(f.dateien || []).length ? `<ul class="fb-files">${f.dateien.map(d => `<li><span>${esc(d.split('/').pop().replace(/^\d{4}-\d\d-\d\d_\d{4}_/, ''))}</span>${canView(d) ? viewBtn('data-view-repo', d) : ''}<button type="button" class="btn small" data-get-repo="${esc(d)}">Herunterladen</button></li>`).join('')}</ul>` : ''}${f.antwort ? `<p class="fb-answer"><b>Antwort der KI:</b> ${esc(f.antwort)}</p>` : ''}</li>`).join('')}</ul>` : ''}
       ${o.status !== 'fertig' ? `
         <form class="fb-form" id="fb-form">
           <label for="fb-text">${o.status === 'offen' ? 'Hinweis für die KI (optional)' : o.status === 'infos' ? 'Fehlende Infos eintragen' : 'Verbesserungen oder Fehler'}</label>
@@ -1058,7 +1058,9 @@
     const gr = e.target.closest('[data-get-repo]');
     if (gr) { Ablage.readRepo(gr.dataset.getRepo).then(b => download(b, gr.dataset.getRepo.split('/').pop())).catch(err => toast(err.message)); return; }
     const vr = e.target.closest('[data-view-repo]');
-    if (vr) { Ablage.readRepo(vr.dataset.viewRepo).then(b => b.text()).then(t => showText(vr.dataset.viewRepo, t)).catch(err => toast(err.message)); return; }
+    if (vr) { viewFile(vr.dataset.viewRepo, () => Ablage.readRepo(vr.dataset.viewRepo)); return; }
+    const va = e.target.closest('[data-view-ablage]');
+    if (va) { const [pers, path] = va.dataset.viewAblage.split('|'); viewFile(`${pers}/${path}`, () => Ablage.backend().read(pers, path)); return; }
     if (e.target.closest('[data-settings-global]')) { settings(); return; }
     if (e.target.closest('[data-login]')) { loginDialog(); return; }
     const dl = e.target.closest('[data-dl-ablage]');
@@ -1127,7 +1129,7 @@
         ${files.map(f => { const m = meta[f.path] || {}; return `<tr><td>${esc(f.path.slice(pre.length))}</td>
           <td class="herkunft">${m.herkunft ? esc(m.herkunft) : '<span class="muted">nicht angegeben</span>'}${m.von || m.am ? `<small>${esc([m.von, m.am].filter(Boolean).join(', '))}</small>` : ''}</td>
           <td class="num">${fmtSize(f.size)}</td>
-          <td class="act"><button class="btn small" data-get="${esc(f.path)}">Herunterladen</button><button class="btn small" data-edit="${esc(f.path)}">Herkunft</button><button class="btn small danger" data-rm="${esc(f.path)}" data-type="file">Löschen</button></td></tr>`; }).join('')}
+          <td class="act">${canView(f.path) ? viewBtn('data-view', f.path) : ''}<button class="btn small" data-get="${esc(f.path)}">Herunterladen</button><button class="btn small" data-edit="${esc(f.path)}">Herkunft</button><button class="btn small danger" data-rm="${esc(f.path)}" data-type="file">Löschen</button></td></tr>`; }).join('')}
         </tbody></table>` : `<div class="empty"><p>${cwd ? 'Dieser Ordner ist leer.' : 'Die Ablage ist noch leer.'} Laden Sie Dateien hoch oder legen Sie einen Ordner an.</p></div>`);
       // Projektordner vorschlagen
       const missing = myProjects.filter(x => !items.some(i => i.type === 'dir' && !i.path.includes('/') && (i.path === x.id || i.path.startsWith(x.id + '_'))));
@@ -1177,6 +1179,7 @@
       if (t.matches('[data-settings]')) return settings();
       if (t.matches('[data-login]')) return;
       if (t.dataset.cd !== undefined) { cwd = t.dataset.cd; draw(); return; }
+      if (t.dataset.view) { viewFile(`${p.ordner}/${t.dataset.view}`, () => B().read(p.ordner, t.dataset.view)); return; }
       if (t.dataset.get) { try { download(await B().read(p.ordner, t.dataset.get), t.dataset.get.split('/').pop()); } catch (err) { toast(err.message); } return; }
       if (t.dataset.edit) {
         const m = meta[t.dataset.edit] || {};
@@ -1336,7 +1339,7 @@
             ${can ? `<label class="fo-done"><input type="checkbox" data-fo-fertig="${t.k}" ${d.fertig ? 'checked' : ''}> Mein Teil ist fertig</label>` : ''}</div>
           <div class="fo-verb">
             <h5>Verbesserungen für die KI ${offen.length ? `<span class="badge st-check">${offen.length} offen</span>` : ''}</h5>
-            ${(d.verbesserungen || []).length ? `<ul class="feedback">${d.verbesserungen.slice().reverse().map(v => `<li class="${v.erledigt ? 'fb-done' : 'fb-open'}"><div class="fb-head"><b>${esc(v.von)}</b> <span class="muted small">${fmtDT(v.datum)}</span><span class="badge ${v.erledigt ? 'st-done' : 'st-check'}">${v.erledigt ? 'eingearbeitet' : 'offen'}</span></div><p>${esc(v.text).replace(/\n/g, '<br>')}</p>${(v.dateien || []).length ? `<ul class="fb-files">${v.dateien.map(d => `<li><span>${esc(d.split('/').pop().replace(/^\d{4}-\d\d-\d\d_\d{4}_/, ''))}</span>${/\.(md|txt|csv)$/i.test(d) ? `<button type="button" class="btn small" data-view-repo="${esc(d)}">Ansehen</button>` : ''}<button type="button" class="btn small" data-get-repo="${esc(d)}">Herunterladen</button></li>`).join('')}</ul>` : ''}${v.antwort ? `<p class="fb-answer"><b>Antwort der KI:</b> ${esc(v.antwort)}</p>` : ''}</li>`).join('')}</ul>` : ''}
+            ${(d.verbesserungen || []).length ? `<ul class="feedback">${d.verbesserungen.slice().reverse().map(v => `<li class="${v.erledigt ? 'fb-done' : 'fb-open'}"><div class="fb-head"><b>${esc(v.von)}</b> <span class="muted small">${fmtDT(v.datum)}</span><span class="badge ${v.erledigt ? 'st-done' : 'st-check'}">${v.erledigt ? 'eingearbeitet' : 'offen'}</span></div><p>${esc(v.text).replace(/\n/g, '<br>')}</p>${(v.dateien || []).length ? `<ul class="fb-files">${v.dateien.map(d => `<li><span>${esc(d.split('/').pop().replace(/^\d{4}-\d\d-\d\d_\d{4}_/, ''))}</span>${canView(d) ? viewBtn('data-view-repo', d) : ''}<button type="button" class="btn small" data-get-repo="${esc(d)}">Herunterladen</button></li>`).join('')}</ul>` : ''}${v.antwort ? `<p class="fb-answer"><b>Antwort der KI:</b> ${esc(v.antwort)}</p>` : ''}</li>`).join('')}</ul>` : ''}
             ${can ? `<form class="fb-form" data-fo-verb="${t.k}"><label for="fo-v-${t.k}" class="vh">Verbesserung für Teil ${t.k}</label>
               <textarea id="fo-v-${t.k}" rows="3" placeholder="Was soll die KI an den Folien von Teil ${t.k} verbessern? Zum Beispiel: Rechenweg kürzer, Urteil anders formulieren …"></textarea>
               <label class="fb-attach">Dateien anhängen (optional, mehrere möglich)<input type="file" multiple data-fo-files></label>
@@ -1711,6 +1714,33 @@
       <div class="ki-split"><div class="md">${html}</div><aside class="ki-src" hidden></aside></div>
       <div class="btnrow"><button class="btn primary" value="ok">Schließen</button></div></form>`;
     d.onclose = null; d.showModal();
+  }
+  // Ansehen statt nur Herunterladen. Die GitHub-API liefert Dateien als application/octet-stream;
+  // ein Browser zeigt so einen Blob nicht an, sondern speichert ihn. Deshalb den Typ nach der Endung neu setzen.
+  const VIEW_TYPES = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml' };
+  const viewExt = path => (path.match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase() || '';
+  const canView = path => /^(pdf|png|jpe?g|gif|webp|md|txt|csv)$/.test(viewExt(path));
+  const viewBtn = (attr, val) => `<button type="button" class="btn small" ${attr}="${esc(val)}">Ansehen</button>`;
+  async function viewFile(path, load) {
+    const ext = viewExt(path), name = path.split('/').pop();
+    toast(`Lade ${name} …`, 30000);
+    let blob;
+    try { blob = await load(); } catch (e) { toast(e.message, 6000); return; }
+    $('#toast').classList.remove('on');
+    if (/^(md|txt|csv)$/.test(ext)) return showText(path, await blob.text());
+    const type = VIEW_TYPES[ext];
+    if (!type) return download(blob, name);
+    const url = URL.createObjectURL(new Blob([blob], { type }));
+    const d = $('#dlg');
+    d.innerHTML = `<form method="dialog" class="dlg wide viewer"><h2>${esc(name)}</h2><p class="muted small">${esc(path)} · ${fmtSize(blob.size)}</p>
+      ${ext === 'pdf' ? `<iframe class="pdf" src="${url}#view=FitH" title="${esc(name)}"></iframe>
+        <p class="hint small">Keine Anzeige? Manche Browser, vor allem auf dem Handy, zeigen PDFs nicht eingebettet an. Dann „Im neuen Tab öffnen“ wählen.</p>`
+        : `<div class="viewer-img"><img src="${url}" alt="${esc(name)}"></div>`}
+      <div class="btnrow"><a class="btn" href="${url}" target="_blank" rel="noopener">Im neuen Tab öffnen</a><button type="button" class="btn" data-viewer-dl>Herunterladen</button><button class="btn primary" value="ok">Schließen</button></div></form>`;
+    d.querySelector('[data-viewer-dl]').onclick = () => download(blob, name);
+    // Die Adresse erst nach dem Schließen freigeben, aber verzögert, damit ein geöffneter Tab sie noch laden kann
+    d.onclose = () => setTimeout(() => URL.revokeObjectURL(url), 60000);
+    d.returnValue = ''; d.showModal();
   }
   // ------------------------------------------------------------------ Notizen
   // Markdown-Dateien in ablage/Person_N/Notizen/. Damit gelten die Rechte des Login-Dienstes:

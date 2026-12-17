@@ -339,6 +339,10 @@ mark { background: var(--p3-bg); color: inherit; box-shadow: 0 0 0 1px var(--p3)
 .status-panel .acc { margin-top: 1.2rem; }
 .dlg.wide { max-width: none; }
 dialog:has(.dlg.wide) { max-width: min(900px, 96vw); }
+dialog:has(.dlg.viewer) { max-width: min(1200px, 97vw); }
+.dlg.viewer iframe.pdf { height: calc(100vh - 20rem); margin-bottom: .4rem; }
+.viewer-img { max-height: calc(100vh - 18rem); overflow: auto; border: 1px solid var(--rule); background: #fff; text-align: center; }
+.viewer-img img { max-width: 100%; height: auto; }
 .md { max-height: 65vh; overflow: auto; border: 1px solid var(--rule); padding: .8rem 1rem; }
 .md h2 { font-size: 1.3rem; } .md h3 { font-size: 1.12rem; } .md table { font-size: .85rem; }
 .md code { background: var(--duct); padding: 0 .2em; }
