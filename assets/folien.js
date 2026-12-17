@@ -1,19 +1,23 @@
 /* Gemeinsame Präsentation zur Prüfungsleistung (Projekt PL-FOLIEN).
  * Ein Folienmodell für beides: die Vorschau auf der Webseite (HTML) und die PowerPoint-Datei (.pptx).
- * Design nach der Antrittsvorstellung der Gruppe (Farben, Schrift Calibri, Folienmaster und Layouts
- * liegen unverändert unter assets/praesentation/vorlage/).
+ * Design „Kino“ wie die Webseite: dunkel, Creme und Orange, große Überschriften in Versalien, Marken in eckigen
+ * Klammern. Schriften, die es auf jedem Windows- und Mac-Rechner gibt: Arial Black (Überschriften), Arial (Text),
+ * Consolas (Marken). Folienmaster und Layouts unter assets/praesentation/vorlage/ (Farben und Schriften im Design).
  * Ohne Abhängigkeiten; läuft im Browser (window.Folien) und unter Node (module.exports, für tools/folien.js).
  */
 (function (root) {
   'use strict';
   const W = 13.333, H = 7.5, EMU = 914400;
   const C = {
-    dunkel: '0E4A5C', text: '1B2A30', grau: '5B6B72', hell: 'E8F4F8', linie: 'C9DFE6', blau: '3FA7C9',
-    hellblau: '7FC8DE', blassblau: 'A9D9E8', gruen: '2E7D6B', rot: 'B5462F', fast: 'F4F9FB', weiss: 'FFFFFF'
+    grund: '0A0A09', flaeche: '151412', flaeche2: '1D1B18', linie: '2F2C26', text: 'ECE4D0', grau: '948E80',
+    akzent: 'FF5A1F', oliv: 'A4A57A', creme: 'ECE4D0', tinte: '0A0A09', tinteGrau: '5C574D', glut: '2A1A12', kreis: '2A2723'
   };
+  // Schriften: h = Überschrift, m = Marke (Schreibmaschine); ohne Angabe gilt die Textschrift des Designs (Arial)
+  const FONT = { h: 'Arial Black', m: 'Consolas' };
+  const CSSFONT = { h: "'Arial Black','Archivo Black',Archivo,sans-serif", m: "Consolas,'IBM Plex Mono',ui-monospace,monospace" };
   const URTEILE = {
-    stimmt: { label: 'Stimmt', farbe: C.gruen },
-    widerspricht: { label: 'Widerspricht der Unterlage', farbe: C.rot },
+    stimmt: { label: 'Stimmt', farbe: C.oliv },
+    widerspricht: { label: 'Widerspricht der Unterlage', farbe: C.akzent },
     nicht_belegt: { label: 'Nicht belegt', farbe: C.grau }
   };
   const TEILE = {
@@ -42,7 +46,9 @@
   const shape = (geom, x, y, w, h, o) => Object.assign({ k: 'shape', geom, x, y, w, h }, o || {});
   const text = (x, y, w, h, paras, o) => Object.assign({ k: 'text', x, y, w, h, paras, anchor: 't', ins: [0, 0, 0, 0] }, o || {});
   const img = (x, y, w, h, src, alt) => ({ k: 'img', x, y, w, h, src, alt: alt || '' });
-  const card = (x, y, w, h, o) => shape('roundRect', x, y, w, h, Object.assign({ adj: 2807, fill: C.weiss, line: C.linie, shadow: true }, o || {}));
+  const card = (x, y, w, h, o) => shape('roundRect', x, y, w, h, Object.assign({ adj: 1800, fill: C.flaeche, line: C.linie }, o || {}));
+  // Marke in eckigen Klammern wie auf der Webseite: [ RECHENWEG ]
+  const marke = (t, o) => R('[ ' + t + ' ]', Object.assign({ sz: 9, font: 'm', c: C.akzent, spc: 100, cap: true }, o || {}));
   const leer = s => !String(s == null ? '' : s).trim();
   // Direkt auf der Folie bearbeiten: ed ist true für den Teil, der gerade bearbeitet wird.
   // f() hängt an einen Textlauf den Pfad seines Feldes; die HTML-Vorschau macht ihn dann editierbar.
@@ -63,23 +69,28 @@
     return { x: x + (w - nw) / 2, y: y + (h - nh) / 2, w: nw, h: nh };
   }
 
-  // Kopf einer Inhaltsfolie: Titel, Untertitel, Namensschild der Person (Pflicht laut Prüfungsblatt)
+  // Kopf einer Inhaltsfolie: Folienmarke, Namensschild der Person (Pflicht laut Prüfungsblatt), Titel in Versalien, Untertitel.
+  // Die Folienmarke [ 02 ] füllt deck() aus, sobald die Nummer feststeht.
   function kopf(titel, untertitel, wer, ed, pre) {
     const els = [
-      text(0.6, 0.4, 9.0, 0.75, [P(R(titel, Object.assign({ sz: 32, b: true, c: C.dunkel }, fld(ed, pre + '.titel', 'Titel'))))], { ph: 'title', anchor: 'ctr', name: 'Titel' }),
-      text(0.6, 1.12, 12.13, 0.42, [P(R(untertitel, Object.assign({ sz: 15, c: C.grau }, fld(ed, pre + '.untertitel', 'Untertitel'))))], { ph: 'body', name: 'Untertitel' })
+      text(0.6, 0.42, 0.75, 0.3, [P(marke('##'))], { anchor: 'ctr', name: 'Folienmarke' }),
+      text(0.6, 0.78, 11.2, 0.62, [P(R(titel, Object.assign({ sz: 26, font: 'h', cap: true, c: C.text, spc: -50 }, fld(ed, pre + '.titel', 'Titel'))))], { ph: 'title', anchor: 'ctr', name: 'Titel' }),
+      text(0.6, 1.36, 12.13, 0.36, [P(R(untertitel, Object.assign({ sz: 13, c: C.grau }, fld(ed, pre + '.untertitel', 'Untertitel'))))], { ph: 'body', anchor: 'ctr', name: 'Untertitel' })
     ];
     if (wer) {
-      els.push(shape('roundRect', 9.7, 0.56, 2.35, 0.42, { adj: 50000, fill: C.hell, name: 'Namensschild' }));
-      els.push(text(9.7, 0.56, 2.35, 0.42, [P([R(wer.name, { sz: 12, b: true, c: C.dunkel }), R('  Teil ' + wer.teil, { sz: 12, c: C.grau })], { algn: 'ctr' })], { anchor: 'ctr', name: 'Name' }));
+      const t = wer.name + ' · Teil ' + wer.teil, w = Math.max(1.8, t.length * 0.09 + 0.4);
+      els.push(shape('roundRect', 1.4, 0.42, w, 0.3, { adj: 50000, line: C.akzent, name: 'Namensschild' }));
+      els.push(text(1.4, 0.42, w, 0.3, [P(R(t, { sz: 9.5, font: 'm', cap: true, spc: 60, c: C.text }), { algn: 'ctr' })], { anchor: 'ctr', name: 'Name' }));
+    } else {
+      els.push(text(1.4, 0.42, 4, 0.3, [P(R('Alle fünf', { sz: 9.5, font: 'm', cap: true, spc: 60, c: C.grau }))], { anchor: 'ctr', name: 'Name' }));
     }
     return els;
   }
   // Was das Folienlayout in PowerPoint selbst zeichnet; in der HTML-Vorschau nachgebaut
   function rahmenHtml(nr) {
     return [
-      img(12.2, 0.5, 0.55, 0.55, 'logo-dunkel', 'Luftpfad'),
-      text(0.6, 7.02, 8.0, 0.3, [P(R('Luftpfad Anlagentechnik GmbH  ·  Prüfungsleistung Stundensatz Ingenieur  ·  ' + RAHMEN.datum, { sz: 10, c: C.grau }))], { anchor: 'ctr' }),
+      img(12.2, 0.5, 0.55, 0.55, 'logo-kino', 'Luftpfad'),
+      text(0.6, 7.02, 8.0, 0.3, [P(R('Luftpfad Anlagentechnik GmbH  ·  Prüfungsleistung Stundensatz Ingenieur  ·  ' + RAHMEN.datum, { sz: 9, font: 'm', cap: true, spc: 100, c: C.grau }))], { anchor: 'ctr' }),
     ].map(e => Object.assign(e, { nurHtml: true })).concat([
       text(12.3, 7.02, 0.45, 0.3, [P(R(String(nr), { sz: 10, c: C.grau }), { algn: 'r' })], { anchor: 'ctr', ph: 'sldNum', name: 'Foliennummer' })
     ]);
@@ -98,54 +109,60 @@
   function titelFolie(d) {
     const t = d.titel, ed = !!d.ed;
     const els = [
-      img(0.75, 0.7, 0.66, 0.66, 'logo-hell', 'Luftpfad Bildmarke'),
-      text(1.55, 0.7, 6, 0.66, [P(R(RAHMEN.firma, { sz: 13, b: true, c: C.weiss, spc: 500 }))], { anchor: 'ctr', name: 'Firma' }),
-      img(6.0, 0.95, 7.33, 4.71, 'wellen', 'Luftstrom-Motiv'),
-      text(0.73, 1.6, 8.2, 1.7, [P(R(t.titel, Object.assign({ sz: 38, b: true, c: C.weiss }, fld(ed, 'titelfolie.titel', 'Titel'))))], { ph: 'title', anchor: 'b', name: 'Titel' }),
-      text(0.73, 3.4, 8.6, 0.5, [P(R(t.untertitel, Object.assign({ sz: 20, c: C.hellblau }, fld(ed, 'titelfolie.untertitel', 'Untertitel'))))], { ph: 'body', name: 'Untertitel' }),
-      text(0.73, 4.3, 7.5, 2.0, d.wer.map(w => P([R(w.name, { sz: 14, b: true, c: C.weiss }), R('  Teil ' + w.teil + ' · ' + TEILE[w.teil], { sz: 14, c: C.blassblau })], { after: 5 })), { name: 'Namen' }),
-      text(0.73, 6.55, 4, 0.35, [P(R(t.datum, Object.assign({ sz: 12, c: C.hellblau }, fld(ed, 'titelfolie.datum', 'Datum'))))], { anchor: 'ctr', name: 'Datum' })
+      img(0, 0, W, H, 'licht', ''),
+      img(8.05, 1.0, 4.64, 5.26, 'objekt', 'Luftpfad Bildmarke räumlich'),
+      img(0.75, 0.62, 0.48, 0.48, 'logo-kino', 'Luftpfad Bildmarke'),
+      text(1.35, 0.62, 6, 0.48, [P(R(RAHMEN.firma, { sz: 10, font: 'm', c: C.text, spc: 300 }))], { anchor: 'ctr', name: 'Firma' }),
+      text(0.73, 1.45, 7.5, 0.3, [P(marke('Prüfungsleistung'))], { anchor: 'ctr', name: 'Marke' }),
+      text(0.73, 1.8, 7.5, 1.75, [P(R(t.titel, Object.assign({ sz: 32, font: 'h', cap: true, spc: -80, c: C.text }, fld(ed, 'titelfolie.titel', 'Titel'))), { ln: 88 })], { ph: 'title', anchor: 'b', name: 'Titel' }),
+      text(0.73, 3.62, 7.4, 0.62, [P(R(t.untertitel, Object.assign({ sz: 16, c: C.oliv }, fld(ed, 'titelfolie.untertitel', 'Untertitel'))))], { ph: 'body', name: 'Untertitel' }),
+      shape('rect', 0.73, 4.42, 6.9, 0.014, { fill: C.linie, name: 'Linie' }),
+      text(0.73, 4.55, 7.2, 1.85, d.wer.map(w => P([R(w.name, { sz: 13, b: true, c: C.text }), R('   Teil ' + w.teil + ' · ' + TEILE[w.teil], { sz: 9.5, font: 'm', cap: true, spc: 50, c: C.grau })], { after: 5 })), { name: 'Namen' }),
+      text(0.73, 6.6, 5, 0.32, [P(R(t.datum, Object.assign({ sz: 10, font: 'm', cap: true, spc: 100, c: C.akzent }, fld(ed, 'titelfolie.datum', 'Datum'))))], { anchor: 'ctr', name: 'Datum' })
     ];
     return { layout: 'titel', els, titel: t.titel };
   }
+
+  // Tabelle im Kino-Stil: Kopfzeile mit Marken, Zeilen abwechselnd Grund und Fläche, hervorgehobene Zeile glühend
+  const kopfZelle = h => ({ paras: [P(R(h, { sz: 9, font: 'm', cap: true, spc: 80, c: C.akzent }))], fill: C.flaeche2 });
 
   function ergebnisFolie(t, wer, ed) {
     const e = t.ergebnis || {};
     const F = (path, ph, o) => Object.assign({}, o, fld(ed, path, ph));
     const els = kopf(e.titel, e.untertitel, wer, ed, 'ergebnis');
-    // Ergebniskarte
-    els.push(shape('roundRect', 0.6, 1.75, 3.95, 2.45, { adj: 3500, fill: C.dunkel, shadow: true, name: 'Ergebnis' }));
-    els.push(text(0.85, 1.9, 3.45, 2.2, [
-      P(R('ERGEBNIS', { sz: 10, b: true, c: C.hellblau, spc: 200 }), { after: 2 }),
-      P(R(e.wert, F('ergebnis.wert', 'Zahl', { sz: 40, b: true, c: C.weiss })), { after: 2 }),
-      ...mehr(ed, 'ergebnis.wertText', 'Was die Zahl bedeutet', e.wertText, { sz: 13, c: C.weiss }, { after: 6 }),
-      P(R(e.wertQuelle, F('ergebnis.wertQuelle', 'Quelle zur Zahl', { sz: 10, b: true, c: C.hellblau })))
+    // Ergebniskarte in Creme wie das Titelblatt auf der Webseite
+    els.push(shape('roundRect', 0.6, 1.85, 3.95, 2.35, { adj: 1800, fill: C.creme, name: 'Ergebnis' }));
+    els.push(text(0.85, 1.98, 3.45, 2.12, [
+      P(marke('Ergebnis', { c: C.akzent }), { after: 3 }),
+      P(R(e.wert, F('ergebnis.wert', 'Zahl', { sz: 32, font: 'h', spc: -60, c: C.tinte })), { after: 3 }),
+      ...mehr(ed, 'ergebnis.wertText', 'Was die Zahl bedeutet', e.wertText, { sz: 12.5, c: C.tinte }, { after: 6 }),
+      P(R(e.wertQuelle, F('ergebnis.wertQuelle', 'Quelle zur Zahl', { sz: 9.5, b: true, c: C.tinteGrau })))
     ], { name: 'Ergebnistext' }));
     // Kacheln
     (e.kacheln || []).slice(0, LIMIT.kacheln).forEach((k, i) => {
       const x = 0.6 + i * 2.025, j = k._i != null ? k._i : i;
-      els.push(shape('roundRect', x, 4.35, 1.925, 1.2, { adj: 4000, fill: C.hell, name: 'Kachel ' + (i + 1) }));
-      els.push(text(x + 0.17, 4.45, 1.6, 1.05, [P(R(k.wert, F(`ergebnis.kacheln.${j}.wert`, 'Wert', { sz: 22, b: true, c: C.dunkel })), { after: 3 }), ...mehr(ed, `ergebnis.kacheln.${j}.text`, 'Text', k.text, { sz: 10.5, c: C.grau })], { name: 'Kacheltext ' + (i + 1) }));
+      els.push(shape('roundRect', x, 4.35, 1.925, 1.2, { adj: 3000, fill: C.flaeche, line: C.linie, name: 'Kachel ' + (i + 1) }));
+      els.push(text(x + 0.17, 4.45, 1.6, 1.05, [P(R(k.wert, F(`ergebnis.kacheln.${j}.wert`, 'Wert', { sz: 18, font: 'h', spc: -40, c: C.text })), { after: 3 }), ...mehr(ed, `ergebnis.kacheln.${j}.text`, 'Text', k.text, { sz: 10, c: C.grau })], { name: 'Kacheltext ' + (i + 1) }));
     });
     // Rechenweg
-    els.push(text(4.85, 1.72, 7.88, 0.3, [P(R('RECHENWEG', { sz: 10, b: true, c: C.blau, spc: 200 }))], { anchor: 'ctr', name: 'Rechenweg Kopf' }));
-    const head = ['Schritt', 'Rechnung', 'Quelle'].map(h => ({ paras: [P(R(h, { sz: 11, b: true, c: C.weiss }))], fill: C.dunkel }));
-    const rows = [{ h: 0.34, cells: head }].concat((e.rechenweg || []).slice(0, LIMIT.zeilen).map((r, i) => {
-      const f = !!r.fett, fill = f ? C.hell : i % 2 ? C.fast : C.weiss, z = 'ergebnis.rechenweg.' + (r._i != null ? r._i : i);
+    els.push(text(4.85, 1.82, 7.88, 0.24, [P(marke('Rechenweg'))], { anchor: 'ctr', name: 'Rechenweg Kopf' }));
+    const rows = [{ h: 0.34, cells: ['Schritt', 'Rechnung', 'Quelle'].map(kopfZelle) }].concat((e.rechenweg || []).slice(0, LIMIT.zeilen).map((r, i) => {
+      const f = !!r.fett, fill = f ? C.glut : i % 2 ? C.flaeche : C.grund, z = 'ergebnis.rechenweg.' + (r._i != null ? r._i : i);
       return {
         h: 0.36, cells: [
-          { paras: [P(R(r.schritt, F(z + '.schritt', 'Schritt', { sz: 11.5, b: f, c: C.text })))], fill },
-          { paras: [P(R(r.rechnung, F(z + '.rechnung', 'Rechnung', { sz: 11.5, b: true, c: f ? C.dunkel : C.text })))], fill },
-          { paras: [P(R(r.quelle, F(z + '.quelle', 'Quelle', { sz: 10, c: C.grau })))], fill }
+          { paras: [P(R(r.schritt, F(z + '.schritt', 'Schritt', { sz: 11, b: f, c: C.text })))], fill },
+          { paras: [P(R(r.rechnung, F(z + '.rechnung', 'Rechnung', { sz: 11, b: true, c: f ? C.akzent : C.text })))], fill },
+          { paras: [P(R(r.quelle, F(z + '.quelle', 'Quelle', { sz: 9.5, c: C.grau })))], fill }
         ]
       };
     }));
-    els.push({ k: 'table', x: 4.85, y: 2.05, w: 7.88, h: 3.5, cols: [2.3, 3.15, 2.43], rows, name: 'Rechenweg' });
+    els.push({ k: 'table', x: 4.85, y: 2.1, w: 7.88, h: 3.45, cols: [2.3, 3.15, 2.43], rows, name: 'Rechenweg' });
     // Befund
-    els.push(shape('roundRect', 0.6, 5.72, 12.13, 1.18, { adj: 6000, fill: C.hell, name: 'Befund' }));
-    els.push(text(0.85, 5.8, 11.65, 1.04, [
-      P([R('Befund  ', { sz: 14, b: true, c: C.dunkel }), R(e.befund, F('ergebnis.befund', 'Befund in einem Satz', { sz: 13, c: C.text }))], { after: 3 }),
-      P(R(e.befundQuelle, F('ergebnis.befundQuelle', 'Quelle zum Befund', { sz: 10, b: true, c: C.blau })))
+    els.push(shape('rect', 0.6, 5.72, 12.13, 1.18, { fill: C.flaeche, line: C.linie, name: 'Befund' }));
+    els.push(shape('rect', 0.6, 5.72, 0.06, 1.18, { fill: C.akzent, name: 'Befund Kante' }));
+    els.push(text(0.9, 5.8, 11.6, 1.04, [
+      P([R('Befund  ', { sz: 12, font: 'h', cap: true, c: C.akzent }), R(e.befund, F('ergebnis.befund', 'Befund in einem Satz', { sz: 12.5, c: C.text }))], { after: 3 }),
+      P(R(e.befundQuelle, F('ergebnis.befundQuelle', 'Quelle zum Befund', { sz: 9.5, b: true, c: C.oliv })))
     ], { anchor: 'ctr', name: 'Befundtext' }));
     return { layout: 'inhalt', els, titel: e.titel };
   }
@@ -155,31 +172,33 @@
     const F = (path, ph, o) => Object.assign({}, o, fld(ed, path, ph));
     const els = kopf(p.titel, p.untertitel, wer, ed, 'pruefung');
     const u = URTEILE[p.urteil];
+    const kartenKopf = t => [P(R(t, { sz: 14, font: 'h', cap: true, spc: -20, c: C.text }))];
     // Antwort der KI
-    els.push(card(0.6, 1.72, 5.9, 2.8, { name: 'Antwort der KI' }));
-    els.push(shape('ellipse', 0.85, 1.92, 0.55, 0.55, { fill: C.hell, name: 'Kreis KI' }));
-    els.push(img(0.97, 2.04, 0.31, 0.31, 'ki', 'Antwort der KI'));
-    els.push(text(1.55, 1.92, 4.7, 0.55, [P(R('Antwort der KI', { sz: 18, b: true, c: C.dunkel }))], { anchor: 'ctr' }));
-    els.push(text(0.85, 2.65, 5.4, 1.75, mehr(ed, 'pruefung.kiAntwort', 'Antwort der KI, wörtlich', p.kiAntwort, { sz: 14, i: true, c: C.text }, { after: 6 }), { name: 'Antwort' }));
+    els.push(card(0.6, 1.85, 5.9, 2.7, { name: 'Antwort der KI' }));
+    els.push(shape('ellipse', 0.85, 2.05, 0.55, 0.55, { fill: C.kreis, name: 'Kreis KI' }));
+    els.push(img(0.97, 2.17, 0.31, 0.31, 'ki', 'Antwort der KI'));
+    els.push(text(1.55, 2.05, 4.7, 0.55, kartenKopf('Antwort der KI'), { anchor: 'ctr' }));
+    els.push(text(0.85, 2.78, 5.4, 1.65, mehr(ed, 'pruefung.kiAntwort', 'Antwort der KI, wörtlich', p.kiAntwort, { sz: 14, i: true, c: C.text }, { after: 6 }), { name: 'Antwort' }));
     // Prüfung an der Unterlage
-    els.push(card(6.83, 1.72, 5.9, 2.8, { name: 'Geprüft' }));
-    els.push(shape('ellipse', 7.08, 1.92, 0.55, 0.55, { fill: u ? u.farbe : C.grau, name: 'Kreis Urteil' }));
-    els.push(img(7.2, 2.04, 0.31, 0.31, 'geprueft', 'Geprüft'));
-    els.push(text(7.78, 1.92, 4.7, 0.55, [P(R('Geprüft an der Unterlage', { sz: 18, b: true, c: C.dunkel }))], { anchor: 'ctr' }));
-    els.push(text(7.08, 2.65, 5.4, 1.75, [
-      P([R('Stelle  ', { sz: 12, b: true, c: C.dunkel }), R(p.stelle, F('pruefung.stelle', 'Dokumentnummer, Seite, Abschnitt', { sz: 12, b: true, c: C.blau }))], { after: 6 }),
-      P([R('Urteil  ', { sz: 15, b: true, c: C.dunkel }), u ? R(u.label, Object.assign({ sz: 15, b: true, c: u.farbe }, ed ? { wahl: 'pruefung.urteil' } : {})) : R(ed ? 'hier wählen' : 'fehlt noch, trägt ' + name + ' ein', Object.assign({ sz: 13, i: true, c: C.rot }, ed ? { wahl: 'pruefung.urteil' } : {}))], { after: 6 }),
-      ...(ed ? mehr(ed, 'pruefung.urteilText', 'Begründung: wie geprüft', p.urteilText, { sz: 12.5, c: C.text }, { after: 4 }) : lines(p.urteilText).filter(l => l.trim()).map(l => P(R(l, { sz: 12.5, c: C.text }), { after: 4 })))
+    els.push(card(6.83, 1.85, 5.9, 2.7, { name: 'Geprüft' }));
+    els.push(shape('ellipse', 7.08, 2.05, 0.55, 0.55, { fill: u ? u.farbe : C.grau, name: 'Kreis Urteil' }));
+    els.push(img(7.2, 2.17, 0.31, 0.31, 'geprueft', 'Geprüft'));
+    els.push(text(7.78, 2.05, 4.7, 0.55, kartenKopf('Geprüft an der Unterlage'), { anchor: 'ctr' }));
+    els.push(text(7.08, 2.78, 5.4, 1.65, [
+      P([R('Stelle  ', { sz: 9.5, font: 'm', cap: true, c: C.grau }), R(p.stelle, F('pruefung.stelle', 'Dokumentnummer, Seite, Abschnitt', { sz: 11.5, b: true, c: C.oliv }))], { after: 6 }),
+      P([R('Urteil  ', { sz: 9.5, font: 'm', cap: true, c: C.grau }), u ? R(u.label, Object.assign({ sz: 15, font: 'h', cap: true, c: u.farbe }, ed ? { wahl: 'pruefung.urteil' } : {})) : R(ed ? 'hier wählen' : 'fehlt noch, trägt ' + name + ' ein', Object.assign({ sz: 13, i: true, c: C.akzent }, ed ? { wahl: 'pruefung.urteil' } : {}))], { after: 6 }),
+      ...(ed ? mehr(ed, 'pruefung.urteilText', 'Begründung: wie geprüft', p.urteilText, { sz: 12, c: C.text }, { after: 4 }) : lines(p.urteilText).filter(l => l.trim()).map(l => P(R(l, { sz: 12, c: C.text }), { after: 4 })))
     ], { name: 'Urteil' }));
-    // Zusatz (z. B. wo gesucht, Entscheidung, Ort im Haus) und optional ein Bild
+    // Zusatz (z. B. wo gesucht, Entscheidung, Ort im Haus) und optional Bilder
     const z = (p.zusatz || []).filter(x => !leer(x.titel) || !leer(x.text)).slice(0, LIMIT.zusatz);
     const bs = bilder(p), n = bs.length;
     if (z.length || n) {
-      els.push(shape('roundRect', 0.6, 4.75, 12.13, 2.1, { adj: 5500, fill: C.hell, name: 'Zusatz' }));
+      els.push(shape('rect', 0.6, 4.75, 12.13, 2.1, { fill: C.flaeche2, name: 'Zusatz' }));
+      els.push(shape('rect', 0.6, 4.75, 0.06, 2.1, { fill: C.akzent, name: 'Zusatz Kante' }));
       // Bilder rechts nebeneinander; je mehr Bilder, desto breiter der Bildbereich (ohne Zusatztext die ganze Breite)
       const aw = !n ? 0 : !z.length ? 11.7 : n === 1 ? 3.6 : n === 2 ? 5 : 6.2, ax = 12.55 - aw, gap = 0.12;
-      const tw = n ? ax - 0.85 - 0.2 : 11.65;
-      if (z.length) els.push(text(0.85, 4.9, tw, 1.8, z.map((x, i) => { const j = 'pruefung.zusatz.' + (x._i != null ? x._i : i); return P(ed ? [R(x.titel, F(j + '.titel', 'Überschrift', { sz: 13.5, b: true, c: C.dunkel })), R('  ', { sz: 13.5 }), R(x.text, F(j + '.text', 'Text', { sz: 13, c: C.text }))] : [R(x.titel ? x.titel + '  ' : '', { sz: 13.5, b: true, c: C.dunkel }), R(x.text, { sz: 13, c: C.text })], { after: 8 }); }), { anchor: 'ctr', name: 'Zusatztext' }));
+      const tw = n ? ax - 0.9 - 0.2 : 11.6;
+      if (z.length) els.push(text(0.9, 4.9, tw, 1.8, z.map((x, i) => { const j = 'pruefung.zusatz.' + (x._i != null ? x._i : i); return P(ed ? [R(x.titel, F(j + '.titel', 'Überschrift', { sz: 13, b: true, c: C.akzent })), R('  ', { sz: 13 }), R(x.text, F(j + '.text', 'Text', { sz: 12.5, c: C.text }))] : [R(x.titel ? x.titel + '  ' : '', { sz: 13, b: true, c: C.akzent }), R(x.text, { sz: 12.5, c: C.text })], { after: 8 }); }), { anchor: 'ctr', name: 'Zusatztext' }));
       const cw = n ? (aw - gap * (n - 1)) / n : 0;
       bs.forEach((b, i) => { const f = fit(ax + i * (cw + gap), 4.88, cw, 1.84, b.w, b.h); els.push(img(f.x, f.y, f.w, f.h, 'bild:' + b.pfad, b.alt || 'Bild ' + (i + 1))); });
     }
@@ -188,13 +207,12 @@
 
   function kiFolie(d) {
     const els = kopf('Wie wir KI eingesetzt haben', 'Werkzeug, Zweck und Art der Prüfung je Person, nach der Vorlage im Prüfungsblatt', null);
-    const head = ['Wer', 'Werkzeug', 'Wofür', 'Wie geprüft'].map(h => ({ paras: [P(R(h, { sz: 12, b: true, c: C.weiss }))], fill: C.dunkel }));
-    const rows = [{ h: 0.4, cells: head }].concat(d.teile.map((t, i) => {
-      const z = t.kiZeile || {}, fill = i % 2 ? C.fast : C.weiss, w = d.wer[i], ed = +t.teil === d.edit;
+    const rows = [{ h: 0.4, cells: ['Wer', 'Werkzeug', 'Wofür', 'Wie geprüft'].map(kopfZelle) }].concat(d.teile.map((t, i) => {
+      const z = t.kiZeile || {}, fill = i % 2 ? C.flaeche : C.grund, w = d.wer[i], ed = +t.teil === d.edit;
       const cell = (k, ph) => ({ paras: [P(R(z[k], Object.assign({ sz: 10.5, c: C.text }, fld(ed, 'kiZeile.' + k, ph))))], fill });
-      return { h: 0.7, cells: [{ paras: [P(R(w.name, { sz: 11, b: true, c: C.dunkel })), P(R('Teil ' + w.teil, { sz: 10.5, c: C.grau }))], fill }, cell('werkzeug', 'Werkzeug'), cell('wofuer', 'Wofür'), cell('wieGeprueft', 'Wie geprüft')] };
+      return { h: 0.7, cells: [{ paras: [P(R(w.name, { sz: 11, b: true, c: C.text })), P(R('Teil ' + w.teil, { sz: 9, font: 'm', cap: true, c: C.akzent }))], fill }, cell('werkzeug', 'Werkzeug'), cell('wofuer', 'Wofür'), cell('wieGeprueft', 'Wie geprüft')] };
     }));
-    els.push({ k: 'table', x: 0.6, y: 1.72, w: 12.13, h: 5.15, cols: [1.95, 2.45, 3.6, 4.13], rows, name: 'KI-Einsatz' });
+    els.push({ k: 'table', x: 0.6, y: 1.85, w: 12.13, h: 5.0, cols: [1.95, 2.45, 3.6, 4.13], rows, name: 'KI-Einsatz' });
     return { layout: 'inhalt', els, titel: 'Wie wir KI eingesetzt haben' };
   }
 
@@ -211,7 +229,11 @@
       slides.push(Object.assign(pruefungFolie(t, wer[i], wer[i].name, ed), { typ: 'pruefung', teil: t.teil, notiz: (t.pruefung || {}).notiz || '' }));
     });
     slides.push(Object.assign(kiFolie({ teile, wer, edit: d.edit == null ? null : +d.edit }), { typ: 'ki', notiz: '' }));
-    slides.forEach((s, i) => { s.nr = i + 1; if (s.layout === 'inhalt') s.els = s.els.concat(rahmenHtml(s.nr)); });
+    slides.forEach((s, i) => {
+      s.nr = i + 1;
+      s.els.forEach(e => { if (e.name === 'Folienmarke') e.paras = [P(marke(String(s.nr).padStart(2, '0')))]; });
+      if (s.layout === 'inhalt') s.els = s.els.concat(rahmenHtml(s.nr));
+    });
     return slides;
   }
 
@@ -259,7 +281,7 @@
   const pt = p => cq(p / 72);
   const pct = (v, of) => (v / of * 100).toFixed(4) + '%';
   function runHtml(r) {
-    const st = `font-size:${pt(r.sz || 14)};color:#${r.c || C.text};${r.b ? 'font-weight:700;' : ''}${r.i ? 'font-style:italic;' : ''}${r.spc ? `letter-spacing:${pt(r.spc / 100)};` : ''}`;
+    const st = `font-size:${pt(r.sz || 14)};color:#${r.c || C.text};${r.font ? `font-family:${CSSFONT[r.font]};` : ''}${r.font === 'h' ? 'font-weight:900;' : r.b ? 'font-weight:700;' : ''}${r.i ? 'font-style:italic;' : ''}${r.cap ? 'text-transform:uppercase;' : ''}${r.spc ? `letter-spacing:${pt(r.spc / 100)};` : ''}`;
     if (r.f) return `<span class="fo-ed${r.ml ? ' fo-ml' : ''}" contenteditable="true" spellcheck="true" role="textbox"${r.ml ? ' aria-multiline="true"' : ''} aria-label="${esc(r.ph)}" data-f="${esc(r.f)}" data-ph="${esc(r.ph)}" style="${st}">${esc(r.t)}</span>`;
     if (r.wahl) return `<span class="fo-wahl" role="button" tabindex="0" data-wahl="${esc(r.wahl)}" title="Urteil wählen" style="${st}">${esc(r.t)} ▾</span>`;
     if (!r.t) return '';
@@ -269,7 +291,7 @@
     return paras.map(p => {
       const sz = Math.max(...p.runs.map(r => r.sz || 14));
       const inner = p.runs.map(runHtml).join('');
-      return `<p style="text-align:${p.algn === 'ctr' ? 'center' : p.algn === 'r' ? 'right' : 'left'};margin:0 0 ${pt(p.after || 0)};font-size:${pt(sz)}">${inner || '&#8203;'}</p>`;
+      return `<p style="text-align:${p.algn === 'ctr' ? 'center' : p.algn === 'r' ? 'right' : 'left'};margin:0 0 ${pt(p.after || 0)};font-size:${pt(sz)}${p.ln ? `;line-height:${(1.2 * p.ln / 100).toFixed(3)}` : ''}">${inner || '&#8203;'}</p>`;
     }).join('');
   }
   function elHtml(e, opt) {
@@ -277,7 +299,7 @@
     const data = e.name ? ` data-el="${esc(e.name)}"` : '';
     if (e.k === 'shape') {
       const r = e.geom === 'ellipse' ? '50%' : e.geom === 'roundRect' ? cq((e.adj || 16667) / 100000 * Math.min(e.w, e.h)) : '0';
-      return `<div class="fo-sh" style="${box};background:#${e.fill || 'transparent'};border-radius:${r};${e.line ? `box-shadow:inset 0 0 0 ${cq(0.0104)} #${e.line}${e.shadow ? ',' : ';'}` : e.shadow ? 'box-shadow:' : ''}${e.shadow ? `0 ${cq(0.028)} ${cq(0.11)} rgba(14,74,92,.14);` : ''}"></div>`;
+      return `<div class="fo-sh" style="${box};background:${e.fill ? '#' + e.fill : 'transparent'};border-radius:${r};${e.line ? `box-shadow:inset 0 0 0 ${cq(0.0104)} #${e.line}${e.shadow ? ',' : ';'}` : e.shadow ? 'box-shadow:' : ''}${e.shadow ? `0 ${cq(0.028)} ${cq(0.11)} rgba(0,0,0,.4);` : ''}"></div>`;
     }
     if (e.k === 'img') {
       const src = opt.img(e.src);
@@ -290,7 +312,7 @@
     }
     if (e.k === 'table') {
       const cols = e.cols.map(c => `<col style="width:${pct(c, e.w)}">`).join('');
-      const rows = e.rows.map(r => `<tr style="height:${pt(r.h * 72)}">${r.cells.map(c => `<td style="background:#${c.fill || C.weiss};padding:${cq(0.05)} ${cq(0.09)}">${parasHtml(c.paras)}</td>`).join('')}</tr>`).join('');
+      const rows = e.rows.map(r => `<tr style="height:${pt(r.h * 72)}">${r.cells.map(c => `<td style="background:#${c.fill || C.grund};padding:${cq(0.05)} ${cq(0.09)}">${parasHtml(c.paras)}</td>`).join('')}</tr>`).join('');
       return `<div class="fo-tb" style="${box}"${data}><table><colgroup>${cols}</colgroup>${rows}</table></div>`;
     }
     return '';
@@ -301,7 +323,7 @@
     const basis = opt.basis;
     const own = opt.img;
     opt.img = k => (k.startsWith('bild:') ? (own ? own(k.slice(5)) : '') : basis + k + '.png');
-    return `<div class="fo-slide ${slide.layout === 'titel' ? 'fo-dunkel' : ''}" data-nr="${slide.nr}"><div class="fo-in">${slide.els.map(e => elHtml(e, opt)).join('')}</div></div>`;
+    return `<div class="fo-slide ${slide.layout === 'titel' ? 'fo-titel' : ''}" data-nr="${slide.nr}"><div class="fo-in">${slide.els.map(e => elHtml(e, opt)).join('')}</div></div>`;
   }
   // Nach dem Einfügen ins Dokument: Felder, deren Text nicht hineinpasst
   function ueberlauf(slideEl) {
@@ -324,18 +346,19 @@
   const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
   const fillX = c => c ? `<a:solidFill><a:srgbClr val="${c}"/></a:solidFill>` : '<a:noFill/>';
   function rPr(r, tag) {
-    return `<a:${tag || 'rPr'} lang="de-DE" sz="${Math.round((r.sz || 14) * 100)}"${r.b ? ' b="1"' : ''}${r.i ? ' i="1"' : ''}${r.spc ? ` spc="${r.spc}"` : ''} dirty="0">${fillX(r.c || C.text)}</a:${tag || 'rPr'}>`;
+    const f = r.font && FONT[r.font];
+    return `<a:${tag || 'rPr'} lang="de-DE" sz="${Math.round((r.sz || 14) * 100)}"${r.b ? ' b="1"' : ''}${r.i ? ' i="1"' : ''}${r.cap ? ' cap="all"' : ''}${r.spc ? ` spc="${r.spc}"` : ''} dirty="0">${fillX(r.c || C.text)}${f ? `<a:latin typeface="${f}"/><a:cs typeface="${f}"/>` : ''}</a:${tag || 'rPr'}>`;
   }
   function parasX(paras) {
     return paras.map(p => {
       const algn = p.algn === 'ctr' ? ' algn="ctr"' : p.algn === 'r' ? ' algn="r"' : '';
       const runs = p.runs.filter(r => r.t).map(r => `<a:r>${rPr(r)}<a:t>${xe(r.t)}</a:t></a:r>`).join('');
       const last = p.runs[p.runs.length - 1] || {};
-      return `<a:p><a:pPr marL="0" indent="0"${algn}>${p.after ? `<a:spcAft><a:spcPts val="${Math.round(p.after * 100)}"/></a:spcAft>` : ''}<a:buNone/></a:pPr>${runs}${rPr(last, 'endParaRPr')}</a:p>`;
+      return `<a:p><a:pPr marL="0" indent="0"${algn}>${p.ln ? `<a:lnSpc><a:spcPct val="${p.ln * 1000}"/></a:lnSpc>` : ''}${p.after ? `<a:spcAft><a:spcPts val="${Math.round(p.after * 100)}"/></a:spcAft>` : ''}<a:buNone/></a:pPr>${runs}${rPr(last, 'endParaRPr')}</a:p>`;
     }).join('');
   }
   const xfrm = e => `<a:xfrm><a:off x="${emu(e.x)}" y="${emu(e.y)}"/><a:ext cx="${emu(e.w)}" cy="${emu(e.h)}"/></a:xfrm>`;
-  const shadowX = '<a:effectLst><a:outerShdw blurRad="101600" dist="25400" dir="5400000" algn="bl" rotWithShape="0"><a:srgbClr val="0E4A5C"><a:alpha val="12000"/></a:srgbClr></a:outerShdw></a:effectLst>';
+  const shadowX = '<a:effectLst><a:outerShdw blurRad="101600" dist="25400" dir="5400000" algn="bl" rotWithShape="0"><a:srgbClr val="000000"><a:alpha val="40000"/></a:srgbClr></a:outerShdw></a:effectLst>';
   function slideXml(slide, media) {
     let id = 2;
     const parts = slide.els.filter(e => !e.nurHtml).map(e => {
@@ -357,7 +380,7 @@
       }
       if (e.k === 'table') {
         const ln = s => `<a:${s} w="9525"><a:solidFill><a:srgbClr val="${C.linie}"/></a:solidFill></a:${s}>`;
-        const rows = e.rows.map(r => `<a:tr h="${emu(r.h)}">${r.cells.map(c => `<a:tc><a:txBody><a:bodyPr/><a:lstStyle/>${parasX(c.paras)}</a:txBody><a:tcPr marL="${emu(0.09)}" marR="${emu(0.09)}" marT="${emu(0.05)}" marB="${emu(0.05)}" anchor="ctr">${ln('lnL')}${ln('lnR')}${ln('lnT')}${ln('lnB')}${fillX(c.fill || C.weiss)}</a:tcPr></a:tc>`).join('')}</a:tr>`).join('');
+        const rows = e.rows.map(r => `<a:tr h="${emu(r.h)}">${r.cells.map(c => `<a:tc><a:txBody><a:bodyPr/><a:lstStyle/>${parasX(c.paras)}</a:txBody><a:tcPr marL="${emu(0.09)}" marR="${emu(0.09)}" marT="${emu(0.05)}" marB="${emu(0.05)}" anchor="ctr">${ln('lnL')}${ln('lnR')}${ln('lnT')}${ln('lnB')}${fillX(c.fill || C.grund)}</a:tcPr></a:tc>`).join('')}</a:tr>`).join('');
         const h = e.rows.reduce((s, r) => s + r.h, 0);
         return `<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="${nid}" name="${nm}"/><p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr><p:xfrm><a:off x="${emu(e.x)}" y="${emu(e.y)}"/><a:ext cx="${emu(e.w)}" cy="${emu(h)}"/></p:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr firstRow="1" bandRow="1"/><a:tblGrid>${e.cols.map(c => `<a:gridCol w="${emu(c)}"/>`).join('')}</a:tblGrid>${rows}</a:tbl></a:graphicData></a:graphic></p:graphicFrame>`;
       }
@@ -378,7 +401,7 @@
     'ppt/notesMasters/notesMaster1.xml', 'ppt/notesMasters/_rels/notesMaster1.xml.rels', 'ppt/media/image1.png', 'ppt/media/image2.png',
     'ppt/presProps.xml', 'ppt/viewProps.xml', 'ppt/tableStyles.xml'
   ];
-  const SYMBOLE = ['logo-hell', 'logo-dunkel', 'wellen', 'ki', 'geprueft'];
+  const SYMBOLE = ['logo-kino', 'objekt', 'licht', 'ki', 'geprueft'];
 
   // slides: Ergebnis von deck(). io.load(pfad) -> Promise<Uint8Array> für Dateien unter assets/praesentation/
   // io.bild(repoPfad) -> Promise<{data: Uint8Array, ext}> für hochgeladene Bilder, io.zip(entries) -> Blob/Buffer
@@ -435,7 +458,7 @@
     return io.zip(files);
   }
 
-  const api = { W, H, C, URTEILE, TEILE, RAHMEN, LIMIT, SYMBOLE, deck, titelDaten, leererTeil, pruefen, bilder, html, ueberlauf, pptx };
+  const api = { W, H, C, FONT, URTEILE, TEILE, RAHMEN, LIMIT, SYMBOLE, deck, titelDaten, leererTeil, pruefen, bilder, html, ueberlauf, pptx };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Folien = api;
 })(typeof window !== 'undefined' ? window : globalThis);
