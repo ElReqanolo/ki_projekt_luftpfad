@@ -1,0 +1,79 @@
+/* Gemeinsame Bausteine des Designs (Stilrichtung oryzo.ai): Monospace-Etiketten in eckigen Klammern,
+   Haarlinien, Pillen-Knöpfe, Einblenden beim Scrollen. Farben, Schriften und Seitenaufbau setzt kino.css.
+   Nötige Variablen: --paper --panel --ink --muted --line --accent --accent-ink --on-accent --olive --font --font-head --font-mono */
+:root { --radius: 0px; --shadow: none; --ease: cubic-bezier(.2, .75, .15, 1); }
+body { -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11"; }
+::selection { background: var(--accent); color: var(--on-accent); }
+a { color: var(--ink); text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3, h4 { font-family: var(--font-head); }
+
+/* Etiketten */
+.ew-k, .contact dt, .kv dt, .grid thead th, .facts th, .folder, .steps li, .filters label, .proj-filter, .fb-row label,
+.adm-form label, .tag, .ext, .badge, .nav-count, .store-badge, .pagemark, .projlist .meta, .timeline time, .chron time {
+  font-family: var(--font-mono); font-weight: 400; letter-spacing: .02em;
+}
+.contact dt, .kv dt, .grid thead th, .facts th, .folder, .steps li, .ew-k { text-transform: uppercase; font-size: .7rem; color: var(--muted); }
+.ew-k { display: inline-block; color: var(--accent-ink); }
+.ew-k::before { content: "[ "; } .ew-k::after { content: " ]"; }
+
+/* Quellenmarken */
+a.q { font-family: var(--font-mono); font-weight: 400; font-size: .66rem; color: var(--muted); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; padding: .12em .65em; transition: background .2s, color .2s, border-color .2s; }
+a.q:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* Knöpfe und Felder */
+.btn { border-radius: 999px; border: 1px solid currentColor; background: transparent; color: var(--ink); font-weight: 500; padding: .6em 1.25em;
+  transition: background .25s var(--ease), color .25s var(--ease), border-color .25s; }
+.btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn.small { padding: .28em .8em; font-size: .76rem; }
+.link { color: var(--ink); }
+select, .dlg input, .fb-form textarea, .fb-row input, .adm-form input, .adm-form select, .notes-list input, .note .fb-form input, .note .fb-form textarea {
+  border: 1px solid var(--line) !important; border-radius: 10px !important; background: var(--panel); color: var(--ink); font-family: var(--font); letter-spacing: 0; text-transform: none;
+}
+.badge { border-width: 1px; border-radius: 999px; font-size: .64rem; text-transform: uppercase; padding: .25em .75em; }
+.seg { border-color: var(--line); background: transparent; }
+.seg a[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.tabs { border-bottom: 1px solid var(--line); gap: 2rem; }
+.tabs a { padding: .8em 0; border-radius: 0; font-weight: 500; position: relative; box-shadow: none !important; }
+.tabs a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.tabs a[aria-selected="true"]::after, .tabs a:hover::after { transform: scaleX(1); }
+.tabs a:hover:not([aria-selected="true"]) { background: transparent; color: var(--ink); }
+
+/* Flächen ohne Schatten */
+.summary, .projlist li, .acc, .filters, .kv, .person-head, .page-head.proj, .status-panel, .schema-list li, .adm-form, .note, .notes-list,
+.facts, .grid, pre.text, .toolbar, .dropzone, .board .block, .pwbox, .need-box, .suggest, .ki-note, .private, .reason, .ok-note, .ruht-note, .perfect { box-shadow: none !important; }
+.ki-note, .feedback li, .need-box, .suggest, .reason, .ruht-note, .ok-note, .private, .pwbox { border-left-width: 2px; }
+.grid, .facts { background: transparent; }
+.grid thead th { background: transparent; border-bottom: 1px solid var(--ink); }
+.grid th, .grid td, .facts th, .facts td, .ueb li, .chron li, .results li, .verlauf li, .timeline li { border-bottom-color: var(--line); }
+.grid tbody tr:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.acc { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; margin: 0; }
+.acc:last-child { border-bottom: 1px solid var(--line); }
+.acc > summary { padding: 1rem 0; font-weight: 500; }
+.acc > :not(summary) { margin-left: 0; margin-right: 0; }
+.steps li { border-top-width: 2px; }
+.steps li.now { border-color: var(--accent); }
+.drawer { background: var(--paper); border-left: 1px solid var(--line); box-shadow: none; }
+.drawer.on { box-shadow: -30px 0 80px rgba(0,0,0,.18); }
+.drawer .loc { background: transparent; border: 1px solid var(--line); border-radius: 10px; font-family: var(--font-mono); font-size: .78rem; }
+.drawer .close, .ki-src .close { border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
+dialog { border: 1px solid var(--line); border-top: 1px solid var(--line); background: var(--paper); border-radius: 18px; box-shadow: 0 40px 120px rgba(0,0,0,.3); }
+.toast { background: var(--ink); color: var(--paper); border-radius: 999px; font-family: var(--font-mono); font-size: .8rem; }
+.page-head::after { display: none; }
+
+/* Einblenden beim Scrollen und beim Seitenwechsel (basis.js setzt .rv und .in) */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(min(var(--i, 0), 8) * 70ms); }
+.rv.in { opacity: 1; transform: none; }
+.ew-words .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.ew-words .w > span { display: inline-block; transform: translateY(105%); animation: ew-up 1s var(--ease) forwards; animation-delay: calc(var(--j) * 80ms + 120ms); }
+@keyframes ew-up { to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  .ew-words .w > span { transform: none; animation: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+@media print { .rv { opacity: 1 !important; transform: none !important; } }
