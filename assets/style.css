@@ -597,6 +597,8 @@ pre.text mark { background: #ffe27a; color: #0d2b48; box-shadow: 0 0 0 2px #ffe2
 @media (max-width: 1000px) { .fo-edit { grid-template-columns: 1fr; } .fo-prev { position: static; max-height: none; } }
 /* Vollbild und PDF */
 .fo-voll { display: flex; flex-direction: column; gap: 1.5rem; max-width: 1280px; }
+.fo-voll-start .fo-slide { cursor: pointer; }
+.fo-voll-start .fo-slide:hover { box-shadow: 0 0 0 2px #3FA7C9, var(--shadow); }
 @media print {
   body.fo-vollbild .topbar, body.fo-vollbild .nav, body.fo-vollbild .fo-nodruck, body.fo-vollbild .skip { display: none !important; }
   body.fo-vollbild main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
