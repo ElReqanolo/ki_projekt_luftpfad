@@ -1,0 +1,8 @@
+Satz;EUR je Stunde;Quelle
+A Vertragsbeginn 03.04.2018;89,00;04.03.01.032 S. 1 Abschnitt 1 und 04.03.01.018 S. 2 § 5
+B ab 01.01.2023 (Satz bisher);95,93;07.24.03.011 S. 1
+C ab 01.01.2024 (Satz im November 2026);101,74;07.24.03.011 S. 1 und Postfach Nr. 15
+Vergleich;Unterschied EUR;Unterschied / Ausgangssatz;x 100;Prozent gerundet;Probe
+C über A;12,74;0,143146;14,3146;14,31;89,00 x 1,1431 = 101,74
+C über B;5,81;0,060565;6,0565;6,06;95,93 x 1,0606 = 101,74
+B über A;6,93;0,077865;7,7865;7,79;89,00 x 1,0779 = 95,93
