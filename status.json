@@ -3,7 +3,7 @@
  "letzterLauf": "2026-12-17T14:26:58+01:00",
  "projekte": {
   "PL1": {
-   "status": "ki_erledigt",
+   "status": "fertig",
    "runde": 5,
    "ergebnis": [
     "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v5.md",
@@ -140,6 +140,12 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 5: Feedback eingearbeitet (sechs Punkte, Zahlen unverändert)"
+    },
+    {
+     "datum": "2026-12-17T13:28:11.220Z",
+     "von": "Admin",
+     "art": "abgenommen",
+     "text": "Haken gesetzt: abgenommen"
     }
    ],
    "person": 5
