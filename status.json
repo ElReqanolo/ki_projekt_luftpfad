@@ -1455,20 +1455,34 @@
    }
   },
   "G03": {
-   "person": 5,
    "status": "offen",
    "runde": 0,
    "ergebnis": [],
    "hinweis": "",
-   "feedback": [],
+   "feedback": [
+    {
+     "datum": "2026-12-17T12:20:49.322Z",
+     "von": "Admin",
+     "text": "In der Datenablage ist einmal die vollständige Präsentation wobei nur der Teil für Kevin Schuster relevant ist beim erstellen. Zudem sind die ergebnisse nochmal ausführlich in den anderen Dateien.",
+     "runde": 0,
+     "erledigt": false
+    }
+   ],
    "verlauf": [
     {
      "datum": "2026-12-17T12:17:58.317Z",
      "von": "Kevin Schuster",
      "art": "neu",
      "text": "Projekt auf der Webseite angelegt"
+    },
+    {
+     "datum": "2026-12-17T12:20:49.322Z",
+     "von": "Admin",
+     "art": "feedback",
+     "text": "Hinweis für die KI eingetragen"
     }
    ],
+   "person": 5,
    "eigen": {
     "titel": "Sprachtext für die Präsentation",
     "worum": "Es soll ein Sprachtext für die KI Präsentation erstellt, zudem noch Karteikarten",
