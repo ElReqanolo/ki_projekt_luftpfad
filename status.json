@@ -1370,7 +1370,7 @@
    "person": 3
   },
   "G01": {
-   "status": "ki_erledigt",
+   "status": "fertig",
    "runde": 1,
    "ergebnis": [
     "ablage/Person_2/G01_Sprachtext_fuer_die_Praesentation/KI_Ergebnis_G01_v1.md",
@@ -1406,6 +1406,12 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 1 erstellt"
+    },
+    {
+     "datum": "2026-12-17T09:38:16.740Z",
+     "von": "Kai Landmann",
+     "art": "abgenommen",
+     "text": "Haken gesetzt: abgenommen"
     }
    ],
    "person": 2,
