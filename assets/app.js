@@ -1392,6 +1392,14 @@
     Ablage.readRepo(pfad).then(b => { FO.bilder[pfad] = URL.createObjectURL(b); if (redraw) redraw(); }).catch(() => { FO.bilder[pfad] = ''; });
     return '';
   }
+  // Präsentationsmodus (assets/praesentieren.js): Folie für Folie im Vollbild, mit Referentenansicht
+  async function foPraesentieren(start) {
+    if (!window.Praesentieren) return toast('Präsentationsmodus nicht geladen. Seite neu laden.', 5000);
+    try { await foLoad(); } catch (e) { return toast('Folien nicht geladen: ' + e.message, 6000); }
+    // Absolute Bildadressen, damit auch das Fenster der Referentenansicht Logo und Symbole findet
+    const basis = new URL('assets/praesentation/', location.href).href;
+    Praesentieren.start({ slides: () => foDeck(), start, html: (s, redraw) => Folien.html(s, { basis, img: p => foBild(p, redraw) }) });
+  }
   function foSlidesHtml(slides, redraw, cls, imgFn) {
     return slides.map(s => `<figure class="fo-fig ${cls || ''}" data-teil="${s.teil || ''}" data-typ="${s.typ || ''}">${Folien.html(s, { img: imgFn || (p => foBild(p, redraw)) })}
       <figcaption><span>Folie ${s.nr}${s.teil ? ` · Teil ${s.teil} · ${esc(foNamen()[s.teil])}` : s.typ === 'titel' ? ' · Titel' : ' · alle fünf'}</span><span class="fo-warn" hidden></span></figcaption></figure>`).join('');
@@ -1433,9 +1441,10 @@
       <p>Die Präsentation für die Abgabe am 17.12.2026 baut auf den abgenommenen Ergebnissen PL1 bis PL5 auf: Titelfolie, je Teil eine Folie mit Zahl, Rechenweg und Befund und eine Folie mit der geprüften Antwort der KI, am Ende die Tabelle zum KI-Einsatz. Jede Person bearbeitet ihren Teil; vor dem Speichern fragt die Seite, was geändert wurde, und schreibt es ins Änderungsprotokoll unten. Der KI-Agent überarbeitet die Folien ${AGENT_ZEIT} nach den Verbesserungen, die Sie unten eintragen.</p>
       ${o.status === 'fertig' ? `<p class="done-note">✓ Abgenommen${o.alleTeileFertig ? ': Alle fünf Teile sind als fertig markiert' : ''}.</p>` : ''}
       ${o.hinweis && !o.alleTeileFertig ? `<p class="ki-note">${esc(o.hinweis)}</p>` : ''}
-      <div class="btnrow"><button class="btn primary" type="button" id="fo-pptx">PowerPoint herunterladen (${Folien.RAHMEN.dateiname}.pptx)</button>
-        <a class="btn" href="#/folien">Vollbild und PDF</a></div>
-      <p class="hint small">Abgabe laut Prüfungsblatt: dieselbe Fassung als ${Folien.RAHMEN.dateiname}.pptx und ${Folien.RAHMEN.dateiname}.pdf im Ordner 91_Abgabe/Luftpfad_Anlagentechnik/. Das PDF am besten in PowerPoint mit „Speichern unter › PDF“ erzeugen, sonst über „Vollbild und PDF“.</p>
+      <div class="btnrow"><button class="btn primary" type="button" id="fo-start">▶ Präsentieren</button><button class="btn" type="button" id="fo-pptx">PowerPoint herunterladen (${Folien.RAHMEN.dateiname}.pptx)</button>
+        <a class="btn" href="#/folien">Alle Folien und PDF</a></div>
+      <p class="hint small">„Präsentieren“ zeigt die Folien im Vollbild wie in PowerPoint: weiter mit Pfeiltasten, Leertaste, Klick oder Wischen, Esc beendet. Mit R öffnet sich die Referentenansicht mit Notizen, nächster Folie und Zeit in einem zweiten Fenster.</p>
+      <p class="hint small">Abgabe laut Prüfungsblatt: dieselbe Fassung als ${Folien.RAHMEN.dateiname}.pptx und ${Folien.RAHMEN.dateiname}.pdf im Ordner 91_Abgabe/Luftpfad_Anlagentechnik/. Das PDF am besten in PowerPoint mit „Speichern unter › PDF“ erzeugen, sonst über „Alle Folien und PDF“.</p>
       <h3>Die fünf Teile</h3>
       <div class="fo-teile">${teile.map(t => {
         const d = t.daten, probleme = Folien.pruefen(d), offen = (d.verbesserungen || []).filter(v => !v.erledigt), can = foCanEdit(t);
@@ -1465,6 +1474,7 @@
       ${o.verlauf.length ? `<details class="acc"><summary>Verlauf des KI-Agenten (${o.verlauf.length})</summary><ol class="verlauf">${o.verlauf.slice().reverse().map(v => `<li><span class="muted small">${fmtDT(v.datum)}</span> <b>${esc(v.von || '')}</b> ${esc(v.text || v.art)}</li>`).join('')}</ol></details>` : ''}`;
     redraw();
     $('#fo-pptx', el).onclick = e => foPptx(e.currentTarget);
+    $('#fo-start', el).onclick = () => foPraesentieren(1);
     $$('[data-fo-edit]', el).forEach(b => { b.onclick = () => foEditor(el, p, FO.teile[b.dataset.foEdit]); });
     // Klick auf eine Folie des eigenen Teils öffnet sie zum Bearbeiten
     const grid = $('#fo-grid', el);
@@ -1805,14 +1815,18 @@
   // Vollbild: alle Folien untereinander, zum Durchklicken und zum Drucken als PDF
   async function foVollbild() {
     main.innerHTML = `<header class="page-head fo-nodruck"><p class="folder"><a href="#/projekt/PL-FOLIEN">PL-FOLIEN Gemeinsame Präsentation</a></p><h1>Präsentation</h1>
-      <p class="lead">Alle 12 Folien. „Drucken“ und als Ziel „Als PDF speichern“ wählen ergibt eine Folie je Seite im Format 16:9.</p>
-      <div class="btnrow"><button class="btn primary" id="fo-print" type="button">Drucken / als PDF speichern</button><button class="btn" id="fo-pptx2" type="button">PowerPoint herunterladen</button></div></header>
+      <p class="lead">Alle 12 Folien. „Präsentieren“ zeigt sie im Vollbild, Folie für Folie; ein Klick auf eine Folie startet ab dort. „Drucken“ und als Ziel „Als PDF speichern“ wählen ergibt eine Folie je Seite im Format 16:9.</p>
+      <div class="btnrow"><button class="btn primary" id="fo-start2" type="button">▶ Präsentieren</button><button class="btn" id="fo-print" type="button">Drucken / als PDF speichern</button><button class="btn" id="fo-pptx2" type="button">PowerPoint herunterladen</button></div></header>
       <div class="fo-voll" id="fo-voll"><p class="hint">Folien werden geladen …</p></div>`;
     if (!$('#fo-page')) document.head.insertAdjacentHTML('beforeend', '<style id="fo-page">@page { size: 13.333in 7.5in; margin: 0; }</style>');
     try { await Ablage.status.load(); await foLoad(); } catch (e) { $('#fo-voll').innerHTML = `<p class="hint">${esc(e.message)}</p>`; return; }
     if (!location.hash.startsWith('#/folien')) return;
     const draw = () => { const v = $('#fo-voll'); if (v) v.innerHTML = foDeck().map(s => Folien.html(s, { img: p => foBild(p, draw) })).join(''); };
     draw();
+    $('#fo-start2').onclick = () => foPraesentieren(1);
+    const voll = $('#fo-voll');
+    voll.classList.add('fo-voll-start');
+    voll.onclick = e => { const s = e.target.closest('.fo-slide'); if (s) foPraesentieren(+s.dataset.nr); };
     $('#fo-print').onclick = () => print();
     $('#fo-pptx2').onclick = e => foPptx(e.currentTarget);
   }
