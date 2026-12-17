@@ -228,6 +228,9 @@
   // -> ki_erledigt (KI hat überarbeitet, Runde +1) ... -> fertig (Haken gesetzt)
   const Status = {
     data: null,
+    // Von der Webseite abgeleitete Angaben, die nicht in status.json stehen (z. B. Präsentation
+    // abgenommen, weil alle Teile fertig sind); überschreiben beim Lesen die Werte aus der Datei
+    abgeleitet: {},
     async load(force) {
       if (this.data && !force) return this.data;
       const tries = [];
@@ -241,7 +244,7 @@
     },
     get(id) {
       const p = (this.data && this.data.projekte[id]) || {};
-      return Object.assign({ status: 'offen', runde: 0, ergebnis: [], hinweis: '', feedback: [], verlauf: [] }, p);
+      return Object.assign({ status: 'offen', runde: 0, ergebnis: [], hinweis: '', feedback: [], verlauf: [] }, p, this.abgeleitet[id]);
     },
     // fn(projektObjekt) ändert das Projekt; wird bei Konflikt mit frischen Daten wiederholt
     async update(id, fn, message) {

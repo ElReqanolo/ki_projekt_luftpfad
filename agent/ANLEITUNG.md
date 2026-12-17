@@ -39,6 +39,8 @@ Bei **jedem Lauf** (vor den übrigen Projekten, nach den Prüfungsteilen PL1 bis
 5. Prüfe danach mit `node tools/folien.js /tmp/PL_02_Luftpfad.pptx`: Das Skript meldet fehlende Pflichtangaben und zu lange Texte und baut die PowerPoint testweise (nicht ins Repository legen). Fehlende Urteile sind kein Fehler von dir, sondern stehen in `offen` als Aufgabe der Person.
 6. Aktualisiere in `status.json` das Projekt `PL-FOLIEN`: `runde` um 1 erhöhen, wenn du etwas geändert hast, `status = "ki_erledigt"`, `hinweis` (was geändert, was offen ist), Eintrag in `verlauf`. `person` bleibt `null` (alle fünf sind beteiligt). Ohne offene Verbesserungen und ohne geänderte Ergebnisse: nichts ändern, im Protokoll „PL-FOLIEN: keine Verbesserungen offen“ vermerken.
 
+7. Abnahme: Den Haken setzt die Gruppe je Teil (`fertig: true` in der Datei des Teils), nicht in `status.json`. Stehen alle fünf Teile auf `fertig: true` und ist keine Verbesserung offen, setze in `status.json` bei `PL-FOLIEN` `status = "fertig"` und einen Eintrag in `verlauf` (`{"datum", "von": "KI-Agent", "art": "abgenommen", "text": "Alle fünf Teile als fertig markiert"}`); das ist die einzige Ausnahme von der Regel, `fertig` nie selbst zu setzen. Nimmt eine Person den Haken ihres Teils zurück oder trägt eine neue Verbesserung ein, gilt wieder Schritt 1 bis 6 (`status = "ki_erledigt"`). Die Webseite zeigt die Präsentation schon als abgenommen, sobald alle fünf Teile fertig sind.
+
 Die Webseite kann den Status in `status.json` für dieses Projekt nicht selbst auf `ueberprueft` setzen (die Personen dürfen dort nur eigene Projekte ändern); maßgeblich sind die offenen `verbesserungen` in den fünf Dateien.
 
 ## Eigene Projekte der Gruppe (`G01`, `G02` …, ab 12.12.2026)
@@ -124,7 +126,7 @@ Die Webseite macht jede Quellenangabe im Ergebnis anklickbar, öffnet die Datei 
 | `ueberprueft` | Gruppe hat Verbesserungen, Fehler oder die fehlenden Infos eingetragen | Webseite (Textfeld) |
 | `fertig` | Gruppe hat den Haken gesetzt | Webseite (Haken) |
 
-Felder je Projekt: `person` (federführend), `status`, `benoetigt` (nur bei `infos`, Liste `{was, von?, wo?, bis?}`), `runde`, `ergebnis` (Liste von Repo-Pfaden), `hinweis`, `feedback` (Liste `{datum, von, text, runde, erledigt, antwort?, dateien?}`), `verlauf` (Liste `{datum, von, art, text}`). Ändere nie `feedback[].text`, `von`, `datum` oder `dateien` und setze nie selbst `fertig` oder `ueberprueft`.
+Felder je Projekt: `person` (federführend), `status`, `benoetigt` (nur bei `infos`, Liste `{was, von?, wo?, bis?}`), `runde`, `ergebnis` (Liste von Repo-Pfaden), `hinweis`, `feedback` (Liste `{datum, von, text, runde, erledigt, antwort?, dateien?}`), `verlauf` (Liste `{datum, von, art, text}`). Ändere nie `feedback[].text`, `von`, `datum` oder `dateien` und setze nie selbst `fertig` oder `ueberprueft` (Ausnahme: `PL-FOLIEN`, Schritt 7 im Abschnitt „Gemeinsame Präsentation“).
 
 ## Grenzen
 
