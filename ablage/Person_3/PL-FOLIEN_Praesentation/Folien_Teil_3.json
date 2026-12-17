@@ -57,7 +57,7 @@
     "fett": false
    }
   ],
-  "befund": "Zum 01.01.2027 passt der letzte Stand der Tabelle nicht(September 2026, 124,1 Punkte), denn der Brief rechnet mit dem Januarwert von 2024; 107,55 € ist deshalb nur vorläufig und muss mit dem Januarwert von 2027 neu gerechnet werden.",
+  "befund": "Zum 01.01.2027 passt der letzte Stand der Tabelle nicht (September 2026, 124,1 Punkte), denn der Brief rechnet mit dem Januarwert von 2024; 107,55 € ist deshalb nur vorläufig und muss mit dem Januarwert von 2027 neu gerechnet werden.",
   "befundQuelle": "Indexreihen_VPI_Basiszins.xlsx, Blatt VPI · 07.24.03.011, S. 1 · Postfach Nr. 15",
   "notiz": "Formel wie im Preisbrief von 2023: Satz mal neuer Wert durch alter Wert. Beide Indexwerte haben Basis 2020 und lassen sich deshalb teilen. Die Abrechnung hat die Tabelle laut Postfach Nr. 15 nur bis September nachgetragen."
  },
@@ -115,6 +115,14 @@
    "von": "Selim Ahrens",
    "was": "Teil als fertig markiert",
    "felder": []
+  },
+  {
+   "datum": "2026-12-17T12:36:43.223Z",
+   "von": "Admin",
+   "was": "Leerzeiche hinzugefügt",
+   "felder": [
+    "Befund"
+   ]
   }
  ]
 }
