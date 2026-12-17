@@ -1508,6 +1508,33 @@
     "am": "2026-12-17T12:17:58.317Z",
     "ordner": "G03_Sprachtext_fuer_die_Praesentation"
    }
+  },
+  "G04": {
+   "person": 1,
+   "status": "offen",
+   "runde": 0,
+   "ergebnis": [],
+   "hinweis": "",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "2026-12-17T12:22:48.414Z",
+     "von": "Admin",
+     "art": "neu",
+     "text": "Projekt auf der Webseite angelegt"
+    }
+   ],
+   "eigen": {
+    "titel": "Sprachtext Henrike",
+    "worum": "Es soll ein Sprachtext für die KI Präsentation erstellt, zudem noch Karteikarten.",
+    "abgabe": "Zwei PDF Dateien",
+    "due": "",
+    "aufwand": "",
+    "beteiligt": [],
+    "von": "Admin",
+    "am": "2026-12-17T12:22:48.414Z",
+    "ordner": "G04_Sprachtext_Henrike"
+   }
   }
  }
 }
