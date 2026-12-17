@@ -1370,20 +1370,34 @@
    "person": 3
   },
   "G01": {
-   "person": 2,
    "status": "offen",
    "runde": 0,
    "ergebnis": [],
    "hinweis": "",
-   "feedback": [],
+   "feedback": [
+    {
+     "datum": "2026-12-17T09:19:29.480Z",
+     "von": "Kai Landmann",
+     "text": "In der Datenablage ist einmal die vollständige Präsentation wobei  nur der Teil für Kai Landmann relevant ist beim erstellen. Zudem sind die ergebnisse nochmal ausführlich in den anderen Dateien.",
+     "runde": 0,
+     "erledigt": false
+    }
+   ],
    "verlauf": [
     {
      "datum": "2026-12-17T09:16:19.317Z",
      "von": "Admin",
      "art": "neu",
      "text": "Projekt auf der Webseite angelegt"
+    },
+    {
+     "datum": "2026-12-17T09:19:29.480Z",
+     "von": "Kai Landmann",
+     "art": "feedback",
+     "text": "Hinweis für die KI eingetragen"
     }
    ],
+   "person": 2,
    "eigen": {
     "titel": "Sprachtext für die Präsentation",
     "worum": "Es soll ein Sprachtext für die KI Präsentation erstellt, zudem noch Karteikarten.",
