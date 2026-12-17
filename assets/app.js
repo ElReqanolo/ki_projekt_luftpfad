@@ -123,7 +123,7 @@
       `<a href="#/person/${p.nr}" data-nav="person-${p.nr}" class="${COLORS[p.nr]}">${personDot(p.nr)}<span>${esc(p.name)}<small>${esc(p.funktion.split(' (')[0])}</small></span></a>`).join(''));
     window.addEventListener('hashchange', route);
     route();
-    Ablage.status.load().then(() => { if (syncAssign() || /nach=status/.test(location.hash)) route(); paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); });
+    Ablage.status.load().then(() => { if (syncAssign() || /nach=status/.test(location.hash)) route(); paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); foStatusAbgleich(); });
   }
   function indexCitations() {
     const add = (html, where) => (String(html).match(/data-file="([0-9a-f]+)"/g) || []).forEach(m => {
@@ -1247,6 +1247,30 @@
     FO.laden.catch(() => { FO.laden = null; });
     return FO.laden;
   }
+  // Der Haken „fertig“ steht je Teil in der Folien-Datei, nicht in status.json (dort ist person null,
+  // nur das Admin-Konto dürfte den Status setzen). Sind alle fünf Teile fertig, gilt die Präsentation
+  // auf der Webseite als abgenommen; der Agent trägt das beim nächsten Lauf in status.json nach.
+  const foAlleFertig = () => !!FO.teile && [1, 2, 3, 4, 5].every(k => FO.teile[k] && !FO.teile[k].neu && FO.teile[k].daten.fertig);
+  function foSyncStatus() {
+    if (!Ablage.status.data || !FO.teile) return false;
+    const on = foAlleFertig();
+    let changed = false;
+    S.projekte.filter(p => p.praesentation).forEach(p => {
+      const ab = Ablage.status.abgeleitet, datei = (Ablage.status.data.projekte || {})[p.id] || {};
+      const soll = on && datei.status !== 'fertig';
+      if (soll && !ab[p.id]) { ab[p.id] = { status: 'fertig', alleTeileFertig: true }; changed = true; }
+      if (!soll && ab[p.id]) { delete ab[p.id]; changed = true; }
+    });
+    return changed;
+  }
+  function foStatusAbgleich(force) {
+    if (!S.projekte.some(p => p.praesentation)) return;
+    foLoad(force).then(() => {
+      if (!foSyncStatus()) return;
+      paintStatus();
+      const sp = $('#st-panel'); if (sp && PROJ[sp.dataset.id] && !PROJ[sp.dataset.id].praesentation) statusPanel(sp, PROJ[sp.dataset.id]);
+    }).catch(() => {});
+  }
   const foNamen = () => Object.fromEntries(Object.values(FO.teile).map(t => [t.k, PERS[t.person] ? PERS[t.person].name : 'Person ' + t.k]));
   const foDeck = (over, edit) => Folien.deck({ teile: Object.values(FO.teile).map(t => over && over.k === t.k ? over.daten : t.daten), namen: foNamen(), edit });
   const foCanEdit = t => { const me = Ablage.auth.user(); return Ablage.auth.enabled() ? !!(me && (me.role === 'admin' || me.person === t.person)) : !!Ablage.token(); };
@@ -1288,6 +1312,7 @@
     if (!FO.teile) el.innerHTML = '<h2>Gemeinsame Präsentation</h2><p class="hint">Folien werden geladen …</p>';
     try { await foLoad(); } catch (e) { el.innerHTML = `<h2>Gemeinsame Präsentation</h2><p class="hint">Folien nicht geladen: ${esc(e.message)}</p>`; return; }
     if (!document.body.contains(el)) return;
+    if (foSyncStatus()) paintStatus();
     const o = Ablage.status.get(p.id), me = Ablage.auth.user();
     const teile = Object.values(FO.teile);
     const log = teile.flatMap(t => (t.daten.protokoll || []).map(x => Object.assign({ teil: t.k }, x))).sort((a, b) => String(b.datum).localeCompare(String(a.datum)));
@@ -1295,7 +1320,8 @@
     el.innerHTML = `
       <div class="row-between"><h2>Gemeinsame Präsentation <small>12 Folien</small></h2>${stBadge(o)}</div>
       <p>Die Präsentation für die Abgabe am 17.12.2026 baut auf den abgenommenen Ergebnissen PL1 bis PL5 auf: Titelfolie, je Teil eine Folie mit Zahl, Rechenweg und Befund und eine Folie mit der geprüften Antwort der KI, am Ende die Tabelle zum KI-Einsatz. Jede Person bearbeitet ihren Teil; vor dem Speichern fragt die Seite, was geändert wurde, und schreibt es ins Änderungsprotokoll unten. Der KI-Agent überarbeitet die Folien ${AGENT_ZEIT} nach den Verbesserungen, die Sie unten eintragen.</p>
-      ${o.hinweis ? `<p class="ki-note">${esc(o.hinweis)}</p>` : ''}
+      ${o.status === 'fertig' ? `<p class="done-note">✓ Abgenommen${o.alleTeileFertig ? ': Alle fünf Teile sind als fertig markiert' : ''}.</p>` : ''}
+      ${o.hinweis && !o.alleTeileFertig ? `<p class="ki-note">${esc(o.hinweis)}</p>` : ''}
       <div class="btnrow"><button class="btn primary" type="button" id="fo-pptx">PowerPoint herunterladen (${Folien.RAHMEN.dateiname}.pptx)</button>
         <a class="btn" href="#/folien">Vollbild und PDF</a></div>
       <p class="hint small">Abgabe laut Prüfungsblatt: dieselbe Fassung als ${Folien.RAHMEN.dateiname}.pptx und ${Folien.RAHMEN.dateiname}.pdf im Ordner 91_Abgabe/Luftpfad_Anlagentechnik/. Das PDF am besten in PowerPoint mit „Speichern unter › PDF“ erzeugen, sonst über „Vollbild und PDF“.</p>
@@ -1821,7 +1847,7 @@
       toast('Einstellungen gespeichert.');
       Ablage.status.data = null;
       route();
-      Ablage.status.load(true).then(() => { if (syncAssign()) route(); paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); });
+      Ablage.status.load(true).then(() => { if (syncAssign()) route(); paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); foStatusAbgleich(); });
     };
     $('#w-check', d).onclick = async () => {
       const out = $('#w-result', d), w = d.querySelector('[name=worker]').value.trim().replace(/\/+$/, '') || Ablage.config.workerUrl;
@@ -1898,7 +1924,7 @@
     renderAccount();
     Ablage.status.data = null;
     route();
-    Ablage.status.load(true).then(() => { if (syncAssign()) route(); paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); });
+    Ablage.status.load(true).then(() => { if (syncAssign()) route(); paintStatus(); const sp = $('#st-panel'); if (sp) statusPanel(sp, PROJ[sp.dataset.id]); foStatusAbgleich(); });
   });
 
   // ------------------------------------------------------------------ Benutzerverwaltung (Admin)
