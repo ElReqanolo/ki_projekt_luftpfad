@@ -1426,6 +1426,33 @@
     "am": "2026-12-17T09:16:19.317Z",
     "ordner": "G01_Sprachtext_fuer_die_Praesentation"
    }
+  },
+  "G02": {
+   "person": 3,
+   "status": "offen",
+   "runde": 0,
+   "ergebnis": [],
+   "hinweis": "",
+   "feedback": [],
+   "verlauf": [
+    {
+     "datum": "2026-12-17T12:16:18.093Z",
+     "von": "Selim Ahrens",
+     "art": "neu",
+     "text": "Projekt auf der Webseite angelegt"
+    }
+   ],
+   "eigen": {
+    "titel": "Sprachtext Selims",
+    "worum": "erstelle einen sprachtext für die präsentation bzw aufgabe von selim ahrens",
+    "abgabe": "pdf",
+    "due": "",
+    "aufwand": "",
+    "beteiligt": [],
+    "von": "Selim Ahrens",
+    "am": "2026-12-17T12:16:18.093Z",
+    "ordner": "G02_Sprachtext_Selims"
+   }
   }
  }
 }
