@@ -82,7 +82,7 @@
   "wofuer": "Fristen berechnet und Vertrag nach einer Ankündigungsfrist durchsucht",
   "wieGeprueft": "Quellen-ZIP und Aufgabenstellung an Gemini gegeben, dazu das Ergebnis, und gefragt, ob alles sinnvoll ist; was dabei unsicher war, selbst in den Unterlagen nachgeprüft"
  },
- "fertig": false,
+ "fertig": true,
  "offen": [],
  "verbesserungen": [
   {
@@ -159,6 +159,12 @@
    "felder": [
     "kiZeile.werkzeug"
    ]
+  },
+  {
+   "datum": "2026-12-17T13:42:45.154Z",
+   "von": "Admin",
+   "was": "Teil als fertig markiert",
+   "felder": []
   }
  ]
 }
