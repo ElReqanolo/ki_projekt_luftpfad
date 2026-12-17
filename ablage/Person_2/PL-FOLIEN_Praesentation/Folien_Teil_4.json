@@ -91,6 +91,12 @@
    "text": "Letzte Folie wie ich es überprüft habe: Gemini die Zip gegeben der Quellen + Aufgabenstellung. Daraufhin Ergebniss gegeben und gefragt ob alles sindvoll ist. Wenn was nciht sicher war selbst überprüft.",
    "erledigt": true,
    "antwort": "Spalte „Wie geprüft“ der letzten Folie nach deiner Beschreibung umgeschrieben (Gemini mit Quellen-ZIP und Aufgabenstellung, Ergebnis auf Sinn geprüft, Unsicheres selbst nachgeprüft); Werkzeug und Zweck unverändert."
+  },
+  {
+   "datum": "2026-12-17T12:37:26.051Z",
+   "von": "Admin",
+   "text": "Gemini soll auch unter werkzeug zählen",
+   "erledigt": false
   }
  ],
  "protokoll": [
@@ -137,6 +143,12 @@
    "datum": "2026-12-17T12:37:02.224Z",
    "von": "Admin",
    "was": "Markierung „fertig“ zurückgenommen",
+   "felder": []
+  },
+  {
+   "datum": "2026-12-17T12:37:26.051Z",
+   "von": "Admin",
+   "was": "Verbesserung für die KI eingetragen: Gemini soll auch unter werkzeug zählen",
    "felder": []
   }
  ]
