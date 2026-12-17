@@ -92,7 +92,8 @@
  },
  "fertig": true,
  "offen": [
-  "Zeile für die letzte Folie ist ein Vorschlag der KI: bitte so anpassen, wie du wirklich geprüft hast."
+  "Zeile für die letzte Folie ist ein Vorschlag der KI: bitte so anpassen, wie du wirklich geprüft hast.",
+  "Freiwillig: Der Befund auf Folie 2 stimmt weiter, nennt aber den fehlenden Preisbrief für 2025 und 2026 nicht (neu im Ergebnis PL1, Fassung v5). Vorschlag zum Einsetzen: „Belegt ist der Stand ab 01.01.2024 mit 101,74 €; es fehlen ein Beleg, wie der Satz davor von 95,93 € zustande kam, und ein Preisbrief für 2025 und 2026. Laut Preisliste ist der Brief von 2023 eine Fortschreibung, keine neue Vereinbarung.“"
  ],
  "verbesserungen": [
   {
@@ -169,6 +170,14 @@
    "von": "Kevin Schuster",
    "was": "Teil als fertig markiert",
    "felder": []
+  },
+  {
+   "datum": "2026-12-17T14:26:58+01:00",
+   "von": "KI-Agent",
+   "was": "Folien mit dem neuen Ergebnis PL1 (v5) abgeglichen: Zahlen, Rechenweg und Quellen gleich, kein Widerspruch, Folien deshalb unverändert. Vorschlag für einen vollständigeren Befund unter „offen“ eingetragen.",
+   "felder": [
+    "offen"
+   ]
   }
  ]
 }

@@ -498,11 +498,11 @@
     const dazu = (zitiert || []).map(i => FILES[i]).filter(f => f && !fest.includes(f));
     const fs = fest.concat(dazu);
     const folders = [...new Set(fs.map(f => f.path.split('/').slice(0, -1).join('/')))];
-    box.innerHTML = `<div class="row-between"><h2>Dateien zum Projekt <small>${fs.length}</small></h2>${fs.length ? '<button class="btn" id="zip-proj">Alle als ZIP</button>' : ''}</div>
+    box.innerHTML = `<div class="row-between"><h2>Dateien zum Projekt <small>${fs.length}</small></h2><button class="btn" id="zip-proj" title="Unterlagen, Textfassungen, Datenablage mit allen KI-Fassungen, Feedback und Verlauf">Alles als ZIP</button></div>
         ${fs.length ? folders.map(d => `<h4 class="folderpath">${esc(d)}</h4>${fileTable(fs.filter(f => f.path.startsWith(d + '/') && !f.path.slice(d.length + 1).includes('/')), false)}`).join('') : p.eigen ? `<p class="hint">Eigene Projekte haben keine fest zugeordneten Dateien aus dem Paket. Nennen Sie benötigte Unterlagen in der Beschreibung (mit Dokumentnummer) oder legen Sie Dateien in der Datenablage im Ordner „${esc(projFolder(p))}“ ab.</p>` : '<p class="hint">Die Unterlagen zu dieser Übung liegen im Kursteam und sind nicht Teil des Pakets.</p>'}
         ${p.eigen ? '' : `<p class="src-note">Zuordnung nach Spalte „gebraucht für“ in ${qLink(S.allgemein['00_Inhaltsverzeichnis'].file, 'Dateien')} und dem Aufgabenblatt.</p>`}
         ${dazu.length ? `<p class="src-note">Davon ${dazu.length === 1 ? 'eine Datei' : dazu.length + ' Dateien'} zusätzlich, weil das neueste KI-Ergebnis sie als Quelle zitiert: ${dazu.map(f => esc(f.name)).join(', ')}.</p>` : ''}`;
-    const zb = $('#zip-proj', box); if (zb) zb.onclick = () => zipFiles(fs, `${p.id}_${slug(p.titel)}.zip`);
+    const zb = $('#zip-proj', box); if (zb) zb.onclick = () => zipProject(p, fs).catch(e => toast('ZIP fehlgeschlagen: ' + e.message));
     if (zitiert || !Ablage.status.data) return;
     const md = Ablage.status.get(p.id).ergebnis.filter(x => /\.md$/i.test(x));
     if (!md.length) return;
@@ -510,6 +510,44 @@
     (CITED[key] = CITED[key] || Promise.all(md.map(x => Ablage.readRepo(x).catch(() => fetch(x).then(r => r.ok ? r.blob() : Promise.reject(r.status))).then(b => b.text()).then(t => citedFiles(t, x)).catch(() => []))).then(l => [...new Set(l.flat())]))
       .then(ids => { if (location.hash.split('/')[2] === p.id && ids.length) projFiles(p, ids); });
   }
+  // Alles zum Projekt in einer ZIP: Unterlagen, deren Textfassungen (data/text, auf die sich die Zitate
+  // beziehen), die ganze Datenablage des Projekts (alle KI-Fassungen mit CSV, Skripte, Uploads),
+  // der Projektstatus (Feedback, Verlauf) und eine Übersicht.
+  async function zipProject(p, fs) {
+    toast('ZIP wird gepackt …', 60000);
+    const enc = new TextEncoder(), entries = [], fehlt = [];
+    const bin = async u => { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return new Uint8Array(await r.arrayBuffer()); };
+    for (const f of fs) {
+      try { entries.push({ name: 'Unterlagen/' + f.path, data: await bin(fileUrl(f)) }); } catch (e) { fehlt.push(f.path); }
+      try { entries.push({ name: 'Textfassungen/' + f.path + '.txt', data: await bin('data/text/' + f.id + '.txt') }); } catch (e) { /* nicht jede Datei hat Text */ }
+    }
+    let abl = [];
+    try {
+      const ordner = projFolder(p);
+      abl = (await Ablage.backend().listAll()).filter(x => x.path.split('/').some(seg => seg === p.id || seg === ordner || seg.startsWith(p.id + '_')));
+    } catch (e) { fehlt.push('Liste der Datenablage (' + e.message + ')'); }
+    for (const h of abl) {
+      const repo = `${Ablage.config.ablagePfad}/${h.person}/${h.path}`;
+      try { entries.push({ name: 'Datenablage/' + h.person + '/' + h.path, data: new Uint8Array(await (await Ablage.backend().read(h.person, h.path).catch(() => Ablage.readRepo(repo))).arrayBuffer()) }); }
+      catch (e) { try { entries.push({ name: 'Datenablage/' + h.person + '/' + h.path, data: await bin(repo) }); } catch (e2) { fehlt.push(repo); } }
+    }
+    const st = Ablage.status.data ? Ablage.status.get(p.id) : null;
+    const info = { id: p.id, titel: p.titel, kette: p.kette, frist: p.due, aufwand: p.aufwand,
+      worum: strip(p.worum), fakten: (p.fakten || []).map(strip), abgabe: (p.abgabe || []).map(strip), beteiligte: (p.beteiligte || []).map(strip),
+      status: st, gepackt: new Date().toISOString() };
+    entries.push({ name: `Projekt_${p.id}.json`, data: enc.encode(JSON.stringify(info, null, 1) + '\n') });
+    const liste = entries.map(e => '- ' + e.name).join('\n');
+    entries.unshift({ name: 'LIESMICH.md', data: enc.encode(`# ${p.id} ${p.titel}\n\nGepackt am ${new Date().toLocaleString('de-DE')} von ${location.origin + location.pathname}#/projekt/${p.id}\n\n` +
+      '- `Unterlagen/`: alle Dateien zum Projekt aus dem Kurspaket, Pfade wie im Kursteam.\n' +
+      '- `Textfassungen/`: dieselben Dateien als Text (im Repository `data/text/`). Seitenangaben und Zitate der KI beziehen sich auf diese Fassung (`--- Seite N ---`), bei Scans per Texterkennung.\n' +
+      '- `Datenablage/`: alles, was in der Ablage zum Projekt liegt, auch frühere KI-Fassungen und Tabellen (CSV).\n' +
+      `- \`Projekt_${p.id}.json\`: Auftrag aus der Webseite und Projektstatus mit Feedback und Verlauf.\n\n` +
+      'Nicht enthalten: der vollständige Datenraum des Kursteams. Er liegt der Gruppe nicht vor; im Paket gibt es nur den Auszug `00_Auszug_Datenraumindex.xlsx` und einzelne nachgereichte Dateien (`92_Datenraum`).\n' +
+      (fehlt.length ? '\nKonnte nicht geladen werden:\n' + fehlt.map(x => '- ' + x).join('\n') + '\n' : '') + '\n## Inhalt\n\n' + liste + '\n') });
+    download(makeZip(entries), `${p.id}_${slug(p.titel)}.zip`);
+    toast(`ZIP heruntergeladen (${entries.length} Dateien)${fehlt.length ? ', ' + fehlt.length + ' nicht geladen' : ''}.`);
+  }
+  const strip = h => { const d = document.createElement('div'); d.innerHTML = h || ''; return d.textContent.trim(); };
   // Ids aller Dateien, auf die die Quellenangaben eines KI-Ergebnisses verweisen (dieselbe Auflösung wie in der Ansicht)
   function citedFiles(md, path) {
     const cite = citer(md, path), ids = new Set();

@@ -78,7 +78,7 @@
   "notiz": "§ 11 im Scan zeigen (S. 2). Für Teil 5 wichtig: Kündigt Kantbogen wegen einer Anpassung, endet der Vertrag frühestens am 02.04.2027."
  },
  "kiZeile": {
-  "werkzeug": "Claude, Projektakte mit unseren Unterlagen",
+  "werkzeug": "Claude, Projektakte mit unseren Unterlagen, und Gemini",
   "wofuer": "Fristen berechnet und Vertrag nach einer Ankündigungsfrist durchsucht",
   "wieGeprueft": "Quellen-ZIP und Aufgabenstellung an Gemini gegeben, dazu das Ergebnis, und gefragt, ob alles sinnvoll ist; was dabei unsicher war, selbst in den Unterlagen nachgeprüft"
  },
@@ -96,7 +96,8 @@
    "datum": "2026-12-17T12:37:26.051Z",
    "von": "Admin",
    "text": "Gemini soll auch unter werkzeug zählen",
-   "erledigt": false
+   "erledigt": true,
+   "antwort": "Auf Folie 12 steht in der Zeile von Kai Landmann unter „Werkzeug“ jetzt „Claude, Projektakte mit unseren Unterlagen, und Gemini“; „Wofür“ und „Wie geprüft“ sind unverändert."
   }
  ],
  "protokoll": [
@@ -150,6 +151,14 @@
    "von": "Admin",
    "was": "Verbesserung für die KI eingetragen: Gemini soll auch unter werkzeug zählen",
    "felder": []
+  },
+  {
+   "datum": "2026-12-17T14:26:58+01:00",
+   "von": "KI-Agent",
+   "was": "Verbesserung vom 17.12.2026 (Admin) eingearbeitet: Gemini steht in der Tabelle der letzten Folie jetzt auch unter „Werkzeug“ (vorher nur „Claude, Projektakte mit unseren Unterlagen“).",
+   "felder": [
+    "kiZeile.werkzeug"
+   ]
   }
  ]
 }

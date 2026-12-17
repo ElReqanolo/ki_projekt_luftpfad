@@ -82,7 +82,7 @@ Jede angemeldete Person kann auf der Webseite ein eigenes Projekt anlegen (Menü
 3. Sieh in der Datenablage nach: `ablage/Person_*/<ID>_*/`. Dort legt die Gruppe Antworten anderer Gruppen (Uebergaben K61 bis K65, K05, K12, Abnahme_Wartung) und eigene Vorarbeiten ab. Die Herkunft jeder abgelegten Datei steht in `ablage/Person_N/.meta.json`. Nutze diese Dateien und zitiere sie mit ihrer Herkunft.
 4. Erstelle das Ergebnis als Markdown-Datei in der Ablage der federführenden Person (`person` im Projekt):
    `ablage/Person_<N>/<Projektordner>/KI_Ergebnis_<ID>_v<Runde>.md`
-   Den Projektordner gibt es schon (er beginnt mit `<ID>_`). Wenn eine Rechnung nötig ist, rechne sie mit Code nach und lege die Tabelle zusätzlich als `.csv` daneben.
+   Den Projektordner gibt es schon (er beginnt mit `<ID>_`). Wenn eine Rechnung nötig ist, rechne sie mit Code nach und lege die Tabelle zusätzlich als `.csv` daneben. Das Skript, mit dem du rechnest und die Zitate prüfst, legst du als `KI_Pruefung_<ID>_v<Runde>.py` ebenfalls daneben (nur Python-Standardbibliothek, liest `data/text/`), damit die Gruppe es nachvollziehen kann; es gehört mit in `ergebnis`.
 5. Aufbau der Datei:
    - Kopf: Projekt, Runde, Datum, federführende Person
    - **Ergebnis** in der Gliederung von „Was Sie abgeben“, Punkt für Punkt

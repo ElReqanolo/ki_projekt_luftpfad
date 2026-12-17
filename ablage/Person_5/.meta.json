@@ -133,5 +133,20 @@
   "herkunft": "KI-Agent, Runde 1, Quellen in KI_Ergebnis_G03_v1.md",
   "von": "KI-Agent",
   "am": "17.12.2026"
+ },
+ "PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v5.md": {
+  "herkunft": "KI-Agent, Runde 5, Quellen in der Datei",
+  "von": "KI-Agent",
+  "am": "17.12.2026"
+ },
+ "PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v5.csv": {
+  "herkunft": "KI-Agent, Runde 5, Quellen in der Datei",
+  "von": "KI-Agent",
+  "am": "17.12.2026"
+ },
+ "PL1_Pruefung_Teil_1/KI_Pruefung_PL1_v5.py": {
+  "herkunft": "KI-Agent, Runde 5, Prüfskript zu KI_Ergebnis_PL1_v5.md",
+  "von": "KI-Agent",
+  "am": "17.12.2026"
  }
 }
