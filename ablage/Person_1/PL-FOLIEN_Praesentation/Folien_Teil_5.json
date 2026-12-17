@@ -89,8 +89,8 @@
   ]
  },
  "kiZeile": {
-  "werkzeug": "Claude, Projektakte mit unseren Unterlagen",
-  "wofuer": "Rechnung mit Zuschlag und Entscheidungsvorlage aus den fünf Teilen",
+  "werkzeug": "Claude, Projektakte mit unseren Unterlagen und Chat GPT",
+  "wofuer": "Rechnung mit Zuschlag und Entscheidungsvorlage aus den fünf Teilen und Überprüfung der KI",
   "wieGeprueft": "Satz in 07.24.03.011 S. 1, Zuschlag in 04.03.01.032 S. 1 und Pflichten im Scan 04.03.01.018 S. 2 nachgelesen, Räume im 3D-Modell"
  },
  "fertig": true,
@@ -165,6 +165,15 @@
    "von": "Henrike Baum",
    "was": "Teil als fertig markiert",
    "felder": []
+  },
+  {
+   "datum": "2026-12-17T12:40:04.611Z",
+   "von": "Henrike Baum",
+   "was": "KImbenutzung geändert",
+   "felder": [
+    "KI-Tabelle: Werkzeug",
+    "KI-Tabelle: Wofür"
+   ]
   }
  ]
 }
