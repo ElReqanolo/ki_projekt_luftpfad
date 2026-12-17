@@ -1,15 +1,16 @@
 {
  "version": 1,
- "letzterLauf": "2026-12-17T13:32:11+01:00",
+ "letzterLauf": "2026-12-17T14:26:58+01:00",
  "projekte": {
   "PL1": {
-   "status": "ueberprueft",
-   "runde": 4,
+   "status": "ki_erledigt",
+   "runde": 5,
    "ergebnis": [
-    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v4.md",
-    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v4.csv"
+    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v5.md",
+    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v5.csv",
+    "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Pruefung_PL1_v5.py"
    ],
-   "hinweis": "Runde 4: Rechenweg jetzt (Unterschied / Ausgangssatz) × 100 mit Probe, z. B. 12,74 / 89,00 × 100 = 14,31 %; Begründungen je Teilfrage in nummerierten Schritten. Zahlen unverändert (14,31 %, 6,06 %, 7,79 %). Offen: Prüfung und Urteil durch Kevin Schuster.",
+   "hinweis": "Runde 5: alle sechs Punkte vom 17.12.2026 eingearbeitet (Indexwert im Brief, Schluss aus der Mail, Preisbriefe 2025 und 2026, Einschränkung aus § 4, Belege, Befundsatz). Zahlen unverändert (14,31 %, 6,06 %, 7,79 %). Offen: Abnahme durch Kevin Schuster; Sprechtext G03 beruht noch auf v4.",
    "feedback": [
     {
      "datum": "2026-12-04T09:19:17+01:00",
@@ -33,7 +34,8 @@
      "von": "Admin",
      "text": "1. Indexwert im Preisbrief (Abschnitte 2 und 4)\nDer Brief 07.24.03.011 ist vom 04.12.2023, nennt aber schon den Indexwert für Januar 2024 (117,4 Punkte). Der konnte da noch nicht feststehen. Schreibe in Abschnitt 4: Belegt sind der Satz 101,74 EUR und die Rechnung, nicht die Herkunft des Indexwerts. Ergänze unter „Für Fragen im Vortrag“ die Frage „Was fällt am Index im Brief auf?“ mit kurzer Antwort. Sage dort auch, dass sich die drei Prozentzahlen dadurch nicht ändern, weil sie aus den Sätzen in EUR gerechnet sind.\n\n2. Satz im November 2026 (Abschnitt 3)\nKennzeichne die 101,74 EUR als Schluss aus der Mail (Postfach Nr. 15), nicht als wörtliche Angabe. Jasmin Ebert schreibt über die Januarrechnung und will ohne neuen Satz mit dem Satz von 2024 „weiter“ rechnen. Die Mail nennt weder den Betrag noch die Stufe Ingenieur.\n\n3. Spätere Preisbriefe (Abschnitte 4 und 6)\nErsetze „es fehlt jeder spätere Preisbrief“ durch: Für 2025 und 2026 liegt kein Preisbrief vor. Laut Prüfungsblatt S. 1 ist der Brief von Ende 2023 der letzte für den Ingenieur.\n\n4. Fortschreibung (Abschnitt 5)\nDie Antwort bleibt: laut Preisliste eine Fortschreibung, keine neue Vereinbarung. Streiche „Der Brief passt genau in dieses Muster“. Schreibe stattdessen, dass der Brief sich selbst auf die Gleitklausel beruft und ab dem 1. Januar 2024 gilt. Ergänze als Einschränkung: § 4 des Vertrags (04.03.01.018, S. 1) nennt nur die Pauschale und rechnet mit 60 Prozent Tariflöhnen und 40 Prozent Erzeugerpreisen. Der Verbraucherpreisindex gilt erst, wenn diese Werte entfallen. Der Brief rechnet nur mit dem Verbraucherpreisindex. Verweise dafür auf Teil 2.\n\n5. Schwache Belege (Abschnitt 5)\nErsetze das Zitat „01.01.2024.“ durch „Neuer Satz 101,74 EUR je Stunde, gültig ab“ und schreibe dazu, dass das Datum in der Zeile darunter steht. Nimm die Überschrift „Preisanpassung nach Indexklausel“ nicht mehr als Beleg für eine einseitige Mitteilung. Verweise auf den ganzen Brief: Er geht an Kantbogen, unterschrieben hat nur Kai Landmann, eine Zustimmung der Gegenseite steht nicht darin.\n\n6. Befundsatz (Abschnitt 6)\nErsetze ihn durch: „Belegt ist der Stand ab 01.01.2024 mit 101,74 EUR (07.24.03.011, S. 1), es fehlen aber ein Beleg, wie der Satz davor von 95,93 EUR zustande kam, und ein Preisbrief für 2025 und 2026; laut Preisliste (04.03.01.032, S. 1) ist der Brief von 2023 eine Fortschreibung, keine neue Vereinbarung.“ Setze die Quellenangaben mit Zitat dahinter.\n\nRegeln:\n- Ersetze „Änderungen gegenüber v3“ durch „Änderungen gegenüber v4“ und passe Runde und Datum an.\n- Jedes Zitat muss wörtlich und aus einer einzigen Zeile der Textfassung stammen, mit Dokumentnummer und Seite. Prüfe alle Zitate mit Code.\n- Erfinde nichts. Wenn etwas nicht in den Unterlagen steht, schreibe das hin.\n- Lass den Abschnitt „Was die Gruppe selbst entscheiden oder liefern muss“ unverändert. Trage kein Urteil für Kevin Schuster ein.",
      "runde": 4,
-     "erledigt": false
+     "erledigt": true,
+     "antwort": "Alle sechs Punkte in v5 umgesetzt, Befundsatz im Wortlaut übernommen, Zitate mit Code geprüft; Zahlen und der Abschnitt mit den Aufgaben der Gruppe unverändert."
     }
    ],
    "verlauf": [
@@ -132,6 +134,12 @@
      "von": "Admin",
      "art": "feedback",
      "text": "Verbesserungen eingetragen, Status „Überprüft“"
+    },
+    {
+     "datum": "2026-12-17T14:26:58+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 5: Feedback eingearbeitet (sechs Punkte, Zahlen unverändert)"
     }
    ],
    "person": 5
@@ -537,7 +545,7 @@
   "PL-FOLIEN": {
    "person": null,
    "status": "ki_erledigt",
-   "runde": 5,
+   "runde": 6,
    "ergebnis": [
     "ablage/Person_5/PL-FOLIEN_Praesentation/Folien_Teil_1.json",
     "ablage/Person_4/PL-FOLIEN_Praesentation/Folien_Teil_2.json",
@@ -545,7 +553,7 @@
     "ablage/Person_2/PL-FOLIEN_Praesentation/Folien_Teil_4.json",
     "ablage/Person_1/PL-FOLIEN_Praesentation/Folien_Teil_5.json"
    ],
-   "hinweis": "Runde 5: zu langen Text auf der Prüffolie von Teil 1 (Folie 3) gekürzt, Verbesserung von Kevin Schuster. Laut Prüfskript alle fünf Teile vollständig. Offen: Teil 1 als fertig markieren und die Zeile auf Folie 12 bestätigen (Kevin Schuster).",
+   "hinweis": "Runde 6: Gemini steht auf Folie 12 bei Teil 4 jetzt auch unter „Werkzeug“. Teil 1 mit PL1 v5 abgeglichen, kein Widerspruch, Folien unverändert. Offen: Teil 4 wieder als fertig markieren (Kai Landmann), danach PowerPoint und PDF neu herunterladen und bis 18:00 Uhr abgeben; optional Befund auf Folie 2 ergänzen (Kevin Schuster).",
    "feedback": [],
    "verlauf": [
     {
@@ -577,6 +585,12 @@
      "von": "KI-Agent",
      "art": "ki",
      "text": "Runde 5: Verbesserung von Kevin Schuster zu Teil 1 eingearbeitet (Text auf der Prüffolie gekürzt)"
+    },
+    {
+     "datum": "2026-12-17T14:26:58+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 6: Verbesserung zu Teil 4 eingearbeitet (Gemini unter „Werkzeug“), Teil 1 mit PL1 v5 abgeglichen"
     }
    ]
   },
