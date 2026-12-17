@@ -67,7 +67,7 @@
   "kiAntwort": "„Satz Ingenieur bei Vertragsbeginn: 89,00 EUR je Stunde.“",
   "stelle": "04.03.01.018 (Vertrag, Scan), S. 2; 04.03.01.032 (Preisliste), S. 1, Zeile Ingenieur",
   "urteil": "stimmt",
-  "urteilText": "nachgeschlagen",
+  "urteilText": "Persönlich nachgeschlagen und kontrolliert",
   "zusatz": [
    {
     "titel": "Frage aus dem Blatt",
@@ -154,6 +154,14 @@
    "felder": [
     "pruefung.zusatz",
     "offen"
+   ]
+  },
+  {
+   "datum": "2026-12-17T08:32:23.841Z",
+   "von": "Kevin Schuster",
+   "was": "passt",
+   "felder": [
+    "Begründung des Urteils"
    ]
   }
  ]
