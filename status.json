@@ -1,6 +1,6 @@
 {
  "version": 1,
- "letzterLauf": "2026-12-17T00:31:13+01:00",
+ "letzterLauf": "2026-12-17T10:23:20+01:00",
  "projekte": {
   "PL1": {
    "status": "fertig",
@@ -1370,17 +1370,22 @@
    "person": 3
   },
   "G01": {
-   "status": "offen",
-   "runde": 0,
-   "ergebnis": [],
-   "hinweis": "",
+   "status": "ki_erledigt",
+   "runde": 1,
+   "ergebnis": [
+    "ablage/Person_2/G01_Sprachtext_fuer_die_Praesentation/KI_Ergebnis_G01_v1.md",
+    "ablage/Person_2/G01_Sprachtext_fuer_die_Praesentation/KI_Sprechtext_G01_v1.pdf",
+    "ablage/Person_2/G01_Sprachtext_fuer_die_Praesentation/KI_Karteikarten_G01_v1.pdf"
+   ],
+   "hinweis": "Runde 1: Sprechtext für Folie 8 und 9 (geschätzt 3:40 Minuten) und 17 Karteikarten als PDF, Belege in der Ergebnisdatei. Offen: laut üben und Zeit nehmen, Übergänge mit Selim und Henrike absprechen.",
    "feedback": [
     {
      "datum": "2026-12-17T09:19:29.480Z",
      "von": "Kai Landmann",
      "text": "In der Datenablage ist einmal die vollständige Präsentation wobei  nur der Teil für Kai Landmann relevant ist beim erstellen. Zudem sind die ergebnisse nochmal ausführlich in den anderen Dateien.",
      "runde": 0,
-     "erledigt": false
+     "erledigt": true,
+     "antwort": "Nur deine Folien 8 und 9 aus der hochgeladenen Präsentation verwendet und mit KI_Ergebnis_PL4_v4 abgeglichen; Sprechtext und Karteikarten liegen als zwei PDF-Dateien im Projektordner."
     }
    ],
    "verlauf": [
@@ -1395,6 +1400,12 @@
      "von": "Kai Landmann",
      "art": "feedback",
      "text": "Hinweis für die KI eingetragen"
+    },
+    {
+     "datum": "2026-12-17T10:23:20+01:00",
+     "von": "KI-Agent",
+     "art": "ki",
+     "text": "Runde 1 erstellt"
     }
    ],
    "person": 2,
