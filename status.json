@@ -3,7 +3,7 @@
  "letzterLauf": "2026-12-17T13:32:11+01:00",
  "projekte": {
   "PL1": {
-   "status": "ki_erledigt",
+   "status": "fertig",
    "runde": 4,
    "ergebnis": [
     "ablage/Person_5/PL1_Pruefung_Teil_1/KI_Ergebnis_PL1_v4.md",
@@ -107,6 +107,12 @@
      "von": "Admin",
      "art": "zurueckgenommen",
      "text": "Abnahme zurückgenommen"
+    },
+    {
+     "datum": "2026-12-17T12:49:05.082Z",
+     "von": "Admin",
+     "art": "abgenommen",
+     "text": "Haken gesetzt: abgenommen"
     }
    ],
    "person": 5
