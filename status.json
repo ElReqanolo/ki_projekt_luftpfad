@@ -291,7 +291,7 @@
    "person": 4
   },
   "PL3": {
-   "status": "fertig",
+   "status": "ki_erledigt",
    "runde": 3,
    "ergebnis": [
     "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v3.md",
@@ -350,6 +350,12 @@
      "von": "Selim Ahrens",
      "art": "abgenommen",
      "text": "Haken gesetzt: abgenommen"
+    },
+    {
+     "datum": "2026-12-18T12:37:41.065Z",
+     "von": "Admin",
+     "art": "zurueckgenommen",
+     "text": "Abnahme zurückgenommen"
     }
    ],
    "person": 3
