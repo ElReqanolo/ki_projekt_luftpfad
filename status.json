@@ -291,7 +291,7 @@
    "person": 4
   },
   "PL3": {
-   "status": "ki_erledigt",
+   "status": "fertig",
    "runde": 3,
    "ergebnis": [
     "ablage/Person_3/PL3_Pruefung_Teil_3/KI_Ergebnis_PL3_v3.md",
@@ -356,6 +356,12 @@
      "von": "Admin",
      "art": "zurueckgenommen",
      "text": "Abnahme zurückgenommen"
+    },
+    {
+     "datum": "2026-12-18T12:37:49.668Z",
+     "von": "Admin",
+     "art": "abgenommen",
+     "text": "Haken gesetzt: abgenommen"
     }
    ],
    "person": 3
