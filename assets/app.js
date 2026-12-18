@@ -1028,7 +1028,7 @@
       <p class="muted">${esc(f.path)}</p>
       ${loc ? `<p class="loc">Stelle: <b>${esc(loc)}</b></p>` : ''}
       <div class="btnrow">
-        <a class="btn primary" href="#/datei/${f.id}${page ? '/seite-' + page : ''}">Datei ansehen</a>
+        <a class="btn primary" href="#/datei/${f.id}${page ? '/seite-' + page : ''}" target="_blank" rel="noopener">Datei ansehen</a>
         <a class="btn" href="${fileUrl(f)}" download>Herunterladen</a>
         ${f.ext === 'pdf' ? `<a class="btn" href="${fileUrl(f)}#page=${page || 1}" target="_blank" rel="noopener">PDF${page ? ' an Seite ' + page : ''} öffnen</a>` : ''}
       </div>
