@@ -9,9 +9,11 @@ Laut `files/0_Allgemein/00_Bis_zum_2_12.pdf` (Stand 19.11.2026, nach der ersten 
 - Bestehende `infos`-Projekte bleiben, bis die Gruppe die Infos liefert.
 - Die Übungen `UEB-AKTE` und `UEB-ZAEHLER` sind freiwillig, ohne Abgabe. Ihre Aufträge liegen nicht im Repository: Ohne Auftrag in der Ablage nur einen Vermerk schreiben, was fehlt.
 
-## Prüfungsleistung (ab 02.12.2026, hat Vorrang)
+## Prüfungsleistung (abgeschlossen, kein Vorrang mehr)
 
-`files/0_Allgemein/00_Prüfungsleistung_Luftpfad.pdf`: Stundensatz Ingenieur zum 1. Januar 2027, Abgabe 17.12.2026, 18:00 Uhr, Vortrag 18.12.2026. Fünf Teile `PL1` bis `PL5`. **Sie sind nicht fest zugeteilt:** Die Gruppe trägt auf der Webseite ein, wer welchen Teil bearbeitet; die Person steht in `status.json` unter `person` (sonst `null`). Diese Projekte bearbeitest du vor allen anderen, aber nur, wenn `person` gesetzt ist; das Ergebnis kommt in `ablage/Person_<person>/<ID>_<Ordnername>/`. Ohne Person: nicht bearbeiten, im Protokoll „noch nicht zugeteilt“ vermerken. Ändere `person` nie selbst.
+**Stand 22.12.2026:** Abgabe- und Vortragstermin sind vorbei, `PL1` bis `PL5` sind abgenommen (`fertig`). Bearbeite sie nicht mehr. Nur wenn ein Teil in `status.json` wieder auf `ueberprueft` steht, arbeitest du das Feedback ein; dafür gelten die Regeln dieses Abschnitts weiter.
+
+`files/0_Allgemein/00_Prüfungsleistung_Luftpfad.pdf`: Stundensatz Ingenieur zum 1. Januar 2027, Abgabe 17.12.2026, 18:00 Uhr, Vortrag 18.12.2026. Fünf Teile `PL1` bis `PL5`. **Sie sind nicht fest zugeteilt:** Die Gruppe trägt auf der Webseite ein, wer welchen Teil bearbeitet; die Person steht in `status.json` unter `person` (sonst `null`). Steht ein Teil wieder auf `ueberprueft`, bearbeitest du ihn nur, wenn `person` gesetzt ist; das Ergebnis kommt in `ablage/Person_<person>/<ID>_<Ordnername>/`. Ohne Person: nicht bearbeiten, im Protokoll „noch nicht zugeteilt“ vermerken. Ändere `person` nie selbst.
 
 - Nutze die Unterlagen, die das Blatt für den Teil nennt (S. 1 bis 3). Alle liegen in `files/`: die drei aus dem Datenraum des Kursteams (04.03.01.032 Preisliste als PDF und XLSX, 04.03.02.007 Nachtrag 3, 04.03.02.021 Nachtrag 4) unter `files/92_Datenraum/04_Betrieb_und_Wartung/04.03_Wartungs_und_Pruefvertraege/`, Stand des Kursordners vom 03.12.2026.
 - Der Vertrag 04.03.01.018 ist ein Scan ohne Textschicht. Lies ihn am Bild (Seite rendern), nicht nur an der OCR-Fassung, und schreib dazu, welche Seite du am Bild gelesen hast.
@@ -21,11 +23,13 @@ Laut `files/0_Allgemein/00_Bis_zum_2_12.pdf` (Stand 19.11.2026, nach der ersten 
 - `PL5`: Rechne Zahl und Befund. Die Entscheidung A, B oder C trifft die Gruppe; gib eine Entscheidungsvorlage mit den Ergebnissen der anderen Teile, soweit vorhanden, und keine fertige Entscheidung. Der Ort im Haus (Räume 0200 und 8027 im 1. UG) steht auf der Seite „Gebäude“.
 - Du legst nichts in 91_Abgabe ab. Die gemeinsame Präsentation bearbeitest du nur über das Projekt `PL-FOLIEN` (siehe unten).
 
-## Gemeinsame Präsentation `PL-FOLIEN` (ab 12.12.2026)
+## Gemeinsame Präsentation `PL-FOLIEN` (abgeschlossen)
+
+**Stand 22.12.2026:** Alle fünf Teile stehen auf `fertig: true`, keine Verbesserung ist offen. Prüfe bei jedem Lauf nur, ob in den fünf Dateien eine Verbesserung mit `erledigt: false` steht oder ob `PL1` bis `PL5` seit dem letzten Lauf eine neue Runde haben. Wenn beides nicht zutrifft, lass die Präsentation und ihren Status unverändert. Sonst gelten die Schritte unten.
 
 Aus den Ergebnissen PL1 bis PL5 entsteht die Präsentation für die Abgabe (höchstens zwölf Folien, Abgabe 17.12.2026, 18:00 Uhr, als `PL_02_Luftpfad.pptx` und `.pdf`, siehe Prüfungsblatt S. 3 bis 5). Die Folien liegen nicht als PowerPoint im Repository, sondern als Daten: je Teil eine Datei `ablage/Person_<N>/PL-FOLIEN_Praesentation/Folien_Teil_<k>.json` in der Ablage der Person, die den Teil bearbeitet (Teil 1 Kevin Schuster, Teil 2 Elena Voss, Teil 3 Selim Ahrens, Teil 4 Kai Landmann, Teil 5 Henrike Baum). Die Webseite baut daraus die Vorschau und die PowerPoint-Datei (`assets/folien.js`), im Design der Antrittsvorstellung (`assets/praesentation/`). Die Personen bearbeiten ihre Folien auf der Projektseite; jede Änderung steht mit Name, Zeit und Beschreibung im Feld `protokoll` der Datei.
 
-Bei **jedem Lauf** (vor den übrigen Projekten, nach den Prüfungsteilen PL1 bis PL5):
+Nur bei einer **offenen Verbesserung** oder einer **neuen Runde** in `PL1` bis `PL5`:
 
 1. Lies alle fünf Dateien. Für jeden Teil mit Einträgen in `verbesserungen` mit `erledigt: false`: Überarbeite die Folien dieses Teils danach. Hat ein Eintrag `dateien` (Liste von Repo-Pfaden unter `ablage/Person_N/PL-FOLIEN_Praesentation/Verbesserungen/`), lies diese Dateien vollständig; sie gehören zur Verbesserung. Du änderst nur die Inhaltsfelder unter `ergebnis`, `pruefung` und `kiZeile` und die Liste `offen`; die Bilder (`pruefung.bilder`, in älteren Dateien `pruefung.bild`) lädt die Gruppe hoch, die lässt du unverändert. Das Feld `titelfolie` (Titel, Untertitel, Datumszeile und Notizen der Titelfolie; es gilt die Fassung mit dem neuesten `stand` aus allen fünf Dateien) pflegt die Gruppe; lass es unverändert. Setze beim Eintrag `erledigt: true` und `antwort` (ein Satz, was du geändert hast). Hältst du eine Verbesserung für falsch, sag es in `antwort` mit Beleg, statt sie stillschweigend umzusetzen.
 2. Hat sich ein Ergebnis PL1 bis PL5 seit dem letzten Lauf geändert (neue Runde in `status.json`), gleiche die Zahlen, Rechenwege, Befunde und Quellen auf den Folien dieses Teils damit ab. Das gilt auch für Teile mit `fertig: true`; dort änderst du aber nur, was dem neuen Ergebnis widerspricht, und schreibst es ins Protokoll.
